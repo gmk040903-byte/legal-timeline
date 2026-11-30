@@ -1,4 +1,8 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>리걸타임라인</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
@@ -268,8 +272,17 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
 @media (max-width:900px){.topbar>div[style*="flex:1"]{display:none}.search{max-width:none}}
 @media (max-width:640px){.qa button{padding:12px;gap:8px;font-size:13px}.qa .ar{display:none}.home3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:24px 20px}.hero svg.bld{opacity:.35;width:90%}.addw{grid-template-columns:1fr 1fr}.addw button{grid-column:1/-1}.addc{grid-template-columns:1fr 1fr}.addc button{grid-column:1/-1}.rules{grid-template-columns:1fr}.tl-line{grid-template-columns:54px minmax(0,1fr)}.tl-line .s{grid-column:2}.tl-line .x{grid-column:2}}
 @media (prefers-reduced-motion:no-preference){.btn,.nav button{transition:background .15s,border-color .15s}}
+
+.asr .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:12px}
+.asr select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}
+.asr .bar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin-top:12px}
+.asr .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.asr .st{margin-top:8px;font-size:13px;color:var(--muted);min-height:1.5em}
+.asr .fn{font-size:13px;color:var(--muted)}
 </style>
 
+</head>
+<body>
 <div class="app">
 <aside class="side">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><b>LegalTimeline</b></div>
@@ -282,7 +295,7 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
     <button data-nav="docs"><i data-ic="spark"></i>문서 생성</button>
     <button data-nav="prefs"><i data-ic="gear"></i>설정</button>
   </nav>
-  <div class="sidecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>브라우저 안에서만 처리</b>입력한 원문과 음성 텍스트는 외부로 전송되지 않습니다.</div>
+  <div class="sidecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>브라우저 안에서만 처리</b>입력한 원문·음성은 외부로 전송되지 않습니다. (모델 내려받기만 인터넷 사용)</div>
 </aside>
 
 <div class="main">
@@ -388,16 +401,33 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
     <section class="view" id="v-voice" hidden>
       <div class="two">
         <div style="display:grid;gap:16px;min-width:0">
+          <div class="card asr">
+            <div class="ch"><h2><i data-ic="mic"></i>음성 파일 바로 변환</h2></div>
+            <p class="hint">통화 녹음·줌 회의·인터뷰 파일을 이 브라우저 안에서 글자로 바꾸고 화자를 나눕니다. <b>오디오는 어디로도 전송되지 않습니다.</b> 처음 한 번 인식 모델(수십~수백 MB)만 인터넷으로 내려받습니다.</p>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button class="btn" id="aPick">음성 파일 선택</button><input type="file" id="aFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.mp4,.aac,.flac,.ogg,.webm" hidden><span class="fn" id="aName">선택된 파일 없음</span></div>
+            <div class="row">
+              <div><label class="lb" for="aModel">인식 모델</label><select id="aModel">
+                <option value="onnx-community/whisper-base">빠름 · base (약 80MB, 한국어 정확도 낮음)</option>
+                <option value="onnx-community/whisper-small" selected>균형 · small (약 250MB)</option>
+                <option value="onnx-community/whisper-large-v3-turbo">정확 · large-v3-turbo (약 800MB, 그래픽 가속 필요)</option></select></div>
+              <div><label class="lb" for="aSpk">화자 수</label><select id="aSpk"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
+              <label class="ck"><input type="checkbox" id="aDiar" checked>화자 구분</label>
+            </div>
+            <div class="row"><button class="btn pri" id="aRun" disabled>변환 시작</button><button class="btn" id="aCancel" hidden>중단</button></div>
+            <div class="bar" id="aBar" hidden><i></i></div>
+            <div class="st" id="aStat" role="status"></div>
+            <p class="warnnote">화자 구분은 말의 목소리 특징을 묶는 방식이라 겹쳐 말하거나 짧은 맞장구가 많으면 틀릴 수 있습니다. 컴퓨터 성능에 따라 1시간 분량은 매우 오래 걸릴 수 있으니, 긴 파일은 나눠서 올리세요. 변환이 끝나면 아래 단계에서 화자 이름·가명을 지정하고 반드시 원본과 대조하세요.</p>
+          </div>
           <div class="card">
-            <div class="ch"><h2><i data-ic="upload"></i>1. 녹취·회의 파일 불러오기</h2></div>
-            <div class="drop" id="drop"><i data-ic="wave"></i><b>변환된 텍스트 파일을 여기에 끌어다 놓으세요</b>줌(.vtt·.srt) · 클로바노트·다글로(.txt) · 로컬 도구 결과(.txt)<br><button class="btn" id="vFileBtn" style="margin-top:12px">파일 선택</button><input type="file" id="vFile" accept=".vtt,.srt,.txt,text/plain,audio/*,video/*,.m4a,.mp3,.wav,.mp4" hidden></div>
-            <div class="audnote" id="audNote" hidden><b>음성 파일은 이 화면에서 직접 글자로 바꿀 수 없습니다.</b>브라우저 화면은 외부 서버나 음성 인식 모델을 쓸 수 없기 때문입니다. 아래 ‘음성 파일 변환 방법’대로 내 컴퓨터에서 변환한 뒤, 만들어진 txt를 올려 주세요.</div>
+            <div class="ch"><h2><i data-ic="upload"></i>녹취·회의 텍스트 불러오기</h2></div>
+            <div class="drop" id="drop"><i data-ic="wave"></i><b>텍스트 파일 또는 음성 파일을 여기에 끌어다 놓으세요</b>음성(.mp3 .m4a .wav .mp4)은 위 ‘음성 파일 바로 변환’으로 · 줌(.vtt·.srt) · 클로바노트·다글로(.txt)<br><button class="btn" id="vFileBtn" style="margin-top:12px">파일 선택</button><input type="file" id="vFile" accept=".vtt,.srt,.txt,text/plain,audio/*,video/*,.m4a,.mp3,.wav,.mp4" hidden></div>
+            <div class="audnote" id="audNote" hidden><b>이 브라우저에서는 음성 변환을 쓸 수 없습니다.</b>최신 Chrome·Edge에서 https 주소(GitHub Pages)로 열어 주세요. 안 되면 아래 ‘다른 방법’의 로컬 도구를 쓰세요.</div>
             <div class="fmtline"><button class="btn sm" id="vSample">샘플 녹취(가상) 불러오기</button><span class="hint" style="margin:0" id="fmtInfo">아직 불러온 파일이 없습니다.</span></div>
             <label class="lb" for="vText">또는 텍스트를 직접 붙여넣기</label>
             <textarea class="plain" id="vText" rows="6" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);resize:vertical;font-size:13px" placeholder="00:00:05 박서연: 안녕하세요…&#10;또는 줌·클로바노트에서 복사한 텍스트"></textarea>
           </div>
           <div class="card">
-            <div class="ch"><h2><i data-ic="mic"></i>음성 파일 변환 방법</h2></div>
+            <div class="ch"><h2><i data-ic="mic"></i>다른 방법: 내 컴퓨터 도구</h2></div>
             <p class="hint">통화 녹음, 줌 회의 녹화, 인터뷰 음성(mp3, m4a, wav, mp4)을 내 컴퓨터에서 화자별 텍스트로 바꿉니다. 오디오는 밖으로 나가지 않습니다.</p>
             <ol class="steps">
               <li>함께 드린 <code>transcribe_local.py</code>와 <code>README_로컬변환도구.md</code>를 내려받습니다.</li>
@@ -903,7 +933,7 @@ const SAMPLE_VTT=`WEBVTT
 박서연: 제 번호는 공일공 일이삼사 오육칠팔이에요. 그리고 아까 말한 건 이삼일 안에 정리할게요.`;
 function vFile(f){
   if(!f)return;
-  if(/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|wav|mp4|aac|flac|ogg|webm|mov)$/i.test(f.name)){$('audNote').hidden=false;toast('음성 파일은 로컬 도구로 먼저 변환해 주세요');return;}
+  if(/^(audio|video)\//.test(f.type)||/\.(mp3|m4a|wav|mp4|aac|flac|ogg|webm|mov)$/i.test(f.name)){if(window.__LTasr&&window.__LTasr.ok){window.__LTasr.setFile(f);toast('음성 파일을 선택했습니다. ‘변환 시작’을 누르세요');}else{$('audNote').hidden=false;}return;}
   $('audNote').hidden=true;
   f.arrayBuffer().then(buf=>{let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){try{t=new TextDecoder('euc-kr').decode(buf);}catch(e2){toast('파일을 읽지 못했습니다');return;}}
     $('vText').value=t;vSet(t);toast(`${f.name} 불러옴`);});
@@ -1055,5 +1085,177 @@ paintIcons();renderPrefs();renderLog();showCase();
 window.__LT={RULES,analyze,applyMask,parseKakao,parseRec,parseTranscript,derive,S,strip,buildPrompt,PROMPTS,vSet,V,buildVoice,go};
 })();
 </script>
+<script>
+/* ===== 브라우저 안 음성 변환 (Transformers.js) ===== */
+(function(){
+'use strict';
+const TJS='https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1';
+const $=id=>document.getElementById(id);
+const LT=window.__LT;
+if(!LT||!$('aRun'))return;
 
-</body></html>
+/*PURE*/
+function fmtTs(sec){sec=Math.max(0,Math.floor(sec));const p=n=>String(n).padStart(2,'0');return p(Math.floor(sec/3600))+':'+p(Math.floor(sec%3600/60))+':'+p(sec%60);}
+function fmtDate(ms){const d=new Date(ms),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function kmeansCos(vecs,k){
+  const n=vecs.length;if(!n)return[];
+  k=Math.max(1,Math.min(k,n));
+  const V=vecs.map(v=>{let m=0;for(const x of v)m+=x*x;m=Math.sqrt(m)||1;return Array.from(v,x=>x/m);});
+  const dot=(a,b)=>{let t=0;for(let i=0;i<a.length;i++)t+=a[i]*b[i];return t;};
+  const C=[V[0]];
+  while(C.length<k){let bi=0,bd=-1;for(let i=0;i<n;i++){let mx=-2;for(const c of C)mx=Math.max(mx,dot(V[i],c));const d=1-mx;if(d>bd){bd=d;bi=i;}}C.push(V[bi]);}
+  let lab=new Array(n).fill(0);
+  for(let it=0;it<30;it++){
+    let ch=false;
+    for(let i=0;i<n;i++){let b=0,bs=-2;for(let j=0;j<k;j++){const sc=dot(V[i],C[j]);if(sc>bs){bs=sc;b=j;}}if(lab[i]!==b){lab[i]=b;ch=true;}}
+    for(let j=0;j<k;j++){const sum=new Array(V[0].length).fill(0);let cnt=0;for(let i=0;i<n;i++)if(lab[i]===j){cnt++;for(let d=0;d<sum.length;d++)sum[d]+=V[i][d];}
+      if(cnt){let m=0;for(const x of sum)m+=x*x;m=Math.sqrt(m)||1;C[j]=sum.map(x=>x/m);}}
+    if(!ch)break;
+  }
+  const map={};let nx=0;return lab.map(l=>(l in map)?map[l]:(map[l]=nx++));
+}
+function buildTranscript(segs,when){
+  const L=['녹취일시: '+when];
+  for(const g of segs)L.push('['+fmtTs(g.s)+'] 화자'+((g.spk||0)+1)+': '+g.text.replace(/\s+/g,' ').trim());
+  return L.join('\n');
+}
+/*ENDPURE*/
+
+/* 워커: 모델은 별도 스레드에서 실행해 화면이 멈추지 않게 함 */
+const WORKER_SRC=`
+import {pipeline,env,AutoProcessor,WavLMForXVector} from '${TJS}';
+env.allowLocalModels=false;
+${kmeansCos.toString()}
+const SR=16000,BLK=300*SR;
+let asr=null,asrKey='',proc=null,sv=null;
+const post=m=>self.postMessage(m);
+const prog=p=>{if(p&&p.status==='progress'&&typeof p.progress==='number')post({t:'dl',f:String(p.file||'').split('/').pop(),p:p.progress/100});};
+self.onmessage=async e=>{
+  const {audio,model,device,lang,k,diar}=e.data;
+  try{
+    const key=model+'|'+device;
+    if(asrKey!==key){
+      post({t:'st',m:'음성 인식 모델을 불러오는 중… (처음에는 내려받느라 오래 걸립니다)'});
+      const big=/large/.test(model);
+      const dtype=device==='webgpu'?(big?{encoder_model:'fp16',decoder_model_merged:'q4'}:{encoder_model:'fp32',decoder_model_merged:'q4'}):'q8';
+      asr=await pipeline('automatic-speech-recognition',model,{device,dtype,progress_callback:prog});
+      asrKey=key;
+    }
+    const segs=[];
+    const nb=Math.ceil(audio.length/BLK);
+    for(let b=0;b<nb;b++){
+      const o=b*BLK;
+      const part=audio.subarray(o,Math.min(audio.length,o+BLK));
+      post({t:'p',p:(b/nb)*(diar?0.8:1),m:'글자로 바꾸는 중… ('+(b+1)+'/'+nb+' 구간)'});
+      const r=await asr(part,{language:lang,task:'transcribe',return_timestamps:true,chunk_length_s:30,stride_length_s:5});
+      for(const c of (r.chunks||[])){
+        const text=(c.text||'').trim();if(!text)continue;
+        const ts=c.timestamp||[0,null];
+        const s=(ts[0]==null?0:ts[0])+o/SR;
+        const en=(ts[1]==null?ts[0]+2:ts[1])+o/SR;
+        segs.push({s,e:en,text});
+      }
+    }
+    if(!segs.length){post({t:'done',segs:[]});return;}
+    if(diar&&k>1&&segs.length>1){
+      if(!sv){
+        post({t:'st',m:'화자 구분 모델을 불러오는 중…'});
+        proc=await AutoProcessor.from_pretrained('Xenova/wavlm-base-plus-sv',{progress_callback:prog});
+        sv=await WavLMForXVector.from_pretrained('Xenova/wavlm-base-plus-sv',{progress_callback:prog});
+      }
+      const vecs=[];
+      for(let i=0;i<segs.length;i++){
+        const g=segs[i];
+        let half=Math.min(7.5,Math.max((g.e-g.s)/2,0.75));
+        const c=(g.s+g.e)/2;
+        let a=Math.max(0,Math.floor((c-half)*SR)),z=Math.min(audio.length,Math.ceil((c+half)*SR));
+        if(z-a<SR*0.5){vecs.push(null);continue;}
+        const inputs=await proc(audio.slice(a,z));
+        const out=await sv(inputs);
+        vecs.push(Array.from(out.embeddings.data));
+        if(i%5===0)post({t:'p',p:0.8+0.2*(i/segs.length),m:'화자를 구분하는 중… ('+(i+1)+'/'+segs.length+')'});
+      }
+      const ok=[],idx=[];vecs.forEach((v,i)=>{if(v){ok.push(v);idx.push(i);}});
+      const lab=kmeansCos(ok,k);
+      let last=0;const spk=new Array(segs.length).fill(null);
+      idx.forEach((i,j)=>{spk[i]=lab[j];});
+      for(let i=0;i<segs.length;i++){if(spk[i]==null)spk[i]=last;last=spk[i];segs[i].spk=spk[i];}
+    }
+    post({t:'done',segs});
+  }catch(err){post({t:'err',m:String(err&&err.message||err)});}
+};`;
+
+let file=null,worker=null,busy=false,cancelled=false;
+const supported=typeof Worker!=='undefined'&&(window.AudioContext||window.webkitAudioContext)&&typeof Blob!=='undefined';
+
+function status(t,p){$('aStat').textContent=t||'';if(p!=null){$('aBar').hidden=false;$('aBar').firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%';}}
+function setBusy(b){busy=b;$('aRun').disabled=b||!file;$('aCancel').hidden=!b;$('aPick').disabled=b;}
+function setFile(f){file=f;$('aName').textContent=f?f.name+' ('+(f.size/1048576).toFixed(1)+'MB)':'선택된 파일 없음';$('aRun').disabled=busy||!f;status('');$('aBar').hidden=true;
+  const card=$('aRun').closest('.card');if(card&&card.scrollIntoView)card.scrollIntoView({block:'nearest',behavior:'smooth'});}
+
+async function decode(f){
+  const buf=await f.arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ctx=new AC({sampleRate:16000});
+  let ab;try{ab=await ctx.decodeAudioData(buf);}finally{try{ctx.close();}catch(e){}}
+  if(ab.sampleRate!==16000){
+    const off=new OfflineAudioContext(ab.numberOfChannels,Math.ceil(ab.duration*16000),16000);
+    const src=off.createBufferSource();src.buffer=ab;src.connect(off.destination);src.start();ab=await off.startRendering();
+  }
+  const n=ab.length,ch=ab.numberOfChannels,out=new Float32Array(n);
+  for(let c=0;c<ch;c++){const d=ab.getChannelData(c);for(let i=0;i<n;i++)out[i]+=d[i]/ch;}
+  return out;
+}
+
+async function hasGPU(){try{return !!(navigator.gpu&&await navigator.gpu.requestAdapter());}catch(e){return false;}}
+
+async function run(){
+  if(!file||busy)return;
+  cancelled=false;setBusy(true);
+  try{
+    status('파일을 읽는 중…',0.02);
+    let audio;
+    try{audio=await decode(file);}catch(e){throw new Error('이 파일을 열 수 없습니다. mp3·m4a·wav 같은 일반 형식인지 확인하세요. (영상은 음성만 따로 추출해 올리면 더 안정적입니다)');}
+    if(audio.length<16000*0.5)throw new Error('소리가 너무 짧거나 비어 있습니다.');
+    const gpu=await hasGPU();
+    const model=$('aModel').value;
+    if(/large/.test(model)&&!gpu)throw new Error('large-v3-turbo는 WebGPU가 되는 브라우저(최신 Chrome·Edge, 그래픽 가속 켜짐)에서만 쓸 수 있습니다. small을 선택해 주세요.');
+    const device=gpu?'webgpu':'wasm';
+    const blob=new Blob([WORKER_SRC],{type:'text/javascript'});
+    const url=URL.createObjectURL(blob);
+    worker=new Worker(url,{type:'module'});
+    const diar=$('aDiar').checked,k=parseInt($('aSpk').value,10)||2;
+    const result=await new Promise((res,rej)=>{
+      worker.onmessage=e=>{const m=e.data;
+        if(m.t==='st')status(m.m);
+        else if(m.t==='dl')status('모델 내려받는 중… '+m.f+' '+Math.round(m.p*100)+'%',0.02+0.0*m.p);
+        else if(m.t==='p')status(m.m,m.p);
+        else if(m.t==='done')res(m.segs);
+        else if(m.t==='err')rej(new Error(m.m));};
+      worker.onerror=e=>rej(new Error('음성 인식 구성요소를 불러오지 못했습니다. 인터넷 연결과 https 주소인지 확인하세요. '+(e.message||'')));
+      worker.postMessage({audio,model,device,lang:'korean',k,diar},[audio.buffer]);
+    });
+    URL.revokeObjectURL(url);
+    if(!result.length)throw new Error('인식된 말이 없습니다. 소리가 작거나 한국어가 아닐 수 있습니다.');
+    const text=buildTranscript(result,fmtDate(file.lastModified||Date.now()));
+    $('vText').value=text;LT.vSet(text);
+    status('완료: '+result.length+'개 문장. 아래 ‘화자 구분’에서 이름·가명을 지정하세요.',1);
+  }catch(e){
+    if(!cancelled)status('실패: '+(e&&e.message||e));
+  }finally{
+    if(worker){worker.terminate();worker=null;}
+    setBusy(false);
+  }
+}
+
+if(!supported){$('audNote').hidden=false;$('aRun').disabled=true;$('aPick').disabled=true;}
+$('aPick').addEventListener('click',()=>$('aFile').click());
+$('aFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)setFile(f);e.target.value='';});
+$('aRun').addEventListener('click',run);
+$('aCancel').addEventListener('click',()=>{cancelled=true;if(worker){worker.terminate();worker=null;}status('중단했습니다.');setBusy(false);});
+window.__LTasr={ok:!!supported,setFile,run,pure:{fmtTs,fmtDate,kmeansCos,buildTranscript}};
+})();
+
+</script>
+</body>
+</html>
