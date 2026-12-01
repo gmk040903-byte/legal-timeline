@@ -408,8 +408,9 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button class="btn" id="aPick">음성 파일 선택</button><input type="file" id="aFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.mp4,.aac,.flac,.ogg,.webm" hidden><span class="fn" id="aName">선택된 파일 없음</span></div>
             <div class="row">
               <div><label class="lb" for="aModel">인식 모델</label><select id="aModel">
+                <option value="auto" selected>자동 선택 (추천) · 컴퓨터에 맞춰 고름</option>
                 <option value="onnx-community/whisper-base">빠름 · base (약 80MB, 한국어 정확도 낮음)</option>
-                <option value="onnx-community/whisper-small" selected>균형 · small (약 250MB)</option>
+                <option value="onnx-community/whisper-small">균형 · small (약 250MB)</option>
                 <option value="onnx-community/whisper-large-v3-turbo">정확 · large-v3-turbo (약 800MB, 그래픽 가속 필요)</option></select></div>
               <div><label class="lb" for="aSpk">화자 수</label><select id="aSpk"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
               <label class="ck"><input type="checkbox" id="aDiar" checked>화자 구분</label>
@@ -1191,7 +1192,16 @@ const supported=typeof Worker!=='undefined'&&(window.AudioContext||window.webkit
 
 function status(t,p){$('aStat').textContent=t||'';if(p!=null){$('aBar').hidden=false;$('aBar').firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%';}}
 function setBusy(b){busy=b;$('aRun').disabled=b||!file;$('aCancel').hidden=!b;$('aPick').disabled=b;}
-function setFile(f){file=f;$('aName').textContent=f?f.name+' ('+(f.size/1048576).toFixed(1)+'MB)':'선택된 파일 없음';$('aRun').disabled=busy||!f;status('');$('aBar').hidden=true;
+function recommend(f){
+  const url=URL.createObjectURL(f),a=new Audio();a.preload='metadata';
+  const done=async d=>{URL.revokeObjectURL(url);if(file!==f)return;const gpu=await hasGPU();if(file!==f)return;
+    const min=d&&isFinite(d)?Math.round(d/60):null;
+    let t='추천: '+(gpu?'large-v3-turbo (이 컴퓨터는 그래픽 가속 가능)':'small (그래픽 가속 없음)');
+    if(min!==null){t=(min<1?'1분 미만':'약 '+min+'분')+' 분량. '+t;if(!gpu&&min>20)t+='. 20분이 넘어 오래 걸릴 수 있으니 나눠서 올리는 것을 권합니다';}
+    if(!$('aRun').disabled&&!busy)status(t);};
+  a.onloadedmetadata=()=>done(a.duration);a.onerror=()=>done(null);a.src=url;
+}
+function setFile(f){file=f;$('aName').textContent=f?f.name+' ('+(f.size/1048576).toFixed(1)+'MB)':'선택된 파일 없음';$('aRun').disabled=busy||!f;status('');$('aBar').hidden=true;if(f)recommend(f);
   const card=$('aRun').closest('.card');if(card&&card.scrollIntoView)card.scrollIntoView({block:'nearest',behavior:'smooth'});}
 
 async function decode(f){
@@ -1219,7 +1229,8 @@ async function run(){
     try{audio=await decode(file);}catch(e){throw new Error('이 파일을 열 수 없습니다. mp3·m4a·wav 같은 일반 형식인지 확인하세요. (영상은 음성만 따로 추출해 올리면 더 안정적입니다)');}
     if(audio.length<16000*0.5)throw new Error('소리가 너무 짧거나 비어 있습니다.');
     const gpu=await hasGPU();
-    const model=$('aModel').value;
+    let model=$('aModel').value;
+    if(model==='auto'){model=gpu?'onnx-community/whisper-large-v3-turbo':'onnx-community/whisper-small';}
     if(/large/.test(model)&&!gpu)throw new Error('large-v3-turbo는 WebGPU가 되는 브라우저(최신 Chrome·Edge, 그래픽 가속 켜짐)에서만 쓸 수 있습니다. small을 선택해 주세요.');
     const device=gpu?'webgpu':'wasm';
     const blob=new Blob([WORKER_SRC],{type:'text/javascript'});
