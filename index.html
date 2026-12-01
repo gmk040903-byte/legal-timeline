@@ -279,6 +279,13 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
 .asr .bar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin-top:12px}
 .asr .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 .asr .st{margin-top:8px;font-size:13px;color:var(--muted);min-height:1.5em}
+.asr .rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:14px}
+.asr .rec b{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
+.asr .rec span{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.asr .minfo{margin-top:10px;font-size:13px;line-height:1.7;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.asr .minfo b{font-weight:700}
+.asr .minfo .ok{color:var(--ok);font-weight:700}
+.asr .minfo .no{color:var(--warn);font-weight:700}
 .asr .fn{font-size:13px;color:var(--muted)}
 </style>
 
@@ -409,13 +416,14 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
             <div class="row">
               <div><label class="lb" for="aModel">인식 모델</label><select id="aModel">
                 <option value="auto" selected>자동 선택 (추천) · 컴퓨터에 맞춰 고름</option>
-                <option value="onnx-community/whisper-base">빠름 · base (약 80MB, 한국어 정확도 낮음)</option>
                 <option value="onnx-community/whisper-small">균형 · small (약 250MB)</option>
                 <option value="onnx-community/whisper-large-v3-turbo">정확 · large-v3-turbo (약 800MB, 그래픽 가속 필요)</option></select></div>
               <div><label class="lb" for="aSpk">화자 수</label><select id="aSpk"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></div>
               <label class="ck"><input type="checkbox" id="aDiar" checked>화자 구분</label>
             </div>
-            <div class="row"><button class="btn pri" id="aRun" disabled>변환 시작</button><button class="btn" id="aCancel" hidden>중단</button></div>
+            <div class="minfo" id="aInfo"></div>
+            <div class="row"><button class="btn pri" id="aRun" disabled>변환 시작</button><select id="aPreSel" aria-label="미리 받을 모델"><option value="all" selected>미리 받기: 전체 (약 1.1GB)</option><option value="small">미리 받기: small만 (약 250MB)</option><option value="turbo">미리 받기: large-v3-turbo만 (약 800MB)</option></select><button class="btn" id="aPre">미리 받기</button><button class="btn" id="aCancel" hidden>중단</button></div>
+            <p class="hint" style="margin:8px 0 0">‘미리 받기’는 목록에서 고른 인식 모델과 화자 구분 모델을 파일 없이 먼저 내려받습니다. ‘전체’는 컴퓨터 사양에 따라 느리거나 안 되는 모델도 있으니 필요할 때만 쓰세요. 한 번 받아 두면 인식 모델과 화자 구분 모델이 브라우저에 저장되어 이후에는 다시 받지 않습니다. 수백 MB이니 와이파이에서 하세요.</p>
             <div class="bar" id="aBar" hidden><i></i></div>
             <div class="st" id="aStat" role="status"></div>
             <p class="warnnote">화자 구분은 말의 목소리 특징을 묶는 방식이라 겹쳐 말하거나 짧은 맞장구가 많으면 틀릴 수 있습니다. 컴퓨터 성능에 따라 1시간 분량은 매우 오래 걸릴 수 있으니, 긴 파일은 나눠서 올리세요. 변환이 끝나면 아래 단계에서 화자 이름·가명을 지정하고 반드시 원본과 대조하세요.</p>
@@ -1131,18 +1139,31 @@ ${kmeansCos.toString()}
 const SR=16000,BLK=300*SR;
 let asr=null,asrKey='',proc=null,sv=null;
 const post=m=>self.postMessage(m);
-const prog=p=>{if(p&&p.status==='progress'&&typeof p.progress==='number')post({t:'dl',f:String(p.file||'').split('/').pop(),p:p.progress/100});};
+let label='';
+const prog=p=>{if(p&&p.status==='progress'&&typeof p.progress==='number')post({t:'dl',f:label+' · '+String(p.file||'').split('/').pop(),p:p.progress/100});};
+async function loadAsr(model,device){
+  const key=model+'|'+device;
+  if(asrKey===key)return;
+  if(asr&&asr.dispose){try{await asr.dispose();}catch(e){}asr=null;}
+  label=model.split('/').pop();
+  post({t:'st',m:'음성 인식 모델을 불러오는 중… ('+label+')'});
+  const big=/large/.test(model);
+  const dtype=device==='webgpu'?(big?{encoder_model:'fp16',decoder_model_merged:'q4'}:{encoder_model:'fp32',decoder_model_merged:'q4'}):'q8';
+  asr=await pipeline('automatic-speech-recognition',model,{device,dtype,progress_callback:prog});
+  asrKey=key;
+}
+async function loadSv(){
+  if(sv)return;
+  label='화자 구분 모델';
+  post({t:'st',m:'화자 구분 모델을 불러오는 중…'});
+  proc=await AutoProcessor.from_pretrained('Xenova/wavlm-base-plus-sv',{progress_callback:prog});
+  sv=await WavLMForXVector.from_pretrained('Xenova/wavlm-base-plus-sv',{progress_callback:prog});
+}
 self.onmessage=async e=>{
   const {audio,model,device,lang,k,diar}=e.data;
   try{
-    const key=model+'|'+device;
-    if(asrKey!==key){
-      post({t:'st',m:'음성 인식 모델을 불러오는 중… (처음에는 내려받느라 오래 걸립니다)'});
-      const big=/large/.test(model);
-      const dtype=device==='webgpu'?(big?{encoder_model:'fp16',decoder_model_merged:'q4'}:{encoder_model:'fp32',decoder_model_merged:'q4'}):'q8';
-      asr=await pipeline('automatic-speech-recognition',model,{device,dtype,progress_callback:prog});
-      asrKey=key;
-    }
+    if(e.data.type==='preload'){for(const it of e.data.list)await loadAsr(it.model,it.device);await loadSv();post({t:'done',segs:[]});return;}
+    await loadAsr(model,device);
     const segs=[];
     const nb=Math.ceil(audio.length/BLK);
     for(let b=0;b<nb;b++){
@@ -1160,11 +1181,7 @@ self.onmessage=async e=>{
     }
     if(!segs.length){post({t:'done',segs:[]});return;}
     if(diar&&k>1&&segs.length>1){
-      if(!sv){
-        post({t:'st',m:'화자 구분 모델을 불러오는 중…'});
-        proc=await AutoProcessor.from_pretrained('Xenova/wavlm-base-plus-sv',{progress_callback:prog});
-        sv=await WavLMForXVector.from_pretrained('Xenova/wavlm-base-plus-sv',{progress_callback:prog});
-      }
+      await loadSv();
       const vecs=[];
       for(let i=0;i<segs.length;i++){
         const g=segs[i];
@@ -1191,7 +1208,7 @@ let file=null,worker=null,busy=false,cancelled=false;
 const supported=typeof Worker!=='undefined'&&(window.AudioContext||window.webkitAudioContext)&&typeof Blob!=='undefined';
 
 function status(t,p){$('aStat').textContent=t||'';if(p!=null){$('aBar').hidden=false;$('aBar').firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%';}}
-function setBusy(b){busy=b;$('aRun').disabled=b||!file;$('aCancel').hidden=!b;$('aPick').disabled=b;}
+function setBusy(b){busy=b;$('aRun').disabled=b||!file;$('aPre').disabled=b;$('aPreSel').disabled=b;$('aCancel').hidden=!b;$('aPick').disabled=b;}
 function recommend(f){
   const url=URL.createObjectURL(f),a=new Audio();a.preload='metadata';
   const done=async d=>{URL.revokeObjectURL(url);if(file!==f)return;const gpu=await hasGPU();if(file!==f)return;
@@ -1251,7 +1268,7 @@ async function run(){
     if(!result.length)throw new Error('인식된 말이 없습니다. 소리가 작거나 한국어가 아닐 수 있습니다.');
     const text=buildTranscript(result,fmtDate(file.lastModified||Date.now()));
     $('vText').value=text;LT.vSet(text);
-    status('완료: '+result.length+'개 문장. 아래 ‘화자 구분’에서 이름·가명을 지정하세요.',1);
+    refreshInfo();status('완료: '+result.length+'개 문장. 아래 ‘화자 구분’에서 이름·가명을 지정하세요.',1);
   }catch(e){
     if(!cancelled)status('실패: '+(e&&e.message||e));
   }finally{
@@ -1260,10 +1277,72 @@ async function run(){
   }
 }
 
-if(!supported){$('audNote').hidden=false;$('aRun').disabled=true;$('aPick').disabled=true;}
+
+const MDESC={
+ 'onnx-community/whisper-small':{n:'small',mb:250,d:'속도와 정확도의 균형 모델입니다. 대부분의 컴퓨터에서 돌아가며 일상 대화는 무난하게 받아 적지만, 법률 용어와 숫자는 틀릴 수 있습니다.'},
+ 'onnx-community/whisper-large-v3-turbo':{n:'large-v3-turbo',mb:800,d:'가장 정확한 모델입니다. 그래픽 가속(WebGPU)이 되는 최신 Chrome·Edge에서만 쓸 수 있고, 처음 받는 용량이 큽니다.'}
+};
+const SV_ID='Xenova/wavlm-base-plus-sv';
+async function cachedUrls(){try{if(!window.caches)return null;const c=await caches.open('transformers-cache');return (await c.keys()).map(r=>r.url);}catch(e){return null;}}
+function needFiles(model,device){
+  if(device!=='webgpu')return['encoder_model_quantized.onnx','decoder_model_merged_quantized.onnx'];
+  return [/large/.test(model)?'encoder_model_fp16.onnx':'encoder_model.onnx','decoder_model_merged_q4.onnx'];
+}
+function hasModel(urls,model,device){return needFiles(model,device).every(f=>urls.some(u=>u.includes('/'+model+'/')&&u.split('?')[0].endsWith('/'+f)));}
+function hasSv(urls){return urls.some(u=>u.includes('/'+SV_ID+'/')&&/\.onnx(\?|$)/.test(u));}
+let gpuCache=null;
+async function refreshInfo(){
+  const box=$('aInfo');if(!box)return;
+  const gpu=gpuCache===null?(gpuCache=await hasGPU()):gpuCache,device=gpu?'webgpu':'wasm';
+  const sel=$('aModel').value;
+  const model=sel==='auto'?(gpu?'onnx-community/whisper-large-v3-turbo':'onnx-community/whisper-small'):sel;
+  const m=MDESC[model];if(!m){box.textContent='';return;}
+  const urls=await cachedUrls();
+  let st;
+  if(urls===null)st='<span class="no">저장 여부를 확인할 수 없습니다</span> (시크릿 창이거나 이 브라우저가 저장소 확인을 막았습니다)';
+  else if(hasModel(urls,model,device))st='<span class="ok">이 브라우저에 이미 내려받아 저장되어 있습니다</span>';
+  else st='<span class="no">아직 내려받지 않은 모델입니다</span> · 처음 변환할 때 약 '+m.mb+'MB를 받습니다';
+  let sv='';
+  if($('aDiar').checked&&urls!==null)sv='<br>화자 구분 모델: '+(hasSv(urls)?'<span class="ok">저장되어 있음</span>':'<span class="no">아직 내려받지 않음</span> (약 100MB)');
+  const warn=(/large/.test(model)&&!gpu)?'<br><span class="no">이 컴퓨터는 그래픽 가속이 안 되어 이 모델을 쓸 수 없습니다.</span>':'';
+  box.innerHTML='<b>'+(sel==='auto'?'자동 선택 → '+m.n:m.n)+'</b> · '+m.d+'<br>'+st+sv+warn;
+}
+async function preload(sel){
+  if(busy)return;
+  
+  cancelled=false;setBusy(true);
+  try{
+    const gpu=await hasGPU(),device=gpu?'webgpu':'wasm';
+    const SMALL='onnx-community/whisper-small',TURBO='onnx-community/whisper-large-v3-turbo';
+    let names=[];
+    if(sel==='small')names=[SMALL];
+    else if(sel==='turbo'){if(!gpu)throw new Error('large-v3-turbo는 그래픽 가속(WebGPU)이 되는 컴퓨터에서만 쓸 수 있어 받지 않았습니다. 이 컴퓨터에서는 small을 권장합니다.');names=[TURBO];}
+    else{names=[SMALL].concat(gpu?[TURBO]:[]);if(!confirm('전체 내려받기는 '+(gpu?'약 1.1GB':'약 350MB')+'입니다. 계속할까요?'+(gpu?'':'\n(이 컴퓨터는 그래픽 가속이 안 되어 large-v3-turbo는 제외됩니다)'))){setBusy(false);return;}}
+    const list=names.map(m=>({model:m,device}));
+    try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();}catch(e){}
+    const url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+    worker=new Worker(url,{type:'module'});
+    status('미리 내려받기를 시작합니다… ('+names.map(n=>n.split('/').pop()).join(', ')+' + 화자 구분)',0.02);
+    await new Promise((res,rej)=>{
+      worker.onmessage=e=>{const m=e.data;
+        if(m.t==='st')status(m.m);
+        else if(m.t==='dl')status('내려받는 중… '+m.f+' '+Math.round(m.p*100)+'%');
+        else if(m.t==='done')res();
+        else if(m.t==='err')rej(new Error(m.m));};
+      worker.onerror=e=>rej(new Error('구성요소를 불러오지 못했습니다. 인터넷 연결과 https 주소인지 확인하세요. '+(e.message||'')));
+      worker.postMessage({type:'preload',list});
+    });
+    URL.revokeObjectURL(url);
+    refreshInfo();status('준비 완료: '+names.map(n=>n.split('/').pop()).join(', ')+' 모델이 저장되었습니다. 다음부터는 다시 받지 않습니다.',1);
+  }catch(e){if(!cancelled)status('실패: '+(e&&e.message||e));}
+  finally{if(worker){worker.terminate();worker=null;}setBusy(false);}
+}
+if(!supported){$('audNote').hidden=false;$('aRun').disabled=true;$('aPick').disabled=true;$('aPre').disabled=true;$('aPreSel').disabled=true;}
 $('aPick').addEventListener('click',()=>$('aFile').click());
 $('aFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];if(f)setFile(f);e.target.value='';});
 $('aRun').addEventListener('click',run);
+$('aPre').addEventListener('click',()=>preload($('aPreSel').value));
+$('aModel').addEventListener('change',refreshInfo);$('aDiar').addEventListener('change',refreshInfo);refreshInfo();
 $('aCancel').addEventListener('click',()=>{cancelled=true;if(worker){worker.terminate();worker=null;}status('중단했습니다.');setBusy(false);});
 window.__LTasr={ok:!!supported,setFile,run,pure:{fmtTs,fmtDate,kmeansCos,buildTranscript}};
 })();
