@@ -279,6 +279,13 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
 .asr .bar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin-top:12px}
 .asr .bar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
 .asr .st{margin-top:8px;font-size:13px;color:var(--muted);min-height:1.5em}
+.ocrbox{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.ocrbox .orow{display:flex;flex-wrap:wrap;gap:8px 12px}
+.ocrbox label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.ocrbox input[type=text]{width:130px}
+.obar{height:8px;border-radius:99px;background:var(--card);overflow:hidden;margin-top:10px}
+.obar>i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.ost{margin:8px 0 0;font-size:13px;min-height:1.4em}
 .asr .rec{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;justify-content:space-between;background:var(--accent-soft);border:1px solid var(--accent);border-radius:12px;padding:12px 14px;margin-top:14px}
 .asr .rec b{display:block;font-size:12.5px;color:var(--muted);font-weight:500}
 .asr .rec span{display:block;font-size:15px;font-weight:700;color:var(--ink)}
@@ -373,7 +380,16 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
     <section class="view" id="v-evidence" hidden>
       <div class="two">
         <div class="card" id="p1">
-          <div class="ch"><h2><i data-ic="file"></i>증거 원문</h2><button class="btn sm" id="fileBtn" style="margin-left:auto" title="텍스트 파일만 가능합니다. 음성 파일은 음성 변환 탭을 이용하세요">파일 불러오기 (.txt)</button><input type="file" id="file" accept=".txt,text/plain" hidden></div>
+          <div class="ch"><h2><i data-ic="file"></i>증거 원문</h2><button class="btn sm" id="imgBtn" style="margin-left:auto" title="카톡·문자 캡처 이미지에서 글자를 읽어 옵니다">이미지로 불러오기 (캡처)</button><button class="btn sm" id="fileBtn" title="텍스트 파일만 가능합니다. 음성 파일은 음성 변환 탭을 이용하세요">파일 불러오기 (.txt)</button><input type="file" id="file" accept=".txt,text/plain" hidden></div>
+          <div class="ocrbox" id="ocrBox" hidden>
+            <b>캡처 이미지에서 글자 읽기 (초안)</b>
+            <p class="hint" style="margin:4px 0 8px">카톡·문자 대화 캡처를 올리면 말풍선의 위치로 ‘나/상대’를, 화면의 날짜·시간 표시로 일시를 채워 증거 원문에 넣습니다. 이미지는 이 브라우저 안에서만 처리되고 밖으로 전송되지 않습니다. 여러 장은 한 번에 고르면 이름순으로 이어 붙입니다.</p>
+            <div class="orow"><label>내 이름<input type="text" id="oMe" value="나"></label><label>상대 이름<input type="text" id="oOther" value="상대방"></label><label>날짜에 연도가 없을 때 연도<input type="text" id="oYear" placeholder="예: 2024" inputmode="numeric"></label></div>
+            <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri sm" id="imgPick">캡처 이미지 선택</button></div><input type="file" id="imgFile" accept="image/*" multiple hidden>
+            <div class="obar" id="ocrBar" hidden><i></i></div>
+            <p class="ost" id="ocrSt" role="status"></p>
+            <p class="warnnote" style="margin-top:8px">글자 인식은 틀릴 수 있습니다. 특히 숫자(계좌·전화·금액)와 시간, 이름은 원본 캡처와 하나씩 대조해 고치세요. ⚠가 붙은 곳은 확실하지 않은 부분입니다.</p>
+          </div>
           <div class="evtabs" id="evtabs"></div>
           <div class="row2">
             <div><label class="lb">증거 종류</label><div class="seg" id="kindSeg"><button data-k="kakao">카카오톡 대화</button><button data-k="rec">녹취록</button><button data-k="sms">문자·메신저</button></div></div>
@@ -963,6 +979,224 @@ $('evtabs').addEventListener('click',e=>{
 });
 $('maskBtn').addEventListener('click',()=>{recompute();const p=D.per[cc().active];if(!p.ev.text.trim()){toast('원문을 먼저 입력하세요');return;}logA(`${p.ev.no||'증거'}에 자동 가림 ${p.a.nRule}건, 단어 치환 ${p.a.nWord}건을 적용했습니다`,'lock');toast(`자동 가림 ${p.a.nRule}건, 단어 치환 ${p.a.nWord}건을 적용했습니다`);});
 $('fileBtn').addEventListener('click',()=>$('file').click());
+$('imgBtn').addEventListener('click',()=>{$('ocrBox').hidden=!$('ocrBox').hidden;});
+$('imgPick').addEventListener('click',()=>$('imgFile').click());
+$('imgFile').addEventListener('change',e=>{ocrImages(e.target.files);e.target.value='';});
+/*OCRPURE*/
+const OCR_TIME=/(오전|오후|오건|오훈)?\s*(\d{1,2})\s*[:;.·]\s*(\d{2})(?!\d)/;
+const OCR_DATE=/(\d{4})\s*[년.\-\/]\s*(\d{1,2})\s*[월.\-\/]\s*(\d{1,2})\s*일?/;
+function ocrNormTime(m){let ap=m[1]||'';if(ap==='오건')ap='오전';if(ap==='오훈')ap='오후';
+  const h=+m[2],mi=+m[3];if(h>24||mi>59)return null;return{ap,h,mi,text:(ap?ap+' ':'')+h+':'+String(mi).padStart(2,'0')};}
+/* words: [{text,x0,y0,x1,y1,conf}] → rows → segments(가로로 크게 떨어진 덩어리는 분리) */
+function ocrSegments(words){
+  const ws=words.filter(w=>w&&String(w.text).trim()&&w.x1>w.x0&&w.y1>w.y0).map(w=>({...w,text:String(w.text).trim()}));
+  ws.sort((a,b)=>(a.y0+a.y1)-(b.y0+b.y1));
+  const rows=[];
+  for(const w of ws){
+    const h=w.y1-w.y0;let hit=null;
+    for(const r of rows){const ov=Math.min(r.y1,w.y1)-Math.max(r.y0,w.y0);if(ov>0.5*Math.min(r.y1-r.y0,h)){hit=r;break;}}
+    if(hit){hit.w.push(w);hit.y0=Math.min(hit.y0,w.y0);hit.y1=Math.max(hit.y1,w.y1);}else rows.push({y0:w.y0,y1:w.y1,w:[w]});
+  }
+  const segs=[];
+  for(const r of rows){
+    r.w.sort((a,b)=>a.x0-b.x0);
+    const H=r.w.map(w=>w.y1-w.y0).sort((a,b)=>a-b)[Math.floor(r.w.length/2)]||10;
+    let cur=null;
+    for(let wi=0;wi<r.w.length;wi++){
+      const w=r.w[wi],nx=r.w[wi+1];
+      const timeStart=/^(오전|오후|오건)$/.test(w.text)&&nx&&/^\d{1,2}\s*[:;.]\s*\d{2}$/.test(nx.text);
+      if(cur&&!timeStart&&w.x0-cur.x1<=H*1.8){cur.words.push(w);cur.x1=Math.max(cur.x1,w.x1);cur.y0=Math.min(cur.y0,w.y0);cur.y1=Math.max(cur.y1,w.y1);}
+      else{if(cur)segs.push(cur);cur={words:[w],x0:w.x0,x1:w.x1,y0:w.y0,y1:w.y1};}
+    }
+    if(cur)segs.push(cur);
+  }
+  const isHg=c=>/[가-힣]/.test(c);
+  for(const g of segs){
+    const hs=g.words.map(w=>w.y1-w.y0).sort((a,b)=>a-b),H=hs[Math.floor(hs.length/2)]||10;
+    let t=g.words[0].text;
+    for(let i=1;i<g.words.length;i++){const a=g.words[i-1],b=g.words[i];const gap=b.x0-a.x1;
+      t+=(gap<H*0.3&&isHg(a.text.slice(-1))&&isHg(b.text[0])?'':' ')+b.text;}
+    g.text=t;g.conf=g.words.reduce((a,w)=>a+(w.conf==null?80:w.conf),0)/g.words.length;g.h=g.y1-g.y0;g.cy=(g.y0+g.y1)/2;}
+  return segs.sort((a,b)=>a.cy-b.cy||a.x0-b.x0);
+}
+/* 말풍선 위치로 '나/상대'를 가르고, 시간·날짜를 붙여 증거 원문(문자·메신저 형식)으로 만듭니다 */
+function ocrScore(g){
+  const t=g.text.replace(/\s+/g,'');if(!t)return 0;
+  const valid=(t.match(/[가-힣0-9A-Za-z:.,\-~?!()\/@%]/g)||[]).length/t.length;
+  const tok=g.text.split(/\s+/);const singles=tok.filter(x=>/^[가-힣]$/.test(x)).length/tok.length;
+  return (g.conf/100)*valid*(1-0.7*singles)+0.002*t.length;
+}
+/* 여러 번 읽은 결과(segs 배열들)에서 같은 자리에 겹친 덩어리는 점수가 높은 쪽만 남김 */
+function ocrMergeSegs(lists){
+  const all=[];for(const l of lists)for(const g of l)all.push({...g,score:ocrScore(g)});
+  all.sort((a,b)=>b.score-a.score);const kept=[];
+  for(const g of all){
+    const dup=kept.some(k=>{const ox=Math.min(k.x1,g.x1)-Math.max(k.x0,g.x0),oy=Math.min(k.y1,g.y1)-Math.max(k.y0,g.y0);if(ox<=0||oy<=0)return false;
+      return oy/Math.min(k.y1-k.y0,g.y1-g.y0)>0.5&&ox/Math.min(k.x1-k.x0,g.x1-g.x0)>0.25;});
+    if(!dup)kept.push(g);
+  }
+  return kept.sort((a,b)=>a.cy-b.cy||a.x0-b.x0);
+}
+function ocrLayout(words,W,opt){return ocrLayoutSegs(ocrSegments(words),W,opt);}
+function ocrLayoutSegs(segs,W,opt){
+  opt=opt||{};const me=opt.me||'나',other=opt.other||'상대방';
+  let date=opt.date||null;const warns={noTime:0,lowConf:0,dateYear:0};
+  const items=[];const times=[];
+  for(const g of segs){
+    let t=g.text.replace(/\s+/g,' ').trim();
+    const cxm=(g.x0+g.x1)/2,centered=cxm>W*0.25&&cxm<W*0.75;
+    const dm=t.match(OCR_DATE);
+    if(dm&&/년|월|일|[.\-\/]/.test(t)&&t.length<=dm[0].length+12&&centered){items.push({type:'date',y:g.cy,date:{y:+dm[1],m:+dm[2],d:+dm[3]}});continue;}
+    const dm2=t.match(/(\d{1,2})\s*월\s*(\d{1,2})/);
+    if(dm2&&centered&&t.length<=14&&!OCR_TIME.test(t)){const yr=(date&&date.y)||opt.year||new Date().getFullYear();warns.dateYear++;items.push({type:'date',y:g.cy,date:{y:yr,m:+dm2[1],d:+dm2[2]}});continue;}
+    const tm=t.match(OCR_TIME);
+    if(tm){
+      const rest=(t.slice(0,tm.index)+' '+t.slice(tm.index+tm[0].length)).replace(/\s+/g,' ').trim();
+      if(/^[\d\s]{0,3}$/.test(rest)||rest.length<=1){const nt=ocrNormTime(tm);if(nt){times.push({...nt,cy:g.cy,x0:g.x0,x1:g.x1,h:g.h,unc:!!g.uncertain});continue;}}
+      // 말풍선 글자와 같은 줄에 붙어 읽힌 시간: 시간 표시가 맨 앞이나 맨 뒤일 때만 떼어 냄
+      if(tm.index===0||tm.index+tm[0].length>=t.length-2){const nt=ocrNormTime(tm);if(nt&&tm[1]){times.push({...nt,cy:g.cy,x0:g.x0,x1:g.x1,h:g.h,unc:true});t=rest;}}
+    }
+    if(/^\d{1,2}$/.test(t))continue;           // 안 읽은 사람 수 '1'
+    if(!t)continue;
+    items.push({type:'line',y:g.cy,t,g});
+  }
+  // 말풍선 묶기
+  const bubbles=[];let cur=null;
+  const flush=()=>{if(cur){bubbles.push(cur);cur=null;}};
+  const timeEnds=(c,g)=>times.some(t=>Math.abs(t.cy-c.lastCy)<c.h*0.8&&t.cy<g.cy-g.h*0.3);
+  for(const it of items){
+    if(it.type==='date'){flush();bubbles.push({type:'date',y:it.y,date:it.date});continue;}
+    const g=it.g;
+    if(cur&&Math.abs(g.x0-cur.x0)<=W*0.045&&g.y0-cur.y1<=Math.max(g.h,cur.h)*0.75&&g.y0>=cur.y0&&!timeEnds(cur,g)){
+      cur.lines.push(it.t);cur.lastCy=g.cy;cur.y1=Math.max(cur.y1,g.y1);cur.x1=Math.max(cur.x1,g.x1);cur.confs.push(g.conf);cur.h=Math.max(cur.h,g.h);
+    }else{flush();cur={type:'msg',lines:[it.t],lastCy:g.cy,x0:g.x0,x1:g.x1,y0:g.y0,y1:g.y1,h:g.h,confs:[g.conf],y:g.cy};}
+  }
+  flush();
+  const msgs=bubbles.filter(b=>b.type==='msg');
+  for(const b of msgs){b.mine=(W-b.x1)<b.x0;b.text=b.lines.join(' ').replace(/\s+/g,' ').trim();b.time=null;b.cyLast=b.y1-b.h/2;}
+  // 시간 붙이기: 세로로 가장 가까운 말풍선
+  for(const t of times){
+    let best=null,bd=1e9;
+    for(const b of msgs){const d=Math.abs(t.cy-b.cyLast);const inside=t.cy>=b.y0-b.h&&t.cy<=b.y1+b.h;if(inside&&d<bd){bd=d;best=b;}}
+    if(best&&!best.time)best.time=t;
+  }
+  // 같은 분에 연속된 같은 사람의 메시지는 마지막에만 시간이 표시되므로 뒤에서 앞으로 채움
+  let carry=null,carrySide=null,carryAt=-1;
+  for(let i=bubbles.length-1;i>=0;i--){
+    const b=bubbles[i];if(b.type!=='msg'){carry=null;continue;}
+    if(b.time){carry=b.time;carrySide=b.mine;}
+    else if(carry&&carrySide===b.mine){b.time=carry;b.inferred=true;}
+    else carry=null;
+  }
+  const out=[];let lastDate=null,lastTime=null;
+  const fmtDate=d=>d.y+'년 '+d.m+'월 '+d.d+'일';
+  for(const b of bubbles){
+    if(b.type==='date'){date=b.date;}
+    else{
+      if(date&&(!lastDate||fmtDate(lastDate)!==fmtDate(date))){out.push(fmtDate(date));lastDate=date;}
+      let tt=b.time;
+      const tFlag=!tt||tt.unc;if(tFlag)warns.noTime++;if(!tt)tt=lastTime||{text:'오전 12:00'};
+      lastTime=tt;
+      const low=b.confs.reduce((a,c)=>a+c,0)/b.confs.length<70;
+      if(low)warns.lowConf++;
+      out.push(tt.text+'\t'+(b.mine?me:other)+'\t'+b.text+(tFlag?' ⚠시간확인':'')+(low?' ⚠':''));
+    }
+  }
+  return{text:out.join('\n'),warns,date,count:msgs.length};
+}
+/*ENDOCRPURE*/
+
+/* ---------- 이미지(캡처) → 글자 읽기(OCR) 초안 ---------- */
+const TESS_URL='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+const TESS_LANG='https://cdn.jsdelivr.net/npm/@tesseract.js-data/kor/4.0.0_best_int';
+const IMG_EXT=/\.(png|jpe?g|webp|bmp|gif|heic|heif)$/i;
+const isImage=f=>/^image\//.test(f.type)||IMG_EXT.test(f.name);
+let tessWorker=null,tessLoading=null,ocrBusy=false;
+function loadScript(url){return new Promise((res,rej)=>{if(window.Tesseract)return res();const s=document.createElement('script');s.src=url;s.onload=res;s.onerror=()=>rej(new Error('글자 인식 구성요소를 불러오지 못했습니다. 인터넷 연결과 https 주소인지 확인하세요.'));document.head.appendChild(s);});}
+async function getTess(setSt){
+  if(tessWorker)return tessWorker;
+  if(!tessLoading)tessLoading=(async()=>{
+    await loadScript(TESS_URL);
+    setSt('한국어 글자 인식 모델을 불러오는 중… (처음 한 번 수십 MB)');
+    const w=await Tesseract.createWorker('kor',1,{langPath:TESS_LANG,gzip:true,logger:m=>{if(m.status==='loading language traineddata'&&typeof m.progress==='number')setSt('한국어 글자 인식 모델 내려받는 중… '+Math.round(m.progress*100)+'%');}});
+    tessWorker=w;return w;
+  })().catch(e=>{tessLoading=null;throw e;});
+  return tessLoading;
+}
+function loadImg(f){return new Promise((res,rej)=>{const u=URL.createObjectURL(f),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i);};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('이미지를 열 수 없습니다: '+f.name+' (HEIC는 JPG나 PNG로 바꿔 주세요)'));};i.src=u;});}
+function prepCanvas(img,mode,scale,invert){
+  const c=document.createElement('canvas');c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);
+  const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);
+  const d=x.getImageData(0,0,c.width,c.height),p=d.data;
+  for(let i=0;i<p.length;i+=4){let g=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];if(invert)g=255-g;const v=mode==='gray'?g:(g<110?0:255);p[i]=p[i+1]=p[i+2]=v;}
+  x.putImageData(d,0,0);return c;
+}
+function meanLum(img){const c=document.createElement('canvas');c.width=64;c.height=Math.max(1,Math.round(64*img.height/img.width));const x=c.getContext('2d');x.drawImage(img,0,0,c.width,c.height);const p=x.getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<p.length;i+=4)s+=0.299*p[i]+0.587*p[i+1]+0.114*p[i+2];return s/(p.length/4);}
+const toSeg=r=>ocrSegments(r.data.words.map(x=>({text:x.text,x0:x.bbox.x0,y0:x.bbox.y0,x1:x.bbox.x1,y1:x.bbox.y1,conf:x.confidence})));
+async function ocrOne(f,w,opt,setSt,tag){
+  const img=await loadImg(f);
+  const scale=img.width<900?2:1;
+  const invert=meanLum(img)<100;
+  const lists=[];
+  for(const [mode,psm,lab] of [['gray','6','1/2'],['bin','6','2/2']]){
+    setSt(tag+'글자를 읽는 중… ('+lab+')');
+    await w.setParameters({tessedit_pageseg_mode:psm,preserve_interword_spaces:'1'});
+    const r=await w.recognize(prepCanvas(img,mode,scale,invert));
+    lists.push(toSeg(r));
+  }
+  let segs=ocrMergeSegs(lists);
+  // 시간 표시는 틀리면 연표가 어긋나므로 확대해서 한 번 더 읽어 서로 다르면 확인 표시
+  setSt(tag+'시간 표시를 다시 확인하는 중…');
+  await w.setParameters({tessedit_pageseg_mode:'7'});
+  const base=prepCanvas(img,'gray',scale,invert);
+  for(const g of segs){
+    const m=g.text.match(OCR_TIME);if(!m)continue;
+    const rest=(g.text.slice(0,m.index)+g.text.slice(m.index+m[0].length)).replace(/\s+/g,'');if(rest.length>1)continue;
+    const pad=Math.round(g.h*0.5),cw=g.x1-g.x0+pad*2,ch=g.y1-g.y0+pad*2;
+    const c=document.createElement('canvas');c.width=cw*3;c.height=ch*3;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);
+    cx.drawImage(base,Math.max(0,g.x0-pad),Math.max(0,g.y0-pad),cw,ch,0,0,c.width,c.height);
+    try{const r=await w.recognize(c);const t2=(r.data.text||'').replace(/\s+/g,' ').trim();const m2=t2.match(OCR_TIME);
+      if(m2){const a=ocrNormTime(m),b=ocrNormTime(m2);if(a&&b){if(a.text!==b.text||(a.ap&&b.ap&&a.ap!==b.ap)){g.uncertain=true;g.text=t2;}}else g.uncertain=true;}
+      else g.uncertain=true;}catch(e){}
+  }
+  return {segs,W:img.width*scale};
+}
+async function ocrImages(files){
+  if(ocrBusy)return;
+  files=[...files].filter(isImage).sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));
+  if(!files.length)return;
+  const box=$('ocrBox'),st=$('ocrSt'),bar=$('ocrBar');
+  box.hidden=false;ocrBusy=true;$('imgBtn').disabled=true;
+  const setSt=t=>{st.textContent=t;};
+  try{
+    const w=await getTess(setSt);
+    const opt={me:($('oMe').value||'나').trim(),other:($('oOther').value||'상대방').trim(),year:(+$('oYear').value)||null};
+    let lines=[],date=null,warn={noTime:0,lowConf:0,dateYear:0},total=0;
+    for(let i=0;i<files.length;i++){
+      bar.hidden=false;bar.firstElementChild.style.width=Math.round(i/files.length*100)+'%';
+      const tag=files.length>1?`[${i+1}/${files.length}] `:'';
+      const {segs,W}=await ocrOne(files[i],w,opt,setSt,tag);
+      const out=ocrLayoutSegs(segs,W,{...opt,date});
+      date=out.date;warn.noTime+=out.warns.noTime;warn.lowConf+=out.warns.lowConf;warn.dateYear+=out.warns.dateYear;total+=out.count;
+      let cur=out.text?out.text.split('\n'):[];
+      // 스크롤하며 캡처해 겹친 앞부분 제거
+      const tail=new Set(lines.slice(-20));
+      while(cur.length&&tail.has(cur[0]))cur.shift();
+      lines=lines.concat(cur);
+    }
+    bar.firstElementChild.style.width='100%';
+    if(!total){setSt('말풍선을 찾지 못했습니다. 대화 화면 전체가 보이는 선명한 캡처인지 확인해 주세요.');return;}
+    const e=ce(),sep=e.text&&e.text.trim()?'\n\n':'';
+    e.text=(e.text||'').replace(/\s+$/,'')+sep+lines.join('\n');e.kind='sms';
+    touch();loadEv();recompute();logA(`이미지 ${files.length}장에서 글자를 읽어 왔습니다`,'file');
+    let msg=`완료: 말풍선 ${total}개를 읽어 ‘문자·메신저’ 종류로 넣었습니다.`;
+    if(warn.noTime||warn.lowConf)msg+=` ⚠ 표시가 ${warn.noTime+warn.lowConf}곳 있습니다(시간·글자 확인 필요).`;
+    if(warn.dateYear)msg+=` 연도를 읽지 못한 날짜가 있어 ${opt.year||new Date().getFullYear()}년으로 넣었습니다.`;
+    setSt(msg+' 원본 캡처와 반드시 대조해 고치세요.');
+  }catch(err){setSt('실패: '+(err&&err.message||err));}
+  finally{ocrBusy=false;$('imgBtn').disabled=false;}
+}
+
 const AUD_EXT=/\.(mp3|m4a|wav|mp4|aac|flac|ogg|oga|opus|webm|mov|3gp|3gpp|3g2|amr|wma|mkv|avi|caf)$/i;
 function sniffBinary(buf){const u=new Uint8Array(buf.slice(0,512));for(let i=0;i<u.length;i++)if(u[i]===0)return true;return false;}
 function toVoice(f,buf){
@@ -974,7 +1208,7 @@ function toVoice(f,buf){
   return true;
 }
 async function readFile(f){
-  if(!f)return;if(toVoice(f))return;const buf=await f.arrayBuffer();if(toVoice(f,buf))return;let txt;
+  if(!f)return;if(isImage(f)){$('ocrBox').hidden=false;ocrImages([f]);return;}if(toVoice(f))return;const buf=await f.arrayBuffer();if(toVoice(f,buf))return;let txt;
   try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){try{txt=new TextDecoder('euc-kr').decode(buf);}catch(e2){toast('파일을 읽지 못했습니다');return;}}
   txt=txt.replace(/^﻿/,'');const e=ce();e.text=txt;if(/녹취/.test(f.name))e.kind='rec';touch();loadEv();recompute();logA(`${f.name}을(를) 불러왔습니다`,'file');toast(`${f.name} 불러옴`);
 }
