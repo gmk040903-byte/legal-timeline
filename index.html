@@ -1,13 +1,9 @@
-<!doctype html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>리걸타임라인</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
-/* 레이아웃: 왼쪽 네이비 사이드바 탭 + 상단 검색줄 + 탭별 카드 화면. 색은 네이비·블루·연한 하늘색 한 계열 */
+/* 색상 변수: 기존 프로젝트 팔레트 그대로 */
 :root{
   --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --bg:#f3f6fb; --card:#ffffff; --soft:#f4f6fc; --ink:#18203e; --muted:#5f6a88; --line:#e0e6f2;
@@ -35,7 +31,6 @@
   --mask-bg:#05080f; --mask-fg:#e7eaf6; --pii-bg:#4a2321; --pii-line:#ff8a7a; --wd-bg:#27336f; --wd-fg:#c9d3ff;
   --ok:#5fd4a8; --ok-bg:#12332b; --warn:#ff9a8f; --warn-bg:#3a1e1e;
   --sky-a:#18214a; --sky-b:#11193a; --bld:#222c58; --bld-line:#34417a; --shadow:0 1px 2px rgba(0,0,0,.3);color-scheme:dark}
-
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.55}
@@ -258,22 +253,6 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
 .setrow .l{flex:1;min-width:200px}.setrow .l small{display:block;color:var(--muted)}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--btn-bg);color:var(--btn-fg);padding:10px 16px;border-radius:12px;font-weight:500;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}
-
-@media (max-width:1180px){.home3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.home3>:last-child{grid-column:1/-1}.home2,.two{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){
-  .app{grid-template-columns:minmax(0,1fr)}
-  .side{position:static;height:auto;flex-direction:row;align-items:center;padding:8px max(10px,env(safe-area-inset-left,0px));gap:8px;overflow-x:auto}
-  .logo,.sidecard{display:none}
-  .nav{flex-direction:row;gap:2px}
-  .nav button{padding:9px 12px;font-size:13.5px;white-space:nowrap;gap:8px}
-  .nav button.on::before{left:12px;right:12px;top:auto;bottom:0;width:auto;height:3px;border-radius:3px 3px 0 0}
-  .topbar{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-  .content{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-}
-@media (max-width:900px){.topbar>div[style*="flex:1"]{display:none}.search{max-width:none}}
-@media (max-width:640px){.qa button{padding:12px;gap:8px;font-size:13px}.qa .ar{display:none}.home3{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:24px 20px}.hero svg.bld{opacity:.35;width:90%}.addw{grid-template-columns:1fr 1fr}.addw button{grid-column:1/-1}.addc{grid-template-columns:1fr 1fr}.addc button{grid-column:1/-1}.rules{grid-template-columns:1fr}.tl-line{grid-template-columns:54px minmax(0,1fr)}.tl-line .s{grid-column:2}.tl-line .x{grid-column:2}}
-@media (prefers-reduced-motion:no-preference){.btn,.nav button{transition:background .15s,border-color .15s}}
-
 .asr .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:12px}
 .asr select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}
 .asr .bar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin-top:12px}
@@ -294,139 +273,554 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
 .asr .minfo .ok{color:var(--ok);font-weight:700}
 .asr .minfo .no{color:var(--warn);font-weight:700}
 .asr .fn{font-size:13px;color:var(--muted)}
+.vpick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:820px}
+.vpick .vq{grid-column:1/-1;margin:4px 0 0;font-size:16px;font-weight:700}
+.vpick button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow);transition:border-color .15s,transform .15s}
+.vpick button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.vpick b{font-size:17px}
+.vpick small{color:var(--muted);font-size:13px;line-height:1.6}
+.vpick em{font-style:normal;font-size:12px;font-weight:500;color:var(--accent);background:var(--accent-soft);border-radius:6px;padding:2px 8px;margin-top:4px}
+.vic{width:46px;height:46px;border-radius:13px;background:var(--btn-bg);color:var(--btn-fg);display:grid;place-items:center;margin-bottom:6px}
+.vic .ic{width:24px;height:24px}
+.vic.s{width:30px;height:30px;border-radius:9px;margin:0}.vic.s .ic{width:17px;height:17px}
+.vmodebar{display:flex;align-items:center;gap:10px;margin-bottom:16px;font-weight:500;max-width:820px}
+#vWork:not(:has(#vRight[hidden]))~*,.vmodebar:has(~#vWork #vRight:not([hidden])){max-width:none}
+.vmodebar #vModeLbl{flex:1}
+#vWork:has(#vRight[hidden]){grid-template-columns:minmax(0,1fr);max-width:820px}
+@media (max-width:640px){.vpick{grid-template-columns:1fr}}
+.autoset{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+.autoset summary{cursor:pointer;font-size:13px;font-weight:500}
+.autoset .orow{display:flex;flex-wrap:wrap;gap:8px 12px;margin-top:10px}
+.autoset label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+.autoset input[type=text]{width:120px}
+.autoset select{padding:7px 9px}
+.asrbox{border:1px solid var(--accent);background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-top:12px}
+.asrbox .hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.asrbox .hd b{flex:1}
+.asrbox .bar{margin-top:10px;background:var(--card)}
+.asrbox p{margin:8px 0 0;font-size:13px;min-height:1.4em}
+.evi .spin{color:var(--accent)}
+
+/* =========================================================
+   리뉴얼 레이아웃 (SaaS 대시보드 구조) — 색은 위 변수만 사용
+   ========================================================= */
+.app{grid-template-columns:252px minmax(0,1fr)}
+.side{padding:18px 14px 14px;overflow-y:auto;z-index:40}
+.ws{display:flex;align-items:center;gap:10px;padding:2px 6px 16px;color:#fff}
+.ws .lg{width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.12);display:grid;place-items:center;flex:none}
+.ws .lg svg{width:24px;height:24px}
+.ws b{font-size:15.5px;font-weight:700;display:flex;gap:6px;align-items:center}
+.ws small{display:block;color:var(--side-ink);opacity:.7;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws .tagw{font-size:10px;font-weight:700;background:#fff;color:var(--side-b);border-radius:5px;padding:0 5px}
+.sside-search{position:relative;margin:0 0 6px}
+.sside-search input[type=text]{width:100%;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:9px 34px 9px 36px}
+.sside-search input::placeholder{color:rgba(223,230,250,.55)}
+.sside-search>.ic{position:absolute;left:11px;top:10px;width:17px;height:17px;opacity:.7}
+.sside-search kbd{position:absolute;right:9px;top:9px;font:11px var(--font);background:rgba(255,255,255,.12);border-radius:5px;padding:1px 6px;color:var(--side-ink)}
+.sside-search .sresults{color:var(--ink);z-index:50}
+.ngroup{font-size:11.5px;letter-spacing:.04em;opacity:.55;margin:16px 12px 6px}
+.nav button{padding:10px 12px;font-size:14px;gap:12px}
+.nav button .ic{width:19px;height:19px}
+.nav button .cnt{margin-left:auto;background:#e5484d;color:#fff;border-radius:6px;font-size:11px;font-weight:700;padding:0 6px;line-height:18px}
+.sidefoot{margin-top:auto;padding-top:16px}
+.acct{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.08);border-radius:12px;padding:9px 8px 9px 10px;margin-top:8px}
+.acct .who{min-width:0;flex:1}
+.acct .who b{display:block;color:#fff;font-size:13.5px;font-weight:500}
+.acct .who small{display:block;font-size:11.5px;opacity:.7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct button{background:none;border:0;color:inherit;padding:7px;border-radius:8px;display:grid;place-items:center}
+.acct button:hover{background:rgba(255,255,255,.1)}
+.av{width:34px;height:34px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-weight:700;font-size:13px;flex:none;line-height:1}
+.av.s{width:26px;height:26px;font-size:11px}
+
+.topbar{position:sticky;top:0;padding:12px max(24px,env(safe-area-inset-right,0px)) 12px 28px;gap:12px;min-height:64px}
+.crumb{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);min-width:0;flex:1;overflow:hidden;white-space:nowrap}
+.crumb b{color:var(--ink);font-weight:500;overflow:hidden;text-overflow:ellipsis}
+.crumb button{background:none;border:0;padding:0;color:var(--muted)}
+.crumb button:hover{color:var(--accent)}
+.crumb i{font-style:normal;opacity:.5}
+.avs{display:flex;align-items:center;background:none;border:0;padding:0 6px 0 14px}
+.avs .av{width:32px;height:32px;font-size:12px;border:2px solid var(--card);margin-left:-9px}
+.avs .more{background:var(--accent-soft);color:var(--accent)}
+.sq{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--card);display:grid;place-items:center;position:relative;color:var(--ink);padding:0}
+.sq:hover{border-color:var(--accent)}
+.sq .ic{width:19px;height:19px}
+.sq .dot{top:5px;right:5px}
+#menuBtn{display:none}
+.scrim{position:fixed;inset:0;background:rgba(10,15,40,.45);z-index:35}
+
+.content{padding:24px max(24px,env(safe-area-inset-right,0px)) 40px 28px;max-width:1520px}
+.view>.vh{margin-bottom:18px}
+.welcome h1{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}
+.welcome p{margin:4px 0 0;color:var(--muted)}
+.banner{display:flex;align-items:center;gap:12px;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:9px 10px 9px 10px;margin:18px 0 16px;font-size:13.5px}
+.banner .bi{width:30px;height:30px;border-radius:9px;background:var(--btn-bg);color:var(--btn-fg);display:grid;place-items:center;flex:none}
+.banner .bi .ic{width:17px;height:17px}
+.banner span{flex:1;min-width:0;color:var(--muted)}
+.banner span b{color:var(--ink);font-weight:500}
+
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:var(--shadow);min-width:0}
+.kpi .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.kpi .ki{width:36px;height:36px;border-radius:10px;background:var(--btn-bg);color:var(--btn-fg);display:grid;place-items:center}
+.kpi .ki .ic{width:19px;height:19px}
+.kpi .lnk{background:none;border:0;color:var(--muted);font-size:12.5px;padding:0}
+.kpi .lnk:hover{color:var(--accent)}
+.kpi .v{font-size:28px;font-weight:700;margin-top:14px;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:15px;font-weight:500;color:var(--muted);margin-left:2px}
+.kpi .l{color:var(--muted);font-size:13px}
+.kpi .bar{margin-top:10px}
+.bar{height:8px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:inherit;transition:width .3s}
+
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.vtabs{display:inline-flex;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:4px;gap:2px;flex-wrap:wrap}
+.vtabs button{border:0;background:none;padding:7px 12px;border-radius:9px;display:flex;gap:7px;align-items:center;color:var(--muted);font-size:13.5px}
+.vtabs button .ic{width:17px;height:17px}
+.vtabs button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow);font-weight:500}
+.toolbar .grow{flex:1}
+.toolbar select{padding:7px 10px}
+
+/* 칸반 */
+.kanban{display:grid;grid-template-columns:repeat(4,minmax(250px,1fr));gap:14px;overflow-x:auto;padding-bottom:6px}
+.kcol{border-radius:14px;min-height:240px;padding:2px;transition:background .15s}
+.kcol.over{background:var(--accent-soft);outline:2px dashed var(--accent);outline-offset:2px}
+.khead{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.spill{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--card)}
+.spill b{background:var(--soft);border-radius:999px;padding:0 7px;font-size:11.5px;font-variant-numeric:tabular-nums}
+.spill i{width:9px;height:9px;border-radius:50%}
+.st0 i,.gbar.st0{background:var(--muted)}
+.st1 i,.gbar.st1{background:var(--accent)}
+.st2 i,.gbar.st2{background:var(--c2)}
+.st3 i,.gbar.st3{background:var(--ok)}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;box-shadow:var(--shadow);margin-bottom:10px;transition:border-color .15s,transform .15s}
+.kcard:hover{border-color:var(--accent)}
+.kcard.drag{opacity:.55;transform:rotate(2deg)}
+.kt{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px}
+.kno{display:inline-flex;align-items:center;gap:4px;color:var(--muted);font-variant-numeric:tabular-nums}
+.kno .ic{width:14px;height:14px}
+.stag{border-radius:6px;padding:1px 7px;font-size:11.5px;font-weight:500;background:var(--accent-soft);color:var(--accent)}
+.stag.ok{background:var(--ok-bg);color:var(--ok)}
+.stag.late{background:var(--warn-bg);color:var(--warn)}
+.kcard h3{margin:10px 0 2px;font-size:14.5px;font-weight:700;line-height:1.4}
+.kcard p{margin:0 0 10px;font-size:12.5px;color:var(--muted)}
+.due{display:inline-flex;align-items:center;gap:5px;font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:7px;padding:2px 8px}
+.due .ic{width:14px;height:14px}
+.due.late{color:var(--warn);border-color:var(--warn-bg);background:var(--warn-bg)}
+.kprog{display:flex;align-items:center;gap:8px;margin:12px 0 0;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.kprog .bar{flex:1;height:6px}
+.kf{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.kf span{display:inline-flex;align-items:center;gap:4px}
+.kf .ic{width:15px;height:15px}
+.kf .kdate{margin-left:auto;border-left:1px solid var(--line);padding-left:10px}
+.kadd{width:100%;border:1px dashed var(--line);background:var(--card);border-radius:12px;padding:10px;color:var(--muted);font-size:13px}
+.kadd:hover{border-color:var(--accent);color:var(--accent)}
+
+/* 간트 타임라인 */
+.gantt{border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:auto}
+.gin{min-width:760px;position:relative}
+.grw{display:grid;grid-template-columns:230px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);min-height:52px}
+.grw:last-child{border-bottom:0}
+.grw.hd{min-height:36px;background:var(--soft);font-size:12px;color:var(--muted)}
+.gname{background:none;border:0;text-align:left;padding:8px 14px;font-size:13px;min-width:0}
+.gname b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gname small{color:var(--muted);font-size:11.5px}
+.gname:hover b{color:var(--accent)}
+.gtrack{position:relative;height:100%;min-height:36px;border-left:1px solid var(--line)}
+.gtick{position:absolute;top:0;bottom:0;border-left:1px dashed var(--line);font-size:11px;padding:9px 0 0 5px;white-space:nowrap}
+.gbar{position:absolute;top:50%;height:16px;margin-top:-8px;border-radius:6px;opacity:.9;min-width:6px}
+.gdue{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:var(--warn);transform:rotate(45deg);border-radius:2px}
+.gtoday{position:absolute;top:0;bottom:0;border-left:2px solid var(--accent);z-index:2}
+.glink{position:absolute;top:50%;border-top:1px dashed var(--muted);opacity:.6}
+.glegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--muted);margin-top:10px}
+.glegend span{display:inline-flex;align-items:center;gap:6px}
+
+/* 캘린더 */
+.calwrap{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:16px;align-items:start}
+.calbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-bottom:12px}
+.calbar h3{margin:0 6px;font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
+.calbar .grow{flex:1}
+.calf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.mchip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 4px;font-size:12.5px;background:var(--card);cursor:pointer;user-select:none}
+.mchip input{position:absolute;opacity:0;pointer-events:none}
+.mchip:has(input:not(:checked)){opacity:.45}
+.mchip:has(input:focus-visible){outline:2px solid var(--accent)}
+.mchip.plain{padding:3px 10px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--line);gap:1px}
+.cal .wd{background:var(--soft);font-size:12px;color:var(--muted);padding:8px 10px;font-weight:500}
+.cal .wd.sun{color:var(--warn)}
+.cday{background:var(--card);min-height:104px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;min-width:0}
+.cday:hover{background:var(--soft)}
+.cday.oth{background:var(--bg)}
+.cday.oth .dn{opacity:.45}
+.cday .dn{font-size:12.5px;font-weight:500;font-variant-numeric:tabular-nums;width:24px;height:24px;display:grid;place-items:center;border-radius:50%}
+.cday.today .dn{background:var(--btn-bg);color:var(--btn-fg)}
+.ev{display:block;width:100%;text-align:left;font-size:11.5px;border:0;border-left:3px solid var(--mc,var(--accent));border-radius:5px;padding:2px 6px;background:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.ev b{font-weight:700;font-variant-numeric:tabular-nums}
+.ev.pers{background:transparent;border:1px dashed var(--mc);border-left-width:3px;border-left-style:solid}
+.ev.due{background:var(--warn-bg);color:var(--warn);border-left-color:var(--warn)}
+.cday .mo{font-size:11px;color:var(--muted);padding-left:4px}
+.upl{display:grid;gap:8px}
+.upi{display:grid;grid-template-columns:46px minmax(0,1fr);gap:10px;align-items:center;background:none;border:0;text-align:left;padding:6px;border-radius:10px}
+.upi:hover{background:var(--soft)}
+.upi .dd{border-radius:10px;background:var(--soft);text-align:center;padding:5px 0;font-size:11px;color:var(--muted);line-height:1.3;border-top:3px solid var(--mc,var(--accent))}
+.upi .dd b{display:block;font-size:16px;color:var(--ink)}
+.upi small{display:block;color:var(--muted);font-size:12px}
+.upi .t{font-size:13.5px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* 모달 */
+.modal-bg{position:fixed;inset:0;background:rgba(10,15,40,.5);display:grid;place-items:center;z-index:70;padding:16px}
+.modal{background:var(--card);color:var(--ink);border-radius:16px;width:min(480px,100%);padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.3);max-height:calc(100vh - 32px);overflow:auto}
+.modal .ch{margin-bottom:10px}
+.modal .x{margin-left:auto;background:none;border:0;color:var(--muted);font-size:16px;padding:4px 8px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fgrid .full{grid-column:1/-1}
+.fgrid input,.fgrid select,.fgrid textarea{width:100%}
+.fgrid textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 11px;resize:vertical}
+input[type=date],input[type=time],input[type=email]{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 10px;min-width:0}
+.radios{display:flex;gap:8px}
+.radios label{flex:1;display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;cursor:pointer}
+.radios label:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.mfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.kv{display:grid;grid-template-columns:80px minmax(0,1fr);gap:8px 12px;font-size:13.5px;margin:6px 0 4px}
+.kv dt{color:var(--muted)}.kv dd{margin:0}
+
+/* 접근 게이트 */
+.gate{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:linear-gradient(150deg,var(--side-a),var(--side-b));padding:16px;overflow:auto}
+.gatebox{background:var(--card);color:var(--ink);border-radius:20px;padding:30px 28px;width:min(430px,100%);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.gatebox .gl{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.gatebox .gl .lg{width:42px;height:42px;border-radius:12px;background:var(--btn-bg);color:var(--btn-fg);display:grid;place-items:center}
+.gatebox .gl .lg svg{width:24px;height:24px}
+.gatebox h1{margin:0 0 4px;font-size:21px}
+.gatebox p{margin:0 0 18px;color:var(--muted);font-size:13.5px}
+.gatebox input{width:100%;padding:11px 13px;font-size:15px;margin-bottom:10px}
+.gerr{color:var(--warn);background:var(--warn-bg);border-radius:10px;padding:9px 11px;font-size:13px;margin-bottom:10px}
+.demo{margin-top:18px;padding-top:14px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+.demo .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.demo button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px}
+.demo button:hover{border-color:var(--accent)}
+
+/* 접근 권한 */
+.mrow{display:flex;align-items:center;gap:10px}
+.mrow small{display:block;color:var(--muted);font-size:12px}
+.roleb{font-size:11.5px;border-radius:6px;padding:1px 8px;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.roleb.adm{background:var(--accent-soft);color:var(--accent);border-color:transparent}
+.addm{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr) minmax(0,.7fr) auto;gap:8px;margin-top:14px}
+.addm input,.addm select{width:100%}
+
+/* 사건 작업 화면 */
+.wshead{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px 18px 12px;margin-bottom:16px;position:sticky;top:76px;z-index:15}
+.wsr1{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.wsr1 .nm{flex:1;min-width:180px;font-size:16px;font-weight:700;border-color:transparent;background:transparent;padding:6px 8px}
+.wsr1 .nm:hover,.wsr1 .nm:focus{border-color:var(--line);background:var(--card)}
+.wsr1 select,.wsr1 input[type=text],.wsr1 input[type=date]{padding:6px 9px;font-size:13px}
+.wsr1 .lbl{font-size:12px;color:var(--muted)}
+.wsprog{display:flex;align-items:center;gap:12px;margin:10px 0 12px;font-size:12.5px;color:var(--muted)}
+.wsprog .bar{flex:1;height:10px}
+.wsprog b{color:var(--ink);font-size:15px;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.stepper{display:flex;align-items:center}
+.stp{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px 8px 4px 4px;border-radius:12px;text-align:left;min-width:0}
+.stp:hover{background:var(--soft)}
+.stp .num{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;background:var(--card);color:var(--muted);flex:none;font-size:13.5px}
+.stp .num .ic{width:16px;height:16px}
+.stp.done .num{background:var(--ok);border-color:var(--ok);color:#fff}
+.stp.cur .num{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg);box-shadow:0 0 0 4px var(--accent-soft)}
+.stp .tx{min-width:0}
+.stp b{display:block;font-size:13.5px;font-weight:500;white-space:nowrap}
+.stp.cur b{font-weight:700}
+.stp small{display:block;color:var(--muted);font-size:11.5px;white-space:nowrap}
+.sline{flex:1;height:2px;background:var(--line);min-width:14px;margin:0 4px;border-radius:2px}
+.sline.done{background:var(--ok)}
+.wsr3{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.stepnav{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);position:sticky;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:14}
+.stepnav .mid{flex:1;text-align:center;color:var(--muted);font-size:13px}
+.stepnav .mid b{color:var(--ink)}
+.btn.pulse{box-shadow:0 0 0 4px var(--accent-soft)}
+.btn:disabled{opacity:.45;cursor:default}
+.paneh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.paneh h2{margin:0;font-size:18px}
+.paneh p{margin:0;color:var(--muted);font-size:13px}
+
+.drop.big{padding:34px 16px 26px;cursor:pointer}
+.drop .types{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:12px 0 4px}
+.drop .types span{font-size:11.5px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.drop .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:14px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin:12px 0 0}
+.flow span{background:var(--soft);border-radius:999px;padding:2px 10px}
+.imp{display:grid;gap:6px;margin-top:14px}
+.impi{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;padding:8px 10px;border-radius:10px;background:var(--ok-bg);color:var(--ok)}
+.impi.w{background:var(--warn-bg);color:var(--warn)}
+.impi b{color:var(--ink);font-weight:500}
+.impi .ic{width:16px;height:16px;margin-top:2px}
+.evlist{display:grid;gap:8px;max-height:420px;overflow:auto;padding:2px}
+.evi{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:12px;cursor:pointer;background:var(--card)}
+.evi:hover{border-color:var(--accent)}
+.evi.on{border-color:var(--accent);background:var(--accent-soft)}
+.evi .eic,.evi img{width:42px;height:42px;border-radius:10px;background:var(--soft);display:grid;place-items:center;color:var(--brand);object-fit:cover}
+.evi b{font-size:13.5px}
+.evi small{display:block;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evi .x{background:none;border:0;color:var(--muted);padding:4px 8px}
+.evi .pill{font-size:11px;padding:0 8px}
+.imgprev{margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--soft);padding:8px;text-align:center}
+.imgprev img{max-height:260px;border-radius:8px}
+.info{background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:9px 12px;font-size:12.5px;margin-bottom:10px}
+.seg{flex-wrap:wrap}
+.evchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.evchips button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:4px 11px;font-size:12.5px}
+.evchips button.on{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.result{max-height:520px}
+.wsstats{display:flex;flex-wrap:wrap;gap:4px 16px}
+.mt0{margin-top:0}
+
+@media (max-width:1180px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}.calwrap{grid-template-columns:minmax(0,1fr)}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.stp .tx small{display:none}}
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{position:fixed;left:0;top:0;bottom:0;height:100vh;width:272px;transform:translateX(-105%);transition:transform .2s;flex-direction:column;padding-left:max(14px,env(safe-area-inset-left,0px))}
+  .app.navopen .side{transform:none}
+  #menuBtn{display:grid}
+  .avs{display:none}
+  .topbar{padding-left:max(14px,env(safe-area-inset-left,0px));padding-right:max(14px,env(safe-area-inset-right,0px))}
+  .content{padding:18px max(14px,env(safe-area-inset-right,0px)) 32px max(14px,env(safe-area-inset-left,0px))}
+  .wshead{position:static}
+  .stp .tx{display:none}.stp.cur .tx{display:block}
+  #topNew .lbl{display:none}
+}
+@media (max-width:640px){.kpis{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}.kpi{padding:13px}.kpi .v{font-size:22px}.kanban{grid-template-columns:repeat(4,minmax(260px,82vw))}.rules{grid-template-columns:1fr}.addw,.addc{grid-template-columns:1fr 1fr}.addw button,.addc button{grid-column:1/-1}.addm{grid-template-columns:1fr 1fr}.addm button{grid-column:1/-1}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.tl-line{grid-template-columns:54px minmax(0,1fr)}.tl-line .s{grid-column:2}.cday{min-height:64px;padding:3px}.cday .ev{font-size:0;height:6px;padding:0;border-left-width:0;background:var(--mc)}.cday .ev.due{background:var(--warn)}.cday .mo{display:none}.fgrid{grid-template-columns:1fr}.stepnav .mid{display:none}.stepnav .btn{flex:1;justify-content:center}}
 </style>
 
-</head>
-<body>
-<div class="app">
-<aside class="side">
-  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><b>LegalTimeline</b></div>
+<!-- ================= 접근 게이트 ================= -->
+<div class="gate" id="gate">
+  <div class="gatebox" id="gateForm">
+    <div class="gl"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><b style="font-size:17px">LegalTimeline</b></div>
+    <h1>허용된 계정으로 접속</h1>
+    <p>관리자가 등록한 이메일만 이 워크스페이스에 들어올 수 있습니다.</p>
+    <label class="lb" for="gEmail">업무용 이메일</label>
+    <input type="text" inputmode="email" id="gEmail" placeholder="name@lawfirm.example" autocomplete="email" autocapitalize="off" spellcheck="false">
+    <div class="gerr" id="gErr" hidden></div>
+    <button class="btn pri big" type="button" id="gGo">워크스페이스 들어가기</button>
+    <div class="demo"><b style="color:var(--ink)">데모용 허용 이메일</b> · 눌러서 입력
+      <div class="chips" id="gDemo"></div>
+      <p style="margin:10px 0 0;font-size:12px">이 게이트는 브라우저 안에서 동작하는 화면입니다. 실제 배포 시에는 서버 인증(SSO·이메일 인증 링크 등)에서 같은 허용 목록을 검사해야 합니다.</p>
+    </div>
+  </div>
+</div>
+
+<div class="app" id="app" hidden>
+<aside class="side" id="side">
+  <div class="ws"><span class="lg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg></span><div style="min-width:0"><b>LegalTimeline <span class="tagw">TEAM</span></b><small id="wsMail">lawfirm.example</small></div></div>
+  <div class="sside-search"><i data-ic="search"></i><input type="text" id="q" placeholder="사건·증거·내용 검색" aria-label="검색" autocomplete="off"><kbd>/</kbd><div class="sresults" id="sres" hidden></div></div>
+  <div class="ngroup">대시보드</div>
   <nav class="nav" id="nav">
-    <button data-nav="home"><i data-ic="home"></i>홈</button>
-    <button data-nav="cases"><i data-ic="folder"></i>사건 관리</button>
-    <button data-nav="evidence"><i data-ic="file"></i>증거 자료</button>
+    <button data-nav="home"><i data-ic="grid"></i>개요</button>
+    <button data-nav="cases"><i data-ic="folder"></i>사건 목록</button>
+    <button data-nav="calendar"><i data-ic="cal"></i>캘린더</button>
+    <div class="ngroup" style="margin-left:2px">도구</div>
     <button data-nav="voice"><i data-ic="wave"></i>음성 변환</button>
-    <button data-nav="timeline"><i data-ic="clock"></i>사건연표</button>
-    <button data-nav="docs"><i data-ic="spark"></i>문서 생성</button>
-    <button data-nav="prefs"><i data-ic="gear"></i>설정</button>
+    <button data-nav="notice"><i data-ic="bell"></i>알림<span class="cnt" id="navCnt" hidden></span></button>
+    <button data-nav="access"><i data-ic="shield"></i>접근 권한</button>
   </nav>
-  <div class="sidecard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><b>브라우저 안에서만 처리</b>입력한 원문·음성은 외부로 전송되지 않습니다. (모델 내려받기만 인터넷 사용)</div>
+  <div class="sidefoot nav">
+    <button id="helpBtn"><i data-ic="help"></i>도움말</button>
+    <button data-nav="prefs"><i data-ic="gear"></i>설정</button>
+    <div class="acct"><span class="av" id="meAv"></span><div class="who"><b id="meName"></b><small id="meMail"></small></div><button id="logout" aria-label="로그아웃" title="로그아웃"><i data-ic="logout"></i></button></div>
+  </div>
 </aside>
+<div class="scrim" id="scrim" hidden></div>
 
 <div class="main">
   <div class="topbar">
-    <div class="search"><i data-ic="search"></i><input type="text" id="q" placeholder="사건명, 증거번호, 내용을 검색해보세요…" aria-label="검색" autocomplete="off"><div class="sresults" id="sres" hidden></div></div>
-    <div style="flex:1"></div>
-    <div class="bellwrap"><button class="tbtn" id="bell" aria-label="최근 활동"><i data-ic="bell"></i><span class="dot" id="bdot" hidden></span></button><div class="bellmenu" id="bellmenu" hidden></div></div>
-    <button class="tbtn" data-nav="prefs" aria-label="설정"><span class="avatar" style="display:grid;place-items:center"><i data-ic="user"></i></span></button>
+    <button class="sq" id="menuBtn" aria-label="메뉴 열기"><i data-ic="list"></i></button>
+    <div class="crumb" id="crumb"></div>
+    <button class="avs" id="avs" data-nav="access" aria-label="참여 멤버 보기"></button>
+    <button class="sq" data-nav="prefs" aria-label="설정"><i data-ic="gear"></i></button>
+    <div class="bellwrap"><button class="sq" id="bell" aria-label="최근 활동"><i data-ic="bell"></i><span class="dot" id="bdot" hidden></span></button><div class="bellmenu" id="bellmenu" hidden></div></div>
+    <button class="btn pri" id="topNew"><i data-ic="plus"></i><span class="lbl">새 사건 등록</span></button>
   </div>
 
   <div class="content">
-    <div class="casebar" id="casebar" hidden>
-      <span class="lbl">현재 사건</span>
-      <select id="caseSel" aria-label="사건 선택"></select>
-      <input type="text" id="caseName" aria-label="사건 이름" style="flex:1;min-width:160px;max-width:380px">
-      <button class="btn sm" id="newCase2">＋ 새 사건</button>
-      <span class="grow"></span>
-      <div class="stats" id="stats"></div>
-    </div>
 
-    <!-- 홈 -->
+    <!-- ================= 개요(대시보드) ================= -->
     <section class="view" id="v-home" hidden>
-      <div class="hero">
-        <svg class="bld" viewBox="0 0 560 300" aria-hidden="true"><g fill="var(--bld)" stroke="var(--bld-line)" stroke-width="1.5"><polygon points="40,96 280,24 520,96"/><rect x="40" y="96" width="480" height="18"/><rect x="64" y="114" width="432" height="14" opacity=".7"/><rect x="72" y="128" width="26" height="118"/><rect x="126" y="128" width="26" height="118"/><rect x="180" y="128" width="26" height="118"/><rect x="234" y="128" width="26" height="118"/><rect x="300" y="128" width="26" height="118"/><rect x="354" y="128" width="26" height="118"/><rect x="408" y="128" width="26" height="118"/><rect x="462" y="128" width="26" height="118"/><rect x="56" y="246" width="448" height="12"/><rect x="40" y="258" width="480" height="12"/><rect x="24" y="270" width="512" height="14"/></g><circle cx="280" cy="68" r="10" fill="none" stroke="var(--bld-line)" stroke-width="1.5"/></svg>
-        <div class="txt">
-          <h1>Legal<b>Timeline</b></h1>
-          <h2>모든 사건의 흐름을, 한눈에.</h2>
-          <hr>
-          <p>리걸타임라인이<br>당신의 법률 업무를 더 스마트하게 만들어드립니다.</p>
+      <div class="welcome"><h1 id="hello">안녕하세요</h1><p>사건 진행 상황과 일정을 한곳에서 확인하세요.</p></div>
+      <div class="banner"><span class="bi"><i data-ic="lock"></i></span><span><b>브라우저 안에서만 처리합니다.</b> 입력한 원문·음성·이미지는 외부로 전송되지 않고, 화면을 닫으면 사라집니다. (인식 모델 내려받기만 인터넷 사용)</span><button class="btn sm" id="helpBtn2">자세히</button></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="toolbar">
+        <div class="vtabs" id="homeTabs" role="tablist">
+          <button data-ht="board"><i data-ic="grid"></i>사건별 보기</button>
+          <button data-ht="gantt"><i data-ic="clock"></i>타임라인</button>
+          <button data-ht="list"><i data-ic="list"></i>리스트</button>
+          <button data-ht="cal"><i data-ic="cal"></i>캘린더</button>
         </div>
-        <div class="qa">
-          <button class="pri" id="qaNew"><i data-ic="scale"></i>새 사건 생성<span class="ar">›</span></button>
-          <button data-nav="evidence"><i data-ic="folder"></i>자료 업로드<span class="ar">›</span></button>
-          <button data-nav="voice"><i data-ic="wave"></i>음성 변환<span class="ar">›</span></button>
-          <button data-nav="docs"><i data-ic="pen"></i>문서 생성<span class="ar">›</span></button>
-        </div>
+        <span class="grow"></span>
+        <select id="mgrFilter" aria-label="담당자 필터"></select>
+        <button class="btn pri" id="homeNew"><i data-ic="plus"></i>새 사건</button>
       </div>
-      <div class="home3">
-        <div class="card"><div class="ch"><h2><i data-ic="chart"></i>전체 사건 현황</h2></div>
-          <div class="donutbox"><div class="donut" id="donut"></div><div class="legend" id="legend"></div></div></div>
-        <div class="card"><div class="ch"><h2><i data-ic="cal"></i>최근 활동</h2><span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm" id="logSelAll">전체 선택</button><button class="btn sm" id="logDel" disabled>선택 삭제</button></span></div><div class="act sc" id="actlog"></div></div>
-        <div class="card"><div class="ch"><h2><i data-ic="bolt"></i>빠른 메뉴</h2></div>
-          <div class="tiles">
-            <button data-nav="cases"><i data-ic="folder"></i>사건 목록</button>
-            <button data-nav="evidence"><i data-ic="file"></i>증거 관리</button>
-            <button data-nav="voice"><i data-ic="wave"></i>녹취록 변환</button>
-            <button data-nav="docs"><i data-ic="spark"></i>AI 문서 생성</button>
-          </div></div>
-      </div>
-      <div class="home2">
-        <div class="card"><div class="ch"><h2><i data-ic="scale"></i>진행 중인 사건</h2><button class="more" data-nav="cases">전체 보기 ›</button></div>
-          <div class="scroll"><table class="tbl"><thead><tr><th>사건명</th><th>담당자</th><th>최근 수정일</th><th>상태</th></tr></thead><tbody id="homeCases"></tbody></table></div></div>
-        <div class="card"><div class="ch"><h2><i data-ic="mega"></i>안내</h2></div>
-          <div class="notice"><span class="tag">안내</span><span>자동 가림은 보조 도구입니다. 제출 전 반드시 원문과 대조하세요.</span></div>
-          <div class="notice"><span class="tag">음성</span><span>음성 파일은 로컬 변환 도구로 텍스트화한 뒤 음성 변환 탭에서 불러옵니다.</span></div>
-          <div class="notice"><span class="tag sec">보안</span><span>입력한 내용은 이 화면을 닫으면 사라지며 외부로 전송되지 않습니다.</span></div></div>
-      </div>
+      <div id="homeBody"></div>
     </section>
 
-    <!-- 사건 관리 -->
+    <!-- ================= 사건 목록 ================= -->
     <section class="view" id="v-cases" hidden>
-      <div class="vh"><h1>사건 관리</h1><span style="flex:1"></span><button class="btn" id="addSamples">▤ 샘플 사건 다시 불러오기</button><button class="btn pri" id="newCase">＋ 새 사건 생성</button><p>사건별로 증거와 가림 설정이 따로 저장됩니다. 화면을 닫으면 사라지니 필요한 결과는 복사해 두세요.</p></div>
-      <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>사건번호</th><th>사건명</th><th>담당자</th><th>증거</th><th>최근 수정일</th><th>상태</th><th></th></tr></thead><tbody id="caseTable"></tbody></table></div></div>
+      <div class="vh"><h1>사건 목록</h1><span style="flex:1"></span><button class="btn" id="addSamples">▤ 샘플 사건 다시 불러오기</button><button class="btn pri" id="newCase"><i data-ic="plus"></i>새 사건 등록</button><p>사건번호·담당자·기한·상태를 여기서 바로 고칠 수 있습니다. 화면을 닫으면 사라지니 필요한 결과는 복사해 두세요.</p></div>
+      <div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>사건번호</th><th>사건명</th><th>담당자</th><th>진행도</th><th>기한</th><th>상태</th><th></th></tr></thead><tbody id="caseTable"></tbody></table></div></div>
     </section>
 
-    <!-- 증거 자료 -->
-    <section class="view" id="v-evidence" hidden>
-      <div class="two">
-        <div class="card" id="p1">
-          <div class="ch"><h2><i data-ic="file"></i>증거 원문</h2><button class="btn sm" id="imgBtn" style="margin-left:auto" title="카톡·문자 캡처 이미지에서 글자를 읽어 옵니다">이미지로 불러오기 (캡처)</button><button class="btn sm" id="fileBtn" title="텍스트, PDF, 한글(hwp·hwpx), 워드(docx) 파일을 읽습니다. 음성 파일은 음성 변환 탭을 이용하세요">파일 불러오기 (txt·pdf·한글·워드)</button><input type="file" id="file" accept=".txt,.pdf,.hwp,.hwpx,.docx,text/plain,application/pdf" hidden></div>
-          <div class="ocrbox" id="ocrBox" hidden>
-            <b>캡처 이미지에서 글자 읽기 (초안)</b>
-            <p class="hint" style="margin:4px 0 8px">카톡·문자 대화 캡처를 올리면 말풍선의 위치로 ‘나/상대’를, 화면의 날짜·시간 표시로 일시를 채워 증거 원문에 넣습니다. 이미지는 이 브라우저 안에서만 처리되고 밖으로 전송되지 않습니다. 여러 장은 한 번에 고르면 이름순으로 이어 붙입니다.</p>
-            <div class="orow"><label>내 이름<input type="text" id="oMe" value="나"></label><label>상대 이름<input type="text" id="oOther" value="상대방"></label><label>날짜에 연도가 없을 때 연도<input type="text" id="oYear" placeholder="예: 2024" inputmode="numeric"></label></div>
-            <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri sm" id="imgPick">캡처 이미지 선택</button></div><input type="file" id="imgFile" accept="image/*" multiple hidden>
-            <div class="obar" id="ocrBar" hidden><i></i></div>
-            <p class="ost" id="ocrSt" role="status"></p>
-            <p class="warnnote" style="margin-top:8px">글자 인식은 틀릴 수 있습니다. 특히 숫자(계좌·전화·금액)와 시간, 이름은 원본 캡처와 하나씩 대조해 고치세요. ⚠가 붙은 곳은 확실하지 않은 부분입니다.</p>
+    <!-- ================= 캘린더 ================= -->
+    <section class="view" id="v-calendar" hidden>
+      <div class="vh"><h1>캘린더</h1><p>내 개인 일정, 팀원들이 공유한 일정, 사건 기한을 함께 봅니다. 날짜를 누르면 새 일정을 등록할 수 있습니다.</p></div>
+      <div class="calwrap">
+        <div class="card"><div class="calmount"></div></div>
+        <div class="card"><div class="ch"><h2><i data-ic="clock"></i>다가오는 일정</h2></div><div class="upl" id="upList"></div>
+          <button class="btn pri big" style="margin-top:14px" data-caladd=""><i data-ic="plus"></i>일정 등록</button>
+          <p class="hint" style="margin:12px 0 0">점선 테두리는 나만 보는 개인 일정, 붉은 칸은 사건 기한입니다. 다른 사람의 개인 일정은 보이지 않습니다.</p></div>
+      </div>
+    </section>
+
+    <!-- ================= 사건 작업 화면 (단계별) ================= -->
+    <section class="view" id="v-case" hidden>
+      <div class="wshead">
+        <div class="wsr1">
+          <button class="sq" data-nav="home" aria-label="대시보드로" title="대시보드로"><i data-ic="chevL"></i></button>
+          <input type="text" class="nm" id="caseName" aria-label="사건 이름">
+          <input type="text" id="wsNo" placeholder="사건번호" aria-label="사건번호" style="width:130px">
+          <select id="wsMgr" aria-label="담당자"></select>
+          <input type="date" id="wsDue" aria-label="기한" title="기한">
+          <select id="wsStatus" aria-label="상태"></select>
+        </div>
+        <div class="wsprog"><span>사건 진행도</span><div class="bar"><i id="wsBar" style="width:0"></i></div><b id="wsPct">0%</b></div>
+        <div class="stepper" id="stepper"></div>
+        <div class="wsr3"><div class="stats wsstats" id="stats"></div><span class="hint" style="margin:0">단계 번호를 눌러 바로 이동할 수 있습니다</span></div>
+      </div>
+
+      <!-- 1단계: 자료 입력 -->
+      <div class="pane" id="st0">
+        <div class="two">
+          <div class="card">
+            <div class="paneh"><h2>1. 자료 입력</h2><p>형식에 상관없이 한 번에 끌어다 놓으세요.</p></div>
+            <div class="drop big" id="bigDrop" tabindex="0" role="button" aria-label="파일 선택 또는 끌어다 놓기">
+              <i data-ic="upload"></i><b>파일을 여기에 끌어다 놓으세요</b>여러 개를 한 번에 넣어도 됩니다
+              <div class="types"><span>카카오톡·문자 .txt</span><span>녹취록 .txt</span><span>줌 .vtt · .srt</span><span>PDF</span><span>한글 .hwp · .hwpx</span><span>워드 .docx</span><span>캡처 이미지 → 글자 인식</span><span>음성 → 받아쓰기·화자 구분</span></div>
+              <div class="acts"><button class="btn pri" id="pickBtn" type="button">파일 선택</button><button class="btn" id="pasteBtn" type="button">직접 붙여넣기</button><button class="btn" id="demoBtn" type="button">가상 녹취 샘플</button></div>
+              <input type="file" id="bigFile" multiple hidden accept=".txt,.vtt,.srt,text/plain,.pdf,.hwp,.hwpx,.docx,image/*,audio/*,video/*,.m4a,.mp3,.wav,.mp4,.aac,.flac,.ogg,.webm">
+            </div>
+            <div class="flow"><span>① 형식 판별 · 글자 꺼내기</span>→<span>② 음성 받아쓰기·이미지 글자 인식</span>→<span>③ 발화자 가명(갑·을) 등록</span>→<span>④ 번호 자동 가림·연표</span></div>
+            <details class="autoset"><summary>자동 변환 설정 (음성 화자 수 · 캡처 속 이름)</summary>
+              <div class="orow">
+                <label>음성 화자 수<select id="aSpk2"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+                <label>캡처 속 내 이름<input type="text" id="oMe" value="나"></label>
+                <label>캡처 속 상대 이름<input type="text" id="oOther" value="상대방"></label>
+                <label>연도 없는 날짜의 연도<input type="text" id="oYear" placeholder="예: 2024" inputmode="numeric"></label>
+              </div>
+              <p class="hint" style="margin:8px 0 0">음성 인식 모델 선택·미리 받기는 <button class="btn sm" data-nav="voice" type="button">음성 변환</button> 메뉴에서 합니다. 처음 한 번만 모델을 내려받고, 오디오·이미지는 밖으로 전송되지 않습니다.</p>
+            </details>
+            <div class="asrbox" id="asrPanel" hidden><div class="hd"><b id="asrTitle">음성을 글자로 바꾸는 중</b><button class="btn sm" id="asrStop" type="button">중단</button></div><div class="bar"><i data-asrbar style="width:0"></i></div><p data-asrst role="status"></p></div>
+            <div class="ocrbox" id="ocrBox" hidden style="margin-top:12px">
+              <b>캡처 이미지에서 글자 읽는 중</b>
+              <button class="btn sm" id="imgBtn" hidden type="button"></button><button class="btn sm" id="imgPick" hidden type="button"></button><input type="file" id="imgFile" accept="image/*" multiple hidden>
+              <div class="obar" id="ocrBar" hidden><i></i></div>
+              <p class="ost" id="ocrSt" role="status"></p>
+              <p class="warnnote" style="margin-top:8px">글자 인식은 틀릴 수 있습니다. 숫자(계좌·전화·금액)와 시간, 이름은 원본 캡처와 하나씩 대조해 고치세요. ⚠가 붙은 곳은 확실하지 않은 부분입니다.</p>
+            </div>
+            <p class="ost" id="docSt" role="status" hidden></p>
+            <div class="imp" id="implog"></div>
           </div>
-          <p class="ost" id="docSt" role="status" hidden></p>
-          <div class="evtabs" id="evtabs"></div>
+          <div class="card">
+            <div class="ch"><h2><i data-ic="file"></i>등록된 증거</h2><span class="hint" style="margin:0 0 0 auto" id="evCount"></span></div>
+            <div class="evlist" id="evlist"></div>
+          </div>
+        </div>
+        <div class="card" style="margin-top:16px">
+          <div class="ch"><h2><i data-ic="pen"></i>선택한 증거 확인·수정</h2><button class="btn sm" id="reclass" style="margin-left:auto">형식 다시 감지</button></div>
           <div class="row2">
-            <div><label class="lb">증거 종류</label><div class="seg" id="kindSeg"><button data-k="kakao">카카오톡 대화</button><button data-k="rec">녹취록</button><button data-k="sms">문자·메신저</button></div></div>
+            <div><label class="lb">증거 종류</label><div class="seg" id="kindSeg"><button data-k="kakao">카카오톡</button><button data-k="rec">녹취록</button><button data-k="sms">문자·메신저</button><button data-k="img">이미지</button><button data-k="audio">음성</button></div></div>
             <div><label class="lb" for="evNo">증거번호</label><input type="text" id="evNo" style="width:100%"></div>
           </div>
+          <div class="imgprev" id="imgPrev" hidden></div>
+          <div class="info" id="imgHelp" hidden>캡처 이미지에서 읽은 글자입니다. 말풍선 위치로 나/상대를 나눴으니 <b>숫자·시간·이름은 원본 이미지와 꼭 대조</b>해 고치세요. 이미지 자체에 보이는 개인정보는 가려지지 않으니 제출용 이미지는 따로 가려야 합니다.</div>
+          <div class="info" id="audHelp" hidden><span id="audMsg"></span> <button class="btn sm" id="audRetry" style="margin-left:6px" type="button">다시 변환</button> <button class="btn sm" data-nav="voice" type="button">음성 변환 설정</button></div>
           <div class="editor"><div class="mirror" id="mirror" aria-hidden="true"></div><textarea id="src" spellcheck="false" aria-label="증거 원문"></textarea></div>
           <p class="note" id="srcNote"></p>
-          <button class="btn pri big" id="maskBtn">개인정보 가리기</button>
         </div>
-        <div class="card" id="p2">
-          <div class="ch"><h2><i data-ic="lock"></i>개인정보 가림</h2><button class="btn sm" id="copyMask" style="margin-left:auto">가린 텍스트 복사</button></div>
-          <div class="sub">자동 가림 규칙 <small>형식이 정해진 번호를 찾아 가립니다</small></div>
-          <div class="rules" id="rules"></div>
-          <div class="sub">내가 만든 가림 항목 <small>위 규칙에 없는 번호·단어를 직접 추가합니다</small></div>
-          <div class="rules" id="customList"></div>
-          <div id="cForm" style="margin-bottom:16px"></div>
-          <div class="sub">바꿀 단어 목록 <small>이름·주소·직장명은 직접 지정합니다. 문서 전체에서 바뀝니다</small></div>
-          <div class="words" id="words"></div>
-          <div class="addw">
-            <input type="text" id="wFrom" placeholder="원래 단어 (예: 홍길동)" aria-label="원래 단어">
-            <input type="text" id="wTo" placeholder="바꿀 단어 (예: 갑)" aria-label="바꿀 단어">
-            <input type="text" id="wNote" placeholder="메모(선택)" aria-label="메모">
-            <button class="btn" id="wAdd">＋ 추가</button>
+      </div>
+
+      <!-- 2단계: 비식별화 -->
+      <div class="pane" id="st1" hidden>
+        <div class="two">
+          <div class="card" id="p2">
+            <div class="paneh"><h2>2. 개인정보 비식별화</h2><p>자동으로 찾은 항목을 확인하고 필요하면 더하세요.</p></div>
+            <div class="sub">자동 가림 규칙 <small>형식이 정해진 번호를 찾아 가립니다</small></div>
+            <div class="rules" id="rules"></div>
+            <div class="sub">내가 만든 가림 항목 <small>위 규칙에 없는 번호·단어를 직접 추가합니다</small></div>
+            <div class="rules" id="customList"></div>
+            <div id="cForm" style="margin-bottom:16px"></div>
+            <div class="sub">바꿀 단어 목록 <small>이름·주소·직장명은 직접 지정합니다. 문서 전체에서 바뀝니다</small></div>
+            <div class="words" id="words"></div>
+            <div class="addw">
+              <input type="text" id="wFrom" placeholder="원래 단어 (예: 홍길동)" aria-label="원래 단어">
+              <input type="text" id="wTo" placeholder="바꿀 단어 (예: 갑)" aria-label="바꿀 단어">
+              <input type="text" id="wNote" placeholder="메모(선택)" aria-label="메모">
+              <button class="btn" id="wAdd">＋ 추가</button>
+            </div>
+            <button class="btn sm" id="autoSpk">발화자 이름 자동 등록 (갑·을…)</button>
           </div>
-          <button class="btn sm" id="autoSpk" style="margin-bottom:16px">발화자 이름 자동 등록 (갑·을…)</button>
-          <div class="sub">가림 결과 <small id="resName"></small></div>
-          <div class="result" id="result"></div>
+          <div class="card">
+            <div class="ch"><h2><i data-ic="lock"></i>가림 결과 미리보기</h2><button class="btn sm" id="copyMask" style="margin-left:auto">가린 텍스트 복사</button></div>
+            <div class="evchips" id="evchips"></div>
+            <div class="sub">가림 결과 <small id="resName"></small></div>
+            <div class="result" id="result"></div>
+            <p class="warnnote">자동 가림은 보조 도구입니다. 형식이 다른 번호나 별명은 놓칠 수 있으니 원문과 대조하세요.</p>
+          </div>
         </div>
+      </div>
+
+      <!-- 3단계: 타임라인 -->
+      <div class="pane" id="st2" hidden>
+        <div class="card" id="p3">
+          <div class="ch"><h2><i data-ic="clock"></i>3. 사건연표 확인</h2><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" id="sortBtn">시간순 ▲</button><button class="btn pri" id="copyTbl">표 복사</button></div></div>
+          <p class="hint">대화·녹취 속 날짜와 시간을 찾아 시간순으로 정리했습니다. 가려진 내용으로만 만들어지며, 엑셀·한글·워드에 바로 붙여넣을 수 있습니다. 필요 없는 줄은 ✕로 뺄 수 있습니다.</p>
+          <div class="tblwrap" id="tblwrap"></div>
+          <div class="restore" id="restore"></div>
+          <div class="okbar" id="okbar" hidden></div>
+        </div>
+      </div>
+
+      <!-- 4단계: 문서·최종 확인 -->
+      <div class="pane" id="st3" hidden>
+        <div class="two" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
+          <div class="card" id="p4">
+            <div class="ch"><h2><i data-ic="spark"></i>4. AI로 문서 초안 만들기</h2></div>
+            <p class="hint">가려진 연표만 프롬프트에 담아 복사합니다. 복사한 프롬프트를 Claude 채팅에 붙여넣어 사용하세요.</p>
+            <div class="cards" id="cards"></div>
+            <div class="sub">복사될 프롬프트 미리보기</div>
+            <pre class="pv" id="pvText"></pre>
+            <div class="pfoot"><p>AI가 만든 초안은 원문과 대조한 뒤 변호사 검토를 거쳐 사용하세요.</p><button class="btn pri" id="copyPrompt">프롬프트 복사</button></div>
+          </div>
+          <div class="card" id="p5">
+            <div class="ch"><h2><i data-ic="check"></i>제출 전 최종 확인</h2><span class="hint" style="margin:0 0 0 auto" id="chkCount"></span></div>
+            <div id="checks"></div>
+            <p class="warnnote">자동 가림은 보조 도구입니다. 형식이 다른 번호나 별명은 놓칠 수 있으니 제출 전에 반드시 사람이 원문과 대조해 최종 확인하세요.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="stepnav">
+        <button class="btn" id="prevBtn"><i data-ic="chevL"></i>이전 단계</button>
+        <div class="mid" id="stepMid"></div>
+        <button class="btn pri" id="nextBtn">다음 단계<i data-ic="chevR"></i></button>
       </div>
     </section>
 
-    <!-- 음성 변환 -->
+    <!-- ================= 음성 변환 (도구) ================= -->
     <section class="view" id="v-voice" hidden>
-      <div class="two">
+      <div class="vh"><h1>음성 변환</h1><p>음성 파일을 이 브라우저 안에서 받아쓰고 화자를 나눠 사건 증거로 추가합니다. 사건 작업 화면 1단계에 음성 파일을 끌어다 놓아도 같은 변환이 자동으로 진행됩니다.</p></div>
+      <div class="card" style="margin-bottom:16px;padding:12px 16px"><label class="lb" for="vCase">결과를 추가할 사건</label><select id="vCase" style="width:min(100%,520px)"></select></div>
+      <div class="vpick" id="vPick">
+        <p class="vq">어떤 파일을 올리시나요?</p>
+        <button type="button" data-vm="audio"><span class="vic"><i data-ic="mic"></i></span><b>음성 파일</b><small>통화 녹음·회의 녹화·인터뷰<br>mp3 · m4a · wav · mp4</small><em>받아쓰기 + 화자 구분</em></button>
+        <button type="button" data-vm="text"><span class="vic"><i data-ic="file"></i></span><b>텍스트 파일</b><small>이미 글자로 바뀐 녹취록·자막<br>txt · vtt · srt (줌·클로바노트·다글로)</small><em>화자 나누기만</em></button>
+      </div>
+      <div class="vmodebar" id="vModeBar" hidden><span class="vic s" id="vModeIc"></span><span id="vModeLbl"></span><button type="button" class="btn sm" id="vModeChg">다른 방식 선택</button></div>
+      <div class="two" id="vWork" hidden>
         <div style="display:grid;gap:16px;min-width:0">
-          <div class="card asr">
+          <div class="card asr" data-vmode="audio">
             <div class="ch"><h2><i data-ic="mic"></i>음성 파일 바로 변환</h2></div>
             <p class="hint">통화 녹음·줌 회의·인터뷰 파일을 이 브라우저 안에서 글자로 바꾸고 화자를 나눕니다. <b>오디오는 어디로도 전송되지 않습니다.</b> 처음 한 번 인식 모델(수십~수백 MB)만 인터넷으로 내려받습니다.</p>
             <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px"><button class="btn" id="aPick">음성 파일 선택</button><input type="file" id="aFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.mp4,.aac,.flac,.ogg,.webm" hidden><span class="fn" id="aName">선택된 파일 없음</span></div>
@@ -445,7 +839,7 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
             <div class="st" id="aStat" role="status"></div>
             <p class="warnnote">화자 구분은 말의 목소리 특징을 묶는 방식이라 겹쳐 말하거나 짧은 맞장구가 많으면 틀릴 수 있습니다. 컴퓨터 성능에 따라 1시간 분량은 매우 오래 걸릴 수 있으니, 긴 파일은 나눠서 올리세요. 변환이 끝나면 아래 단계에서 화자 이름·가명을 지정하고 반드시 원본과 대조하세요.</p>
           </div>
-          <div class="card">
+          <div class="card" data-vmode="text">
             <div class="ch"><h2><i data-ic="upload"></i>녹취·회의 텍스트 불러오기</h2></div>
             <div class="drop" id="drop"><i data-ic="wave"></i><b>텍스트 파일 또는 음성 파일을 여기에 끌어다 놓으세요</b>음성(.mp3 .m4a .wav .mp4)은 위 ‘음성 파일 바로 변환’으로 · 줌(.vtt·.srt) · 클로바노트·다글로(.txt)<br><button class="btn" id="vFileBtn" style="margin-top:12px">파일 선택</button><input type="file" id="vFile" accept=".vtt,.srt,.txt,text/plain,audio/*,video/*,.m4a,.mp3,.wav,.mp4" hidden></div>
             <div class="audnote" id="audNote" hidden><b>이 브라우저에서는 음성 변환을 쓸 수 없습니다.</b>최신 Chrome·Edge에서 https 주소(GitHub Pages)로 열어 주세요. 안 되면 아래 ‘다른 방법’의 로컬 도구를 쓰세요.</div>
@@ -453,7 +847,7 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
             <label class="lb" for="vText">또는 텍스트를 직접 붙여넣기</label>
             <textarea class="plain" id="vText" rows="6" style="width:100%;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--soft);resize:vertical;font-size:13px" placeholder="00:00:05 박서연: 안녕하세요…&#10;또는 줌·클로바노트에서 복사한 텍스트"></textarea>
           </div>
-          <div class="card">
+          <div class="card" data-vmode="audio">
             <div class="ch"><h2><i data-ic="mic"></i>다른 방법: 내 컴퓨터 도구</h2></div>
             <p class="hint">통화 녹음, 줌 회의 녹화, 인터뷰 음성(mp3, m4a, wav, mp4)을 내 컴퓨터에서 화자별 텍스트로 바꿉니다. 오디오는 밖으로 나가지 않습니다.</p>
             <ol class="steps">
@@ -465,7 +859,7 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
             <p class="hint" style="margin-top:10px">줌 클라우드 녹화의 자막(.vtt), 클로바노트·다글로의 내보내기 텍스트가 이미 있다면 변환 없이 바로 올리면 됩니다.</p>
           </div>
         </div>
-        <div style="display:grid;gap:16px;min-width:0">
+        <div id="vRight" hidden style="display:grid;gap:16px;min-width:0">
           <div class="card">
             <div class="ch"><h2><i data-ic="user"></i>2. 화자 구분</h2></div>
             <p class="hint">화자별로 실제 이름과 가명을 적으면 자동 가림에 함께 반영됩니다. 이름은 비워 두면 감지된 이름을 그대로 씁니다.</p>
@@ -486,58 +880,94 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
       </div>
     </section>
 
-    <!-- 사건연표 -->
-    <section class="view" id="v-timeline" hidden>
-      <div class="card" id="p3">
-        <div class="ch"><h2><i data-ic="clock"></i>사건연표</h2><div style="margin-left:auto;display:flex;gap:8px"><button class="btn" id="sortBtn">시간순 ▲</button><button class="btn pri" id="copyTbl">표 복사</button></div></div>
-        <p class="hint">대화·녹취 속 날짜와 시간을 찾아 시간순으로 정리했습니다. 가려진 내용으로만 만들어지며, 엑셀·한글·워드에 바로 붙여넣을 수 있습니다.</p>
-        <div class="tblwrap" id="tblwrap"></div>
-        <div class="restore" id="restore"></div>
-        <div class="okbar" id="okbar" hidden></div>
+    <!-- ================= 알림 ================= -->
+    <section class="view" id="v-notice" hidden>
+      <div class="vh"><h1>알림</h1><p>이 화면에서 일어난 최근 활동입니다.</p></div>
+      <div class="two" style="grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)">
+        <div class="card"><div class="ch"><h2><i data-ic="cal"></i>최근 활동</h2><span style="margin-left:auto;display:flex;gap:6px"><button class="btn sm" id="logSelAll">전체 선택</button><button class="btn sm" id="logDel" disabled>선택 삭제</button></span></div><div class="act sc" id="actlog" style="max-height:560px"></div></div>
+        <div class="card"><div class="ch"><h2><i data-ic="mega"></i>안내</h2></div>
+          <div class="notice"><span class="tag">안내</span><span>자동 가림은 보조 도구입니다. 제출 전 반드시 원문과 대조하세요.</span></div>
+          <div class="notice"><span class="tag">음성</span><span>음성 파일은 브라우저 안에서 받아쓰고 화자를 나눕니다. 처음 한 번 인식 모델을 내려받습니다. 결과는 원본 음성과 대조하세요.</span></div>
+          <div class="notice"><span class="tag">이미지</span><span>캡처 이미지는 글자 인식(OCR)으로 읽습니다. 숫자·시간·이름은 원본과 대조하세요.</span></div>
+          <div class="notice"><span class="tag sec">보안</span><span>입력한 내용은 이 화면을 닫으면 사라지며 외부로 전송되지 않습니다.</span></div></div>
       </div>
     </section>
 
-    <!-- 문서 생성 -->
-    <section class="view" id="v-docs" hidden>
-      <div class="two" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
-        <div class="card" id="p4">
-          <div class="ch"><h2><i data-ic="spark"></i>AI로 문서 초안 만들기</h2></div>
-          <p class="hint">가려진 연표만 프롬프트에 담아 복사합니다. 복사한 프롬프트를 Claude 채팅에 붙여넣어 사용하세요.</p>
-          <div class="cards" id="cards"></div>
-          <div class="sub">복사될 프롬프트 미리보기</div>
-          <pre class="pv" id="pvText"></pre>
-          <div class="pfoot"><p>AI가 만든 초안은 원문과 대조한 뒤 변호사 검토를 거쳐 사용하세요.</p><button class="btn pri" id="copyPrompt">프롬프트 복사</button></div>
+    <!-- ================= 접근 권한 ================= -->
+    <section class="view" id="v-access" hidden>
+      <div class="vh"><h1>접근 권한</h1><p>허용 목록에 있는 이메일만 로그인할 수 있습니다. 관리자만 목록을 바꿀 수 있습니다.</p></div>
+      <div class="two" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+        <div class="card"><div class="ch"><h2><i data-ic="users"></i>허용된 이메일 <span class="hint" style="margin:0;font-weight:400" id="memCount"></span></h2></div>
+          <div class="info" id="accNote" hidden>관리자만 허용 목록을 바꿀 수 있습니다. 변경이 필요하면 관리자에게 요청하세요.</div>
+          <div class="scroll"><table class="tbl"><thead><tr><th>멤버</th><th>이메일</th><th>권한</th><th>최근 접속</th><th></th></tr></thead><tbody id="memTable"></tbody></table></div>
+          <div class="addm" id="memForm">
+            <input type="text" id="mName" placeholder="이름" aria-label="이름">
+            <input type="email" id="mMail" placeholder="허용할 이메일" aria-label="허용할 이메일">
+            <select id="mRole" aria-label="권한"><option>멤버</option><option>관리자</option></select>
+            <button class="btn pri" id="mAdd"><i data-ic="plus"></i>허용 추가</button>
+          </div>
         </div>
-        <div class="card" id="p5">
-          <div class="ch"><h2><i data-ic="check"></i>제출 전 최종 확인</h2><span class="hint" style="margin:0 0 0 auto" id="chkCount"></span></div>
-          <div id="checks"></div>
-          <p class="warnnote">자동 가림은 보조 도구입니다. 형식이 다른 번호나 별명은 놓칠 수 있으니 제출 전에 반드시 사람이 원문과 대조해 최종 확인하세요.</p>
+        <div class="card"><div class="ch"><h2><i data-ic="shield"></i>차단된 접근 시도</h2></div>
+          <div id="denyList"></div>
+          <p class="warnnote">이 화면의 허용 목록은 브라우저 메모리에만 있는 데모입니다. 실제 서비스에서는 같은 목록을 서버 인증 단계에서 검사해야 우회할 수 없습니다.</p>
         </div>
       </div>
     </section>
 
-    <!-- 설정 -->
+    <!-- ================= 설정 ================= -->
     <section class="view" id="v-prefs" hidden>
       <div class="vh"><h1>설정</h1></div>
       <div class="two">
         <div class="card"><div class="ch"><h2><i data-ic="gear"></i>화면·기본값</h2></div>
           <div class="setrow"><div class="l">화면 색상<small>기기 설정을 따르거나 직접 고릅니다</small></div><div class="seg" id="themeSeg"><button data-th="auto" class="on">자동</button><button data-th="light">라이트</button><button data-th="dark">다크</button></div></div>
-          <div class="setrow"><div class="l">새 사건 기본 담당자<small>사건 관리 표에 들어갑니다</small></div><input type="text" id="defMgr" style="width:160px" placeholder="이름"></div>
-          <div class="setrow"><div class="l">새 사건 기본 가림 항목<small>사건마다 증거 자료 탭에서 바꿀 수 있습니다</small></div><div id="defRules" style="display:grid;gap:6px"></div></div>
-          <div class="setrow"><div class="l">직접 만든 기본 가림 항목<small>여기에 추가하면 새 사건마다 자동으로 들어갑니다. 이미 있는 사건은 증거 자료 탭에서 추가하세요</small></div><div style="flex-basis:100%"><div class="rules" id="dList"></div><div id="dForm"></div></div></div>
+          <div class="setrow"><div class="l">새 사건 기본 담당자<small>비워 두면 사건을 만든 사람이 담당자가 됩니다</small></div><select id="defMgr" style="width:180px"></select></div>
+          <div class="setrow"><div class="l">새 사건 기본 가림 항목<small>사건마다 2단계에서 바꿀 수 있습니다</small></div><div id="defRules" style="display:grid;gap:6px"></div></div>
+          <div class="setrow"><div class="l">직접 만든 기본 가림 항목<small>여기에 추가하면 새 사건마다 자동으로 들어갑니다. 이미 있는 사건은 2단계에서 추가하세요</small></div><div style="flex-basis:100%"><div class="rules" id="dList"></div><div id="dForm"></div></div></div>
         </div>
         <div class="card"><div class="ch"><h2><i data-ic="file"></i>도움말·데이터</h2></div>
-          <div class="setrow"><div class="l">처리 방식<small>모든 가림·연표·프롬프트 생성은 이 브라우저 안에서만 실행됩니다. 오디오 변환은 내 컴퓨터의 로컬 도구가 맡습니다.</small></div></div>
-          <div class="setrow"><div class="l">지원하는 대화·녹취 형식<small>카카오톡 PC·모바일 내보내기, 녹취록(‘녹취일시:’ + [00:01:23] 이름: 내용), 문자·메신저([2024-03-10 10:24] 이름: 내용 / 라인 내보내기), 줌 VTT·SRT, 클로바노트·다글로 TXT</small></div></div>
-          <div class="setrow"><div class="l">모든 사건 초기화<small>입력한 내용이 모두 지워지고 샘플 사건만 남습니다</small></div><button class="btn" id="resetAll">초기화</button></div>
+          <div class="setrow"><div class="l">처리 방식<small>모든 가림·연표·프롬프트 생성, 음성 받아쓰기, 이미지 글자 인식, 문서 읽기는 이 브라우저 안에서만 실행됩니다. 인터넷은 처음 한 번 인식 모델과 문서 읽기 구성요소를 내려받을 때만 씁니다.</small></div></div>
+          <div class="setrow"><div class="l">지원하는 대화·녹취 형식<small>카카오톡 PC·모바일 내보내기, 녹취록(‘녹취일시:’ + [00:01:23] 이름: 내용), 문자·메신저([2024-03-10 10:24] 이름: 내용 / 라인 내보내기), 줌 VTT·SRT, 클로바노트·다글로 TXT, PDF(스캔본은 글자 인식), 한글 hwp·hwpx, 워드 docx, 캡처 이미지(글자 인식), 음성 파일(브라우저 안 받아쓰기·화자 구분)</small></div></div>
+          <div class="setrow"><div class="l">모든 사건 초기화<small>입력한 내용과 일정이 모두 지워지고 샘플만 남습니다</small></div><button class="btn" id="resetAll">초기화</button></div>
         </div>
       </div>
     </section>
 
-    <p class="foot">샘플 사건의 인물·번호·주소와 샘플 녹취는 모두 가상입니다. 입력한 내용은 이 페이지가 열려 있는 동안만 브라우저 메모리에 있고 저장되지 않습니다.</p>
+    <p class="foot">샘플 사건의 인물·번호·주소, 멤버·일정과 샘플 녹취는 모두 가상입니다. 입력한 내용은 이 페이지가 열려 있는 동안만 브라우저 메모리에 있고 저장되지 않습니다.</p>
   </div>
 </div>
 </div>
+
+<!-- 일정 등록 -->
+<div class="modal-bg" id="evModal" hidden>
+  <div class="modal" id="evForm">
+    <div class="ch"><h2><i data-ic="cal"></i>새 일정 등록</h2><button type="button" class="x" data-close aria-label="닫기">✕</button></div>
+    <div class="fgrid">
+      <div class="full"><label class="lb" for="efTitle">제목</label><input type="text" id="efTitle" placeholder="예: 조정기일, 의뢰인 상담"></div>
+      <div><label class="lb" for="efDate">날짜</label><input type="date" id="efDate" required></div>
+      <div><label class="lb" for="efTime">시간 (선택)</label><input type="time" id="efTime"></div>
+      <div class="full"><label class="lb">공개 범위</label><div class="radios"><label><input type="radio" name="efScope" value="team" checked>팀 공유</label><label><input type="radio" name="efScope" value="personal">나만 보기</label></div></div>
+      <div><label class="lb" for="efOwner">담당자</label><select id="efOwner"></select></div>
+      <div><label class="lb" for="efCase">관련 사건 (선택)</label><select id="efCase"></select></div>
+      <div class="full"><label class="lb" for="efMemo">메모</label><textarea id="efMemo" rows="2"></textarea></div>
+    </div>
+    <div class="mfoot"><button type="button" class="btn" data-close>취소</button><button class="btn pri" type="button" id="efSave">등록</button></div>
+  </div>
+</div>
+<!-- 일정 보기 -->
+<div class="modal-bg" id="evView" hidden><div class="modal" id="evViewBox"></div></div>
+<!-- 도움말 -->
+<div class="modal-bg" id="helpModal" hidden><div class="modal" style="width:min(560px,100%)">
+  <div class="ch"><h2><i data-ic="help"></i>도움말</h2><button type="button" class="x" data-close aria-label="닫기">✕</button></div>
+  <ol class="steps">
+    <li><b>새 사건 등록</b> → 사건 작업 화면이 열립니다.</li>
+    <li><b>1단계 자료 입력</b>: 카톡·녹취·자막·PDF·한글·워드·캡처 이미지·음성 파일을 한 번에 끌어다 놓으면 글자를 꺼내고(음성은 받아쓰기·화자 구분, 이미지는 글자 인식) 형식을 나눈 뒤, 발화자를 갑·을로 등록하고 번호·이메일을 가립니다.</li>
+    <li><b>2단계 비식별화</b>: 주소·직장명처럼 자동으로 못 찾는 단어를 추가하고 결과를 확인합니다.</li>
+    <li><b>3단계 타임라인</b>: 연표를 확인하고 표로 복사합니다.</li>
+    <li><b>4단계 문서·최종 확인</b>: 문서 초안 프롬프트를 복사하고 체크리스트를 모두 확인하면 진행도가 100%가 됩니다.</li>
+  </ol>
+  <p class="hint" style="margin-top:10px">위쪽 단계 번호를 누르면 원하는 단계로 바로 이동합니다. 입력한 내용은 브라우저 밖으로 나가지 않으며 화면을 닫으면 사라집니다.</p>
+</div></div>
+
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -555,8 +985,7 @@ function* each(re,t){re.lastIndex=0;let m;while((m=re.exec(t))){yield m;if(m[0]=
 const IC={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',folder:'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z',file:'M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6',wave:'M4 10v4M8 6v12M12 3v18M16 8v8M20 11v2',spark:'M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z',gear:'M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7zM4 12h2M18 12h2M12 4v2M12 18v2M6.3 6.3l1.4 1.4M16.3 16.3l1.4 1.4M17.7 6.3l-1.4 1.4M7.7 16.3l-1.4 1.4',scale:'M12 3v18M6 21h12M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z',search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-4-4',bell:'M6 16v-5a6 6 0 1 1 12 0v5l2 2H4zM10 21h4',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4',bolt:'M13 2L5 14h6l-1 8 8-12h-6z',chart:'M5 20V10M12 20V4M19 20v-7',mega:'M4 10v4h3l8 4V6L7 10zM18 9a4 4 0 0 1 0 6',clock:'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2',upload:'M12 16V4M7 9l5-5 5 5M4 20h16',pen:'M4 20h4L19 9l-4-4L4 16zM13 7l4 4',lock:'M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4',mic:'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4',check:'M5 12l5 5L20 7'};
 const svgIc=n=>`<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]||''}"/></svg>`;
 function paintIcons(root){(root||document).querySelectorAll('i[data-ic]').forEach(i=>{i.outerHTML=svgIc(i.dataset.ic);});}
-
-/* ---------- 자동 가림 규칙 ---------- */
+Object.assign(IC,{grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',list:'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',shield:'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',logout:'M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10',plus:'M12 5v14M5 12h14',help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01',image:'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15 9h.01',chevL:'M15 6l-6 6 6 6',chevR:'M9 6l6 6-6 6',users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.5a4 4 0 0 1 0 7.5M18 14a6 6 0 0 1 4 7',chat:'M4 5h16v11H9l-5 4z',link:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',warn:'M12 4l9 16H3zM12 10v4M12 17h.01'});
 const RULES=[
  {id:'rrn',label:'주민등록번호',find(t){const o=[];for(const m of each(/(?<!\d)(\d{2})(\d{2})(\d{2})[-\s]?([1-8])\d{6}(?!\d)/g,t)){const mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>31)continue;o.push({start:m.index,end:m.index+m[0].length,repl:`${m[1]}${m[2]}${m[3]}-${m[4]}******`});}return o;}},
  {id:'phone',label:'전화번호',find(t){const o=[];for(const m of each(/(?<![\d-])(01[016789]|02|0[3-6][1-5]|070)[-\s.]?(\d{3,4})[-\s.]?(\d{4})(?![\d-])/g,t))o.push({start:m.index,end:m.index+m[0].length,repl:`${m[1]}-****-****`});return o;}},
@@ -697,11 +1126,33 @@ function parseTranscript(raw){
 }
 const PAL=['#27449c','#d9602b','#18866b','#8a4fc2','#b8860b','#c2386b'];
 
+/* ---------- 확장: 증거 종류 ---------- */
+KINDS.img={label:'이미지',parse:parseGeneric};
+KINDS.audio={label:'음성(변환 필요)',parse:parseRec};
+const KLAB={kakao:'카카오톡 대화',rec:'녹취록',sms:'문자·메신저 대화',img:'이미지 자료',audio:'음성 파일(변환 전)'};
+const KIC={kakao:'chat',rec:'mic',sms:'chat',img:'image',audio:'wave'};
+const STAT=['대기 중','진행 중','검토 중','종료'];
+const STEPS=[{t:'자료 입력',s:'파일 끌어다 놓기'},{t:'개인정보 비식별화',s:'가림·가명 검토'},{t:'타임라인 확인',s:'연표 정리·복사'},{t:'문서·최종 확인',s:'초안·체크리스트'}];
+
+/* ---------- 날짜 도우미 ---------- */
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addD=n=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+n);return ymd(d);};
+const today=()=>ymd(new Date());
+const fmtMD=s=>{if(!s)return '';const p=s.split('-');return `${+p[1]}.${+p[2]}`;};
+const dDay=s=>{if(!s)return null;const a=new Date(s+'T00:00:00'),b=new Date(today()+'T00:00:00');return Math.round((a-b)/864e5);};
+
 /* ---------- 상태 ---------- */
-let UID=1;
-const mkEv=(kind,no,text)=>({uid:UID++,kind,no,text});
+let UID=1,EID=1;
+const mkEv=(kind,no,text,x)=>({uid:UID++,kind,no,text,...(x||{})});
+const MEMBERS0=()=>[
+ {email:'admin@lawfirm.example',name:'정다은',role:'관리자',title:'대표 변호사',color:'#27449c',last:0},
+ {email:'junho@lawfirm.example',name:'서준호',role:'멤버',title:'변호사',color:'#d9602b',last:0},
+ {email:'garam@lawfirm.example',name:'임가람',role:'멤버',title:'사무장',color:'#18866b',last:0},
+ {email:'sohee@lawfirm.example',name:'문소희',role:'멤버',title:'파트너 변호사',color:'#8a4fc2',last:0}];
+const S={cases:[],cur:0,desc:false,prompt:'story',copied:false,newN:1,view:'home',log:[],unseenN:0,defRules:{rrn:1,phone:1,acct:1,mail:1,spoken:1,car:1},mgr:'',defCustom:[],logSel:new Set(),logN:1,
+  members:MEMBERS0(),me:null,denied:[],events:[],homeTab:'board',mgrFilter:'',cal:{y:new Date().getFullYear(),m:new Date().getMonth(),hide:{},pers:true,due:true}};
 const mkCase=(name,evs,words,o)=>{const custom=S.defCustom.map(x=>({...x,id:UID++}));const rules={...S.defRules};custom.forEach(x=>rules['x'+x.id]=1);
-  return {id:UID++,name,evs,words,rules,custom,checks:[0,0,0,0,0],hidden:{},active:0,status:'진행 중',no:'',mgr:S.mgr,updated:Date.now(),...(o||{})};};
+  return {id:UID++,name,evs,words,rules,custom,checks:[0,0,0,0,0],hidden:{},active:0,status:'진행 중',no:'',mgr:S.mgr||(S.me?S.me.email:''),updated:Date.now(),done:[0,0,0],step:0,due:'',imports:[],...(o||{})};};
 const SAMPLES=()=>[
 mkCase('가상사건 01 · 사기 고소 (계약금 편취)',[
 mkEv('kakao','갑 제3호증',`2024. 3. 10. 오전 10:24, 김민수 : 계약금 3,000만원은 국민은행 123-45-678901로 보내주세요
@@ -755,16 +1206,41 @@ mkEv('rec','갑 제6호증',`녹취일시: 2024. 8. 3. 오후 7:20
 [00:00:55] 한지우: 경기도 수원시 팔달구 인계동 77 집은 내가 아이랑 계속 살고 싶어.`)],
 [{from:'한지우',to:'갑',note:'원고'},{from:'윤태성',to:'을',note:'피고'},{from:'경기도 수원시 팔달구 인계동 77',to:'[주소]',note:''},{from:'한빛물산',to:'[직장명]',note:''}],{status:'대기 중',no:'2026드단 3003'})
 ];
-const S={cases:[],cur:0,desc:false,prompt:'story',copied:false,newN:1,view:'home',log:[],unseen:false,defRules:{rrn:1,phone:1,acct:1,mail:1,spoken:1,car:1},mgr:'',defCustom:[],logSel:new Set(),logN:1};
-S.cases=SAMPLES();
+function seedCases(){
+  const M=S.members.map(m=>m.email),a=SAMPLES();
+  Object.assign(a[0],{mgr:M[0],done:[1,1,0],step:2,due:addD(5)});
+  Object.assign(a[1],{mgr:M[3],done:[1,1,1],checks:[1,1,1,0,0],step:3,due:addD(12),status:'검토 중'});
+  Object.assign(a[2],{mgr:M[1],done:[1,0,0],step:1,due:addD(20)});
+  a.push(mkCase('가상사건 04 · 임대차보증금 반환',[mkEv('sms','갑 제1호증',`[2024-09-02 18:20] 서지민: 계약 만료일이 지났는데 보증금 5,000만원은 언제 돌려주시나요?
+[2024-09-03 09:05] 강하율: 새 세입자 들어오면 바로 드릴게요. 신한은행 110-234-567890 맞죠?
+[2024-09-20 14:40] 서지민: 내용증명 보냈습니다. 확인 부탁드립니다.`)],[{from:'서지민',to:'갑',note:'원고'},{from:'강하율',to:'을',note:'피고'}],{status:'종료',no:'2026가소 4004',mgr:M[2],done:[1,1,1],checks:[1,1,1,1,1],step:3,due:addD(-10)}));
+  a.push(mkCase('가상사건 05 · 교통사고 손해배상',[mkEv('kakao','갑 제1호증',`2024. 10. 7. 오후 6:10, 노은채 : 사고 당일 블랙박스 영상 보내드릴게요
+2024. 10. 7. 오후 6:15, 배도윤 : 제 보험사 담당자 번호는 010-5555-1212입니다
+2024. 10. 8. 오전 9:30, 노은채 : 병원 진단서는 2주 나왔습니다`)],[{from:'노은채',to:'갑',note:'원고'},{from:'배도윤',to:'을',note:'피고'}],{status:'진행 중',no:'2026가단 5005',mgr:M[1],done:[1,0,0],step:1,due:addD(15)}));
+  return a;
+}
+function seedEvents(cs){const M=S.members.map(m=>m.email);
+  const e=(off,time,title,ow,scope,c,memo)=>({id:EID++,date:addD(off),time,title,owner:M[ow],scope,caseId:c?c.id:0,memo:memo||''});
+  return [e(0,'10:00','의뢰인 상담 · 계약금 반환 경위',0,'team',cs[0]),e(1,'14:00','조정기일 준비 회의',1,'team',cs[1]),e(2,'09:30','증거목록 최종 검토',0,'personal',cs[0],'나만 보는 메모'),e(3,'16:00','녹취록 원본 대조',2,'team',cs[0]),e(-2,'11:00','신규 사건 접수 서류 정리',3,'team'),e(6,'15:00','변론기일 · 가상사건 02',3,'team',cs[1]),e(8,'','개인 연차',1,'personal'),e(10,'13:30','의뢰인 2차 상담',1,'team',cs[2]),e(-6,'10:30','내용증명 발송 확인',2,'team',cs[3]),e(4,'','블랙박스 영상 사본 요청',1,'team',cs[4])];
+}
+S.cases=seedCases();S.events=seedEvents(S.cases);
 const cc=()=>S.cases[S.cur],ce=()=>cc().evs[cc().active];
 const touch=()=>{cc().updated=Date.now();};
+const mem=e=>S.members.find(m=>m.email===e)||{email:e||'',name:e?e.split('@')[0]:'미지정',color:'#8a93ad',role:''};
+const avatar=(e,cls)=>{const m=mem(e);return `<span class="av${cls?' '+cls:''}" style="background:${m.color}" title="${esc(m.name)}">${esc(m.name.slice(0,1))}</span>`;};
+const isAdmin=()=>S.me&&S.me.role==='관리자';
+const shortName=c=>c.name.replace(/^가상사건\s*\d+\s*·\s*/,'');
 const DAYS=['일','월','화','수','목','금','토'];
 const fmtShort=t=>{const d=new Date(t);return `${pad(d.getMonth()+1)}.${pad(d.getDate())} (${DAYS[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}`;};
 const fmtLong=t=>{const d=new Date(t);return `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;};
-function logA(text,icon){S.log.unshift({id:S.logN++,t:Date.now(),text,icon:icon||'file'});S.log=S.log.slice(0,30);S.unseen=true;renderLog();}
-logA('샘플 사건 3건을 불러왔습니다 (가상 데이터)','folder');
-
+function logA(text,icon){S.log.unshift({id:S.logN++,t:Date.now(),text,icon:icon||'file'});S.log=S.log.slice(0,50);S.unseenN++;renderLog();}
+function renderLog(){
+  S.logSel=new Set([...S.logSel].filter(id=>S.log.some(l=>l.id===id)));
+  $('actlog').innerHTML=S.log.slice(0,30).map(l=>`<label class="it sel"><input type="checkbox" data-lg="${l.id}"${S.logSel.has(l.id)?' checked':''} aria-label="활동 선택"><span class="ico">${svgIc(l.icon)}</span><div><small>${fmtShort(l.t)}</small>${esc(l.text)}</div></label>`).join('')||'<div class="hint">활동 내역이 없습니다.</div>';
+  $('logDel').disabled=!S.logSel.size;$('logDel').textContent=S.logSel.size?`선택 삭제 (${S.logSel.size})`:'선택 삭제';
+  $('bellmenu').innerHTML=`<div class="act">${S.log.slice(0,8).map(l=>`<div class="it"><span class="ico">${svgIc(l.icon)}</span><div><small>${fmtShort(l.t)}</small>${esc(l.text)}</div></div>`).join('')||'<div class="hint">활동 내역이 없습니다.</div>'}</div><button class="btn sm" data-nav="notice" style="width:100%;justify-content:center;margin-top:10px">전체 보기</button>`;
+  $('bdot').hidden=!S.unseenN;$('navCnt').hidden=!S.unseenN;$('navCnt').textContent=S.unseenN>9?'9+':S.unseenN;
+}
 function derive(c){
   const per=c.evs.map(ev=>{const a=analyze(ev.text,c);const masked=applyMask(ev.text,a.spans);const rows=(KINDS[ev.kind]||KINDS.kakao).parse(masked,ev);return{ev,a,masked,rows};});
   let rows=[];per.forEach(p=>rows=rows.concat(p.rows));
@@ -773,8 +1249,6 @@ function derive(c){
 }
 let D=null;
 const visRows=()=>{const c=cc();let r=D.rows.filter(x=>!c.hidden[x.uid]);if(S.desc)r=r.slice().reverse();return r;};
-
-/* ---------- 복사·토스트 ---------- */
 async function copyRich(plain,html){
   try{if(navigator.clipboard&&window.ClipboardItem&&html){await navigator.clipboard.write([new ClipboardItem({'text/plain':new Blob([plain],{type:'text/plain'}),'text/html':new Blob([html],{type:'text/html'})})]);return true;}}catch(e){}
   try{if(navigator.clipboard&&!html){await navigator.clipboard.writeText(plain);return true;}}catch(e){}
@@ -787,55 +1261,316 @@ async function copyRich(plain,html){
 let toastT;
 function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2800);}
 
+/* ---------- 진행도 ---------- */
+function progress(c){if(c.status==='종료')return 100;const k=c.checks.filter(Boolean).length/CHECKS.length;return Math.round(((c.done[0]?1:0)+(c.done[1]?1:0)+(c.done[2]?1:0)+k)/4*100);}
+const stepDone=(c,i)=>i<3?!!c.done[i]:c.checks.every(Boolean);
+
 /* ---------- 화면 이동 ---------- */
-const VIEWS=['home','cases','evidence','voice','timeline','docs','prefs'];
-const CASEBAR=['evidence','voice','timeline','docs'];
+const VIEWS=['home','cases','calendar','case','voice','notice','access','prefs'];
+const CR={home:['대시보드','개요'],cases:['대시보드','사건 목록'],calendar:['대시보드','캘린더'],voice:['도구','음성 변환'],notice:['도구','알림'],access:['도구','접근 권한'],prefs:['설정']};
+function renderCrumb(){
+  const sep='<i>/</i>';
+  if(S.view==='case'){const c=cc();$('crumb').innerHTML=`<button data-nav="cases">사건 목록</button>${sep}<span style="overflow:hidden;text-overflow:ellipsis">${esc(shortName(c))}</span>${sep}<b>${c.step+1}단계 · ${STEPS[c.step].t}</b>`;return;}
+  const p=CR[S.view];$('crumb').innerHTML=p.map((x,i)=>i===p.length-1?`<b>${x}</b>`:`<span>${x}</span>`).join(sep);
+}
 function go(v,noHash){
+  if(!S.me)return;
   if(!VIEWS.includes(v))v='home';S.view=v;
   VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);
-  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===v));
-  $('casebar').hidden=!CASEBAR.includes(v);
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===(v==='case'?'cases':v)));
   if(!noHash){try{if(location.hash!=='#'+v)location.hash=v;}catch(e){}}
-  renderHome();renderCases();window.scrollTo(0,0);
-  if(v==='evidence')renderMirror();
+  closeNav();renderCrumb();window.scrollTo(0,0);
+  if(v==='home')renderHome();
+  if(v==='cases')renderCases();
+  if(v==='calendar')renderCalendars();
+  if(v==='case'){renderWsHead();setStep(cc().step,true);}
+  if(v==='voice'){renderVCase();setVMode(S.vmode);}
+  if(v==='notice'){S.unseenN=0;renderLog();}
+  if(v==='access')renderAccess();
+  if(v==='prefs'){renderPrefs();fillDefMgr();}
 }
 window.addEventListener('hashchange',()=>{const h=(location.hash||'').slice(1);if(VIEWS.includes(h)&&h!==S.view)go(h,true);});
+function openCase(i,step){S.cur=i;showCase();if(step!=null)cc().step=step;go('case');}
+function closeNav(){$('app').classList.remove('navopen');$('scrim').hidden=true;}
 
-/* ---------- 홈 ---------- */
-const STAT=['진행 중','대기 중','종료'];
+/* ---------- 대시보드 ---------- */
+function visibleEvents(){
+  const me=S.me.email,out=S.events.filter(e=>(e.scope==='team'||e.owner===me)&&!S.cal.hide[e.owner]&&(S.cal.pers||!(e.scope==='personal'&&e.owner===me))).map(e=>({...e,color:mem(e.owner).color}));
+  if(S.cal.due)S.cases.forEach(c=>{if(c.due&&c.status!=='종료')out.push({id:'due-'+c.id,date:c.due,time:'',title:`기한 · ${shortName(c)}`,due:true,caseId:c.id,owner:c.mgr,color:'var(--warn)'});});
+  return out.sort((a,b)=>(a.date+(a.time||'99')).localeCompare(b.date+(b.time||'99')));
+}
+function filteredCases(){return S.cases.map((c,i)=>({c,i})).filter(x=>!S.mgrFilter||x.c.mgr===S.mgrFilter);}
 function renderHome(){
-  const cnt=STAT.map(s=>S.cases.filter(c=>c.status===s).length),tot=S.cases.length||1,R=62,C=2*Math.PI*R;let off=0;
-  const cols=['var(--c1)','var(--c2)','var(--c3)'];
-  $('donut').innerHTML=`<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="${R}" fill="none" stroke="var(--soft)" stroke-width="20"/>${cnt.map((n,i)=>{const len=C*n/tot,el=n?`<circle cx="75" cy="75" r="${R}" fill="none" stroke="${cols[i]}" stroke-width="20" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}"/>`:'';off+=len;return el;}).join('')}</svg><div class="c"><span>총 사건</span><b>${S.cases.length}건</b></div>`;
-  $('legend').innerHTML=STAT.map((s,i)=>`<div><i style="background:${cols[i]}"></i><span>${s}</span><span>${cnt[i]}건 (${Math.round(cnt[i]*100/tot)}%)</span></div>`).join('');
-  const pr=S.cases.map((c,i)=>({c,i})).filter(x=>x.c.status==='진행 중');
-  $('homeCases').innerHTML=(pr.length?pr:S.cases.map((c,i)=>({c,i}))).map(({c,i})=>`<tr><td><div class="nm">${svgIc('folder')}<span>${c.no?`<b>${esc(c.no)}</b> · `:''}${esc(c.name)}</span></div></td><td>${esc(c.mgr||'미지정')}</td><td>${fmtLong(c.updated)}</td><td><span class="pill s${STAT.indexOf(c.status)}">${c.status}</span></td></tr>`).join('')||'<tr><td colspan="4" class="hint">사건이 없습니다. 새 사건을 만들어 보세요.</td></tr>';
+  if(!S.me)return;
+  $('hello').textContent=`안녕하세요, ${S.me.name}님`;
+  const cs=S.cases,ps=cs.map(progress),avg=cs.length?Math.round(ps.reduce((a,b)=>a+b,0)/cs.length):0;
+  const cnt=STAT.map(s=>cs.filter(c=>c.status===s).length);
+  let nev=0,nmask=0;cs.forEach(c=>{nev+=c.evs.filter(e=>e.text.trim()||e.img).length;derive(c).per.forEach(p=>nmask+=p.a.nRule+p.a.nWord);});
+  const t=today(),wk=addD(7),evs=visibleEvents().filter(e=>e.date>=t&&e.date<=wk);
+  const kp=(ic,v,l,lnk,extra)=>`<div class="kpi"><div class="top"><span class="ki">${svgIc(ic)}</span><button class="lnk" ${lnk}>자세히 ›</button></div><div class="v">${v}</div><div class="l">${l}</div>${extra||''}</div>`;
+  $('kpis').innerHTML=
+    kp('chart',`${avg}<small>%</small>`,`전체 진행도 · 사건 ${cs.length}건 평균`,'data-ht="list"',`<div class="bar"><i style="width:${avg}%"></i></div>`)+
+    kp('scale',`${cnt[1]+cnt[2]}<small>건</small>`,`진행·검토 중 · 대기 ${cnt[0]} · 종료 ${cnt[3]}`,'data-ht="board"')+
+    kp('lock',`${nmask}<small>건</small>`,`비식별화 처리 · 증거 ${nev}건`,'data-nav="cases"')+
+    kp('cal',`${evs.length}<small>건</small>`,`7일 안 일정·기한`,'data-nav="calendar"');
+  document.querySelectorAll('#homeTabs button').forEach(b=>b.classList.toggle('on',b.dataset.ht===S.homeTab));
+  $('mgrFilter').innerHTML=`<option value="">담당자 전체</option>`+S.members.map(m=>`<option value="${esc(m.email)}"${m.email===S.mgrFilter?' selected':''}>${esc(m.name)}${m.email===S.me.email?' (나)':''}</option>`).join('');
+  $('mgrFilter').hidden=S.homeTab==='cal';
+  const b=$('homeBody');
+  if(S.homeTab==='board')b.innerHTML=boardHTML();
+  else if(S.homeTab==='gantt')b.innerHTML=ganttHTML();
+  else if(S.homeTab==='list')b.innerHTML=listHTML();
+  else{b.innerHTML='<div class="card"><div class="calmount"></div></div>';renderCalendars();}
 }
-function renderLog(){
-  S.logSel=new Set([...S.logSel].filter(id=>S.log.some(l=>l.id===id)));
-  const html=S.log.slice(0,8).map(l=>`<label class="it sel"><input type="checkbox" data-lg="${l.id}"${S.logSel.has(l.id)?' checked':''} aria-label="활동 선택"><span class="ico">${svgIc(l.icon)}</span><div><small>${fmtShort(l.t)}</small>${esc(l.text)}</div></label>`).join('')||'<div class="hint">활동 내역이 없습니다.</div>';
-  $('actlog').innerHTML=html;
-  $('logDel').disabled=!S.logSel.size;$('logDel').textContent=S.logSel.size?`선택 삭제 (${S.logSel.size})`:'선택 삭제';
-  $('bellmenu').innerHTML=`<div class="act">${S.log.slice(0,8).map(l=>`<div class="it"><span class="ico">${svgIc(l.icon)}</span><div><small>${fmtShort(l.t)}</small>${esc(l.text)}</div></div>`).join('')}</div>`;
-  $('bdot').hidden=!S.unseen;
+function kcard(c,i){
+  const p=progress(c),dd=dDay(c.due),late=dd!=null&&dd<0&&c.status!=='종료';
+  const kinds=[...new Set(c.evs.filter(e=>e.text.trim()||e.img).map(e=>KINDS[e.kind].label))].join(' · ')||'증거 없음';
+  const tag=c.status==='종료'?'<span class="stag ok">완료</span>':`<span class="stag">${c.step+1}단계 · ${STEPS[c.step].t}</span>`;
+  return `<article class="kcard" draggable="true" data-card="${i}" tabindex="0" aria-label="${esc(c.name)} 열기"><div class="kt"><span class="kno">${svgIc('link')}${esc(c.no||'번호 없음')}</span>${tag}</div><h3>${esc(shortName(c))}</h3><p>${esc(kinds)}</p>${c.due?`<span class="due${late?' late':''}">${svgIc('cal')}기한: ${fmtMD(c.due)}${c.status!=='종료'&&dd!=null?` · ${dd===0?'오늘':dd>0?'D-'+dd:dd*-1+'일 지남'}`:''}</span>`:''}<div class="kprog"><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div><div class="kf">${avatar(c.mgr,'s')}<span>${svgIc('file')}${c.evs.length}</span><span>${svgIc('clock')}${derive(c).rows.length}</span><span class="kdate">${fmtLong(c.updated).slice(0,10)}</span></div></article>`;
 }
-/* ---------- 사건 관리 ---------- */
-function renderCases(){
-  $('caseTable').innerHTML=S.cases.map((c,i)=>`<tr><td><input type="text" data-cno="${i}" value="${esc(c.no)}" placeholder="사건번호"></td><td><div class="nm">${svgIc('folder')}<b>${esc(c.name)}</b></div></td><td><input type="text" data-cmgr="${i}" value="${esc(c.mgr)}" placeholder="담당자"></td><td>${c.evs.length}건</td><td style="white-space:nowrap">${fmtLong(c.updated)}</td><td><select data-cst="${i}">${STAT.map(s=>`<option${s===c.status?' selected':''}>${s}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="btn sm" data-open="${i}">열기</button> <button class="btn sm" data-delc="${i}"${S.cases.length<2?' disabled':''}>삭제</button></td></tr>`).join('');
-  $('caseSel').innerHTML=S.cases.map((c,i)=>`<option value="${i}"${i===S.cur?' selected':''}>${esc(c.name)}</option>`).join('');
+function boardHTML(){
+  const cs=filteredCases();
+  return `<div class="kanban">${STAT.map((s,si)=>{const it=cs.filter(x=>x.c.status===s);return `<div class="kcol" data-col="${s}"><div class="khead"><span class="spill st${si}"><i></i>${s}<b>${it.length}</b></span></div>${it.map(x=>kcard(x.c,x.i)).join('')}<button class="kadd" data-addst="${s}">＋ 새 사건</button></div>`;}).join('')}</div><p class="hint" style="margin-top:10px">카드를 다른 열로 끌어 놓으면 상태가 바뀝니다. 카드를 누르면 사건 작업 화면이 열립니다.</p>`;
+}
+function ganttHTML(){
+  const items=filteredCases().map(({c,i})=>{const ks=derive(c).rows.filter(r=>r.key[0]!=='9').map(r=>r.key.slice(0,10));return {c,i,s:ks[0],e:ks[ks.length-1],due:c.due};}).filter(x=>x.s||x.due);
+  if(!items.length)return '<div class="card empty">날짜가 있는 증거나 기한이 있는 사건이 없습니다.</div>';
+  const T=s=>new Date(s+'T00:00:00').getTime();
+  let lo=Infinity,hi=-Infinity;items.forEach(x=>[x.s,x.e,x.due].filter(Boolean).forEach(d=>{lo=Math.min(lo,T(d));hi=Math.max(hi,T(d));}));
+  lo=Math.min(lo,T(today()));hi=Math.max(hi,T(today()));
+  const a=new Date(lo);a.setDate(1);lo=a.getTime();const z=new Date(hi);z.setMonth(z.getMonth()+1,1);hi=z.getTime();
+  const pc=s=>((T(s)-lo)/(hi-lo)*100);
+  const months=(z.getFullYear()-a.getFullYear())*12+z.getMonth()-a.getMonth(),stepM=Math.max(1,Math.ceil(months/9));
+  let ticks='';for(let d=new Date(a);d<z;d.setMonth(d.getMonth()+stepM)){const l=(d.getTime()-lo)/(hi-lo)*100;ticks+=`<span class="gtick" style="left:${l}%">${String(d.getFullYear()).slice(2)}.${pad(d.getMonth()+1)}</span>`;}
+  const td=`<span class="gtoday" style="left:${pc(today())}%" title="오늘"></span>`;
+  return `<div class="gantt"><div class="gin"><div class="grw hd"><span style="padding:0 14px">사건</span><div class="gtrack">${ticks}</div></div>${items.map(({c,i,s,e,due})=>{const si=STAT.indexOf(c.status);const l=s?pc(s):0,w=s?Math.max(pc(e)-l,.6):0;
+    return `<div class="grw"><button class="gname" data-open="${i}"><b>${esc(shortName(c))}</b><small>${esc(c.no||'')} · ${progress(c)}%</small></button><div class="gtrack">${td}${s?`<span class="gbar st${si}" style="left:${l}%;width:${w}%" title="증거 기간 ${s} ~ ${e}"></span>`:''}${s&&due?`<span class="glink" style="left:${l+w}%;width:${Math.max(pc(due)-l-w,0)}%"></span>`:''}${due?`<span class="gdue" style="left:${pc(due)}%" title="기한 ${due}"></span>`:''}</div></div>`;}).join('')}</div></div>
+  <div class="glegend"><span><span class="gbar st1" style="position:static;display:inline-block;width:22px;height:10px;margin:0"></span>증거 속 대화·녹취 기간</span><span><span class="gdue" style="position:static;display:inline-block;margin:0"></span>기한</span><span><span style="display:inline-block;width:2px;height:14px;background:var(--accent)"></span>오늘</span></div>`;
+}
+function listHTML(){
+  const cs=filteredCases();
+  return `<div class="card"><div class="scroll"><table class="tbl"><thead><tr><th>사건번호</th><th>사건명</th><th>담당자</th><th>현재 단계</th><th style="min-width:140px">진행도</th><th>기한</th><th>상태</th></tr></thead><tbody>${cs.map(({c,i})=>{const p=progress(c);return `<tr data-open="${i}" style="cursor:pointer"><td>${esc(c.no||'-')}</td><td><div class="nm">${svgIc('folder')}<b>${esc(shortName(c))}</b></div></td><td><div class="mrow">${avatar(c.mgr,'s')}${esc(mem(c.mgr).name)}</div></td><td>${c.status==='종료'?'완료':`${c.step+1}. ${STEPS[c.step].t}`}</td><td><div class="kprog" style="margin:0"><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div></td><td>${c.due||'-'}</td><td><span class="spill st${STAT.indexOf(c.status)}"><i></i>${c.status}</span></td></tr>`;}).join('')||'<tr><td colspan="7" class="hint">사건이 없습니다.</td></tr>'}</tbody></table></div></div>`;
 }
 
-/* ---------- 증거 자료 ---------- */
+/* ---------- 캘린더 ---------- */
+function calHTML(){
+  const {y,m}=S.cal,first=new Date(y,m,1),start=new Date(y,m,1-first.getDay()),t=today();
+  const evs=visibleEvents(),by={};evs.forEach(e=>(by[e.date]=by[e.date]||[]).push(e));
+  const last=new Date(y,m+1,0),weeks=Math.ceil((first.getDay()+last.getDate())/7);
+  let cells='';for(let k=0;k<weeks*7;k++){const d=new Date(start);d.setDate(start.getDate()+k);const ds=ymd(d),l=by[ds]||[];
+    cells+=`<div class="cday${d.getMonth()!==m?' oth':''}${ds===t?' today':''}" data-caladd="${ds}"><span class="dn">${d.getDate()}</span>${l.slice(0,3).map(evPill).join('')}${l.length>3?`<span class="mo">+${l.length-3}개 더</span>`:''}</div>`;}
+  const chips=S.members.map(mb=>`<label class="mchip"><input type="checkbox" data-calhide="${esc(mb.email)}"${S.cal.hide[mb.email]?'':' checked'}>${avatar(mb.email,'s')}${esc(mb.name)}${mb.email===S.me.email?' (나)':''}</label>`).join('');
+  return `<div class="calbar"><button class="sq" data-calnav="-1" aria-label="이전 달">${svgIc('chevL')}</button><h3>${y}년 ${m+1}월</h3><button class="sq" data-calnav="1" aria-label="다음 달">${svgIc('chevR')}</button><button class="btn sm" data-calnav="0">오늘</button><span class="grow"></span><button class="btn pri sm" data-caladd="">${svgIc('plus')}일정 등록</button></div>
+  <div class="calf">${chips}<label class="mchip plain"><input type="checkbox" data-calpers${S.cal.pers?' checked':''}>내 개인 일정</label><label class="mchip plain"><input type="checkbox" data-caldue${S.cal.due?' checked':''}>사건 기한</label></div>
+  <div class="cal">${['일','월','화','수','목','금','토'].map((d,i)=>`<div class="wd${i===0?' sun':''}">${d}</div>`).join('')}${cells}</div>`;
+}
+function evPill(e){return `<button type="button" class="ev${e.due?' due':''}${e.scope==='personal'?' pers':''}" data-calev="${e.id}" style="--mc:${e.color}" title="${esc(e.title)}">${e.time?`<b>${e.time}</b> `:''}${esc(e.title)}</button>`;}
+function renderCalendars(){
+  document.querySelectorAll('.calmount').forEach(el=>{if(el.offsetParent!==null||el.closest('.view:not([hidden])'))el.innerHTML=calHTML();});
+  const t=today(),up=visibleEvents().filter(e=>e.date>=t).slice(0,8);
+  $('upList').innerHTML=up.length?up.map(e=>{const d=new Date(e.date+'T00:00:00');return `<button class="upi" data-calev="${e.id}" style="--mc:${e.color}"><span class="dd">${d.getMonth()+1}월<b>${d.getDate()}</b></span><span style="min-width:0"><span class="t">${esc(e.title)}</span><small>${e.time||'종일'} · ${e.due?'사건 기한':esc(mem(e.owner).name)+(e.scope==='personal'?' · 나만 보기':'')}</small></span></button>`;}).join(''):'<div class="hint">다가오는 일정이 없습니다.</div>';
+}
+function openEvForm(date){
+  $('efTitle').value='';$('efDate').value=date||today();$('efTime').value='';$('efMemo').value='';
+  document.querySelector('input[name=efScope][value=team]').checked=true;
+  $('efOwner').innerHTML=S.members.map(m=>`<option value="${esc(m.email)}"${m.email===S.me.email?' selected':''}>${esc(m.name)}${m.email===S.me.email?' (나)':''}</option>`).join('');
+  $('efCase').innerHTML='<option value="0">없음</option>'+S.cases.map(c=>`<option value="${c.id}"${S.view==='case'&&c===cc()?' selected':''}>${esc(shortName(c))}</option>`).join('');
+  $('evModal').hidden=false;setTimeout(()=>$('efTitle').focus(),30);
+}
+function openEvView(id){
+  if(String(id).startsWith('due-')){const i=S.cases.findIndex(c=>'due-'+c.id===id);if(i>=0)openCase(i);return;}
+  const e=S.events.find(x=>x.id===+id);if(!e)return;const c=S.cases.find(x=>x.id===e.caseId),own=e.owner===S.me.email;
+  $('evViewBox').innerHTML=`<div class="ch"><h2><span class="av s" style="background:${mem(e.owner).color}">${esc(mem(e.owner).name.slice(0,1))}</span>${esc(e.title)}</h2><button type="button" class="x" data-close aria-label="닫기">✕</button></div>
+  <dl class="kv"><dt>일시</dt><dd>${e.date} ${e.time||'(종일)'}</dd><dt>담당자</dt><dd>${esc(mem(e.owner).name)}</dd><dt>공개 범위</dt><dd>${e.scope==='personal'?'나만 보기':'팀 공유'}</dd>${c?`<dt>관련 사건</dt><dd>${esc(c.name)}</dd>`:''}${e.memo?`<dt>메모</dt><dd>${esc(e.memo)}</dd>`:''}</dl>
+  <div class="mfoot">${(own||isAdmin())?`<button class="btn" data-delevt="${e.id}">삭제</button>`:''}${c?`<button class="btn" data-opencase="${c.id}">사건 열기</button>`:''}<button class="btn pri" data-close>닫기</button></div>`;
+  $('evView').hidden=false;
+}
+
+/* ---------- 사건 목록 ---------- */
+function renderCases(){
+  const opts=sel=>S.members.map(m=>`<option value="${esc(m.email)}"${m.email===sel?' selected':''}>${esc(m.name)}</option>`).join('');
+  $('caseTable').innerHTML=S.cases.map((c,i)=>{const p=progress(c);return `<tr><td><input type="text" data-cno="${i}" value="${esc(c.no)}" placeholder="사건번호"></td><td><div class="nm">${svgIc('folder')}<b>${esc(c.name)}</b></div></td><td><select data-cmgr="${i}">${S.members.some(m=>m.email===c.mgr)?'':`<option value="${esc(c.mgr)}" selected>${esc(mem(c.mgr).name)}</option>`}${opts(c.mgr)}</select></td><td style="min-width:130px"><div class="kprog" style="margin:0"><div class="bar"><i style="width:${p}%"></i></div><span>${p}%</span></div></td><td><input type="date" data-cdue="${i}" value="${esc(c.due)}"></td><td><select data-cst="${i}">${STAT.map(s=>`<option${s===c.status?' selected':''}>${s}</option>`).join('')}</select></td><td style="white-space:nowrap"><button class="btn sm pri" data-open="${i}">열기</button> <button class="btn sm" data-delc="${i}"${S.cases.length<2?' disabled':''}>삭제</button></td></tr>`;}).join('');
+}
+
+/* ---------- 사건 작업 화면 ---------- */
+function renderWsHead(){
+  const c=cc();$('caseName').value=c.name;$('wsNo').value=c.no;$('wsDue').value=c.due||'';
+  $('wsStatus').innerHTML=STAT.map(s=>`<option${s===c.status?' selected':''}>${s}</option>`).join('');
+  $('wsMgr').innerHTML=(S.members.some(m=>m.email===c.mgr)?'':`<option value="${esc(c.mgr)}">${esc(mem(c.mgr).name)}</option>`)+S.members.map(m=>`<option value="${esc(m.email)}"${m.email===c.mgr?' selected':''}>담당 ${esc(m.name)}</option>`).join('');
+  renderProgress();
+}
+function renderProgress(){
+  const c=cc(),p=progress(c);$('wsPct').textContent=p+'%';$('wsBar').style.width=p+'%';
+  $('stepper').innerHTML=STEPS.map((s,i)=>{const d=stepDone(c,i),cur=i===c.step;return (i?`<span class="sline${stepDone(c,i-1)?' done':''}"></span>`:'')+`<button class="stp${d?' done':''}${cur?' cur':''}" data-step="${i}" aria-current="${cur?'step':'false'}" title="${i+1}단계로 이동"><span class="num">${d&&!cur?svgIc('check'):i+1}</span><span class="tx"><b>${s.t}</b><small>${d?'완료':s.s}</small></span></button>`;}).join('');
+  $('prevBtn').disabled=c.step===0;
+  const last=c.step===3;$('nextBtn').innerHTML=last?`${svgIc('check')}작업 완료`:`다음 단계${svgIc('chevR')}`;
+  $('stepMid').innerHTML=`<b>${c.step+1} / ${STEPS.length}</b> · ${STEPS[c.step].t}${c.step<3?` → 다음: ${STEPS[c.step+1].t}`:''}`;
+}
+function setStep(i,silent){
+  const c=cc();c.step=Math.max(0,Math.min(3,i));
+  for(let k=0;k<4;k++)$('st'+k).hidden=k!==c.step;
+  renderProgress();renderCrumb();
+  if(c.step===0)renderMirror();
+  if(!silent)window.scrollTo({top:0,behavior:'smooth'});
+}
+function nextStep(){
+  const c=cc(),i=c.step;
+  if(i===0&&!c.evs.some(e=>e.text.trim()||e.img)){toast('먼저 증거 자료를 넣어 주세요');return;}
+  if(i===0&&(asrJob&&asrJob.c===c||ASRQ.some(j=>j.c===c)))toast('음성 받아쓰기가 끝나면 증거에 자동으로 들어가고 연표에도 반영됩니다');
+  if(i<3){c.done[i]=1;touch();$('nextBtn').classList.remove('pulse');setStep(i+1);return;}
+  const n=c.checks.filter(Boolean).length;
+  if(n<CHECKS.length){toast(`최종 확인 항목을 모두 체크해 주세요 (${n}/${CHECKS.length})`);$('checks').scrollIntoView({behavior:'smooth',block:'center'});return;}
+  if(c.status==='대기 중'||c.status==='진행 중')c.status='검토 중';
+  touch();logA(`‘${shortName(c)}’ 작업을 마쳤습니다 (진행도 ${progress(c)}%)`,'check');toast('작업을 마쳤습니다. 사건이 ‘검토 중’으로 옮겨졌습니다');go('home');
+}
 function renderEvTabs(){
   const c=cc();
-  $('evtabs').innerHTML=c.evs.map((e,i)=>`<span class="evtab${i===c.active?' on':''}"><button data-ev="${i}">${esc(e.no||'증거')} · ${(KINDS[e.kind]||KINDS.kakao).label}</button>${c.evs.length>1?`<button class="x" data-delev="${i}" aria-label="증거 삭제">✕</button>`:''}</span>`).join('')+`<button class="btn sm" id="addEv">＋ 증거 추가</button>`;
+  $('evlist').innerHTML=c.evs.map((e,i)=>{const p=D&&D.per[i]&&D.per[i].ev===e?D.per[i]:null;const st=e.kind==='audio'&&!e.text.trim()?(e.asr==='run'?'받아쓰는 중…':e.asr==='wait'?'변환 대기':e.asr==='fail'?'변환 실패':'변환 필요'):p?`연표 ${p.rows.length}줄 · 가림 ${p.a.nRule+p.a.nWord}건`:'';
+    return `<div class="evi${i===c.active?' on':''}" data-ev="${i}" role="button" tabindex="0">${e.img?`<img src="${e.img}" alt="">`:`<span class="eic">${svgIc(KIC[e.kind]||'file')}</span>`}<div style="min-width:0"><b>${esc(e.no||'증거')}</b> <span class="pill s0">${KINDS[e.kind].label}</span><small>${esc(e.file||'직접 입력')}${st?' · '+st:''}</small></div>${c.evs.length>1?`<button class="x" data-delev="${i}" aria-label="증거 삭제">✕</button>`:'<span></span>'}</div>`;}).join('');
+  $('evCount').textContent=`${c.evs.filter(e=>e.text.trim()||e.img||e.kind==='audio').length}건`;
+  $('evchips').innerHTML=c.evs.map((e,i)=>`<button class="${i===c.active?'on':''}" data-ev="${i}">${esc(e.no||'증거')} · ${KINDS[e.kind].label}</button>`).join('');
 }
 function loadEv(){
   const e=ce();$('src').value=e.text;$('evNo').value=e.no;
   document.querySelectorAll('#kindSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k===e.kind));
-  $('src').placeholder=e.kind==='sms'?'문자·메신저 내용을 붙여넣으세요.\n\n[2024-03-10 10:24] 이름: 내용\n(라인: 날짜 줄 아래에 10:24<탭>이름<탭>내용)':e.kind==='rec'?'녹취록을 붙여넣으세요.\n\n녹취일시: 2024. 3. 15. 오후 4:40\n[00:00:08] 이름: 내용':'카카오톡 ‘대화 내보내기’ 텍스트를 붙여넣거나 .txt 파일을 끌어다 놓으세요.\n\n2024. 3. 10. 오전 10:24, 이름 : 내용';
-  renderEvTabs();
+  $('src').placeholder=e.kind==='sms'||e.kind==='img'?'문자·메신저 내용을 붙여넣거나 이미지 속 내용을 적으세요.\n\n[2024-03-10 10:24] 이름: 내용\n(라인: 날짜 줄 아래에 10:24<탭>이름<탭>내용)':e.kind==='rec'||e.kind==='audio'?'녹취록을 붙여넣으세요.\n\n녹취일시: 2024. 3. 15. 오후 4:40\n[00:00:08] 이름: 내용':'카카오톡 ‘대화 내보내기’ 텍스트를 붙여넣으세요.\n\n2024. 3. 10. 오전 10:24, 이름 : 내용';
+  $('imgPrev').hidden=!e.img;$('imgPrev').innerHTML=e.img?`<img src="${e.img}" alt="${esc(e.file||'이미지 증거')}">`:'';
+  $('imgHelp').hidden=!e.img;$('audHelp').hidden=e.kind!=='audio';
+  if(e.kind==='audio'){$('audMsg').innerHTML=e.asr==='run'?'<b>받아쓰는 중입니다.</b> 위쪽 진행 표시를 보세요. 끝나면 이 칸에 화자별 녹취록이 자동으로 들어갑니다.':e.asr==='wait'?'<b>변환 대기 중입니다.</b> 앞 파일이 끝나면 자동으로 시작합니다.':e.asr==='fail'?'<b>변환하지 못했습니다:</b> '+esc(e.asrErr||''):'음성 파일입니다. 변환된 녹취록을 아래에 붙여넣을 수도 있습니다.';$('audRetry').hidden=!(e.asr==='fail'&&e._f);}
+  renderEvTabs();renderImports();
 }
+function renderImports(){
+  const c=cc(),l=c.imports||[];
+  $('implog').innerHTML=l.map(r=>`<div class="impi${r.warn?' w':''}">${svgIc(r.warn?'warn':'check')}<span><b>${esc(r.name)}</b> → ${esc(r.no||'')} ${esc(r.msg)}</span></div>`).join('');
+}
+function recompute(){D=derive(cc());renderMirror();renderRules();renderWords();renderResult();renderTable();renderStats();renderPrompts();renderVoicePreview();renderEvTabs();renderProgress();}
+let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(recompute,120);};
+function showCase(){loadEv();renderChecks();recompute();$('okbar').hidden=true;renderWsHead();}
+
+/* ---------- 통합 자료 입력 (자동 분류·가림) ---------- */
+async function readText(f){const buf=await f.arrayBuffer();try{return new TextDecoder('utf-8',{fatal:true}).decode(buf).replace(/^﻿/,'');}catch(e){try{return new TextDecoder('euc-kr').decode(buf);}catch(e2){return null;}}}
+const readURL=f=>new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.onerror=()=>r(null);fr.readAsDataURL(f);});
+function addEvidence(c,kind,text,x){
+  const e0=c.evs[0],blank=c.evs.length===1&&!e0.text.trim()&&!e0.img&&e0.kind!=='audio';
+  const ev=mkEv(kind,blank?e0.no:nextNo(c),text,x);if(blank)c.evs[0]=ev;else c.evs.push(ev);c.active=c.evs.indexOf(ev);return ev;
+}
+function classify(t,name){
+  t=t.replace(/^﻿/,'');
+  const tr=parseTranscript(t);
+  if(tr.segs.length&&(/-->/.test(t)||/줌|클로바/.test(tr.fmt))){
+    const m=[];tr.segs.forEach(s=>{const l=m[m.length-1];if(l&&l.spk===s.spk)l.text+=' '+s.text;else m.push({...s});});
+    const dt=tr.date?tr.date.replace(/^(\d{4})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\.?\s*/,(x,y,mo,d)=>`${y}-${pad(mo)}-${pad(d)} `).trim():'';
+    return {kind:'rec',text:(dt?`녹취일시: ${dt}\n`:'')+m.map(s=>(s.t!=null?`[${fmtHMS(s.t)}] `:'')+`${s.spk}: ${s.text}`).join('\n'),label:`${tr.fmt} → 녹취록`,nodate:!dt};
+  }
+  const ev={no:'',uid:0},hasRecHead=t.split(/\r?\n/).some(l=>RE_RHEAD.test(l.trim()));
+  if(hasRecHead||/녹취|통화/.test(name||''))return {kind:'rec',text:t,label:'녹취록'};
+  const k=parseKakao(t,ev).length,g=parseGeneric(t,ev).length;
+  if(k&&k>=g)return {kind:'kakao',text:t,label:'카카오톡 대화'};
+  if(g)return {kind:'sms',text:t,label:'문자·메신저'};
+  if(parseRec(t,ev).length)return {kind:'rec',text:t,label:'화자: 내용 텍스트',nodate:true};
+  return {kind:'sms',text:t,label:'일반 텍스트',nodate:true};
+}
+const DOCLAB={pdf:'PDF',hwp:'한글(.hwp)',hwpx:'한글(.hwpx)',docx:'워드(.docx)'};
+function summarize(c,ev,label,nodate,isDoc){
+  const a=analyze(ev.text,c),rows=KINDS[ev.kind].parse(applyMask(ev.text,a.spans),ev).filter(x=>x.key[0]!=='9').length;
+  let tail='';if(!rows)tail=isDoc?' · 대화 형식이 아니라 연표 줄은 없지만 개인정보 가림은 적용됩니다':nodate?' · 날짜가 없어 연표에 들어가지 않습니다. 원문 맨 위에 ‘녹취일시: 2024-06-02 10:00’ 줄을 넣으세요':' · 날짜·시간을 찾지 못했습니다';
+  return {name:ev.file,no:ev.no,msg:`${label}(으)로 분류 · 자동 가림 ${a.nRule}건 · 날짜 있는 연표 ${rows}줄${tail}`,warn:!rows};
+}
+async function importOne(c,f){
+  const dk=docKind(f);
+  if(dk==='unsupported')return {name:f.name,msg:'이 형식은 아직 읽지 못합니다. PDF·docx·hwpx·txt로 저장해 올려 주세요',warn:true};
+  if(dk){
+    const ev=addEvidence(c,'sms','',{file:f.name});
+    await loadDoc(f,dk,ev);
+    if(!ev.text.trim()){const m=($('docSt').textContent||'글자를 꺼내지 못했습니다').replace(/^실패:\s*/,'');dropEvidence(c,ev);return {name:f.name,msg:'읽지 못했습니다 · '+m,warn:true};}
+    const r=classify(ev.text,f.name);ev.kind=r.kind;ev.text=r.text;
+    const sc=/스캔/.test($('docSt').textContent)?' (스캔본이라 글자 인식 사용 · 오탈자 확인 필요)':'';
+    return summarize(c,ev,`${DOCLAB[dk]}에서 글자를 꺼내 ${r.label}${sc}`,r.nodate,true);
+  }
+  const buf=await f.arrayBuffer();
+  if(sniffBinary(buf))return {name:f.name,msg:'텍스트·문서·이미지·음성 파일이 아니라 읽지 못했습니다',warn:true};
+  let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){try{t=new TextDecoder('euc-kr').decode(buf);}catch(e2){return {name:f.name,msg:'파일을 읽지 못했습니다',warn:true};}}
+  const bad=(t.slice(0,4000).match(/[\uFFFD\u0000-\u0008\u000E-\u001F]/g)||[]).length;
+  if(t.trim()&&bad>Math.max(3,Math.min(t.length,4000)*0.02))return {name:f.name,msg:'텍스트·문서·이미지·음성 파일이 아니라 읽지 못했습니다',warn:true};
+  const r=classify(t,f.name),ev=addEvidence(c,r.kind,r.text,{file:f.name});
+  return summarize(c,ev,r.label,r.nodate);
+}
+function dropEvidence(c,ev){const i=c.evs.indexOf(ev);if(i<0)return;if(c.evs.length>1){c.evs.splice(i,1);c.active=Math.min(c.active,c.evs.length-1);}else c.evs[0]=mkEv('kakao',ev.no,'');}
+async function importImages(c,imgs){
+  imgs=imgs.slice().sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));
+  const url=imgs[0].size<8e6?await readURL(imgs[0]):null;
+  const ev=addEvidence(c,'img','',{img:url,file:imgs.length>1?`${imgs[0].name} 외 ${imgs.length-1}장`:imgs[0].name});
+  renderEvTabs();
+  while(ocrBusy)await new Promise(r=>setTimeout(r,300));
+  $('ocrBox').hidden=false;
+  try{await ocrImages(imgs,ev);}catch(e){}
+  if(!ev.text.trim()){ev.kind='img';return {name:ev.file,no:ev.no,msg:'글자를 읽지 못했습니다 · '+($('ocrSt').textContent||''),warn:true};}
+  ev.kind='sms';
+  return summarize(c,ev,`캡처 ${imgs.length}장 글자 인식 → 문자·메신저`,false);
+}
+/* 음성: 브라우저 안 받아쓰기·화자 구분을 차례로 실행 */
+const ASRQ=[];let asrJob=null;
+const isAudio=f=>!isImage(f)&&(/^(audio|video)\//.test(f.type)||AUD_EXT.test(f.name));
+function importAudio(c,f){
+  const A=window.__LTasr,ev=addEvidence(c,'audio','',{file:f.name,asr:'wait',_f:f});
+  if(!A||!A.ok){ev.asr='fail';ev.asrErr='이 브라우저에서는 음성 변환을 쓸 수 없습니다. 최신 Chrome·Edge에서 https 주소로 열어 주세요';return {name:f.name,no:ev.no,msg:ev.asrErr,warn:true};}
+  ASRQ.push({c,ev});setTimeout(pumpAsr,0);
+  return {name:f.name,no:ev.no,msg:'음성 파일 · 받아쓰기와 화자 구분을 시작합니다 (처음 한 번은 모델 내려받기로 오래 걸릴 수 있습니다)'};
+}
+function pumpAsr(){
+  if(asrJob)return;
+  const A=window.__LTasr;
+  if(!ASRQ.length){$('asrPanel').hidden=true;return;}
+  if(A.isBusy()){setTimeout(pumpAsr,2000);return;}
+  const j=asrJob=ASRQ.shift();j.ev.asr='run';
+  $('asrPanel').hidden=false;$('asrTitle').textContent=`${j.ev.no} · ${j.ev.file} 받아쓰는 중${ASRQ.length?` (대기 ${ASRQ.length}개)`:''}`;
+  $('aSpk').value=$('aSpk2').value;$('aDiar').checked=+$('aSpk2').value>1;
+  if(j.c===cc()){renderEvTabs();if(ce()===j.ev)loadEv();}
+  A.setFile(j.ev._f,(text,segs,err)=>{
+    asrJob=null;const {c,ev}=j;
+    if(text){
+      ev.text=text;ev.kind='rec';ev.asr='done';const sp=autoSpeakers(c);c.updated=Date.now();
+      c.imports=[{name:ev.file,no:ev.no,msg:`음성 받아쓰기 완료 · 문장 ${segs.length}개${sp.length?` · 화자 ${sp.length}명을 갑·을로 등록`:''} · 숫자·이름은 원본 음성과 대조하세요`}].concat(c.imports||[]).slice(0,10);
+      logA(`${ev.no} 음성 받아쓰기를 마쳤습니다 (${shortName(c)})`,'wave');toast(`${ev.no} 음성 받아쓰기 완료. 2단계에서 가림 결과를 확인하세요`);
+      if(c===cc())$('nextBtn').classList.add('pulse');
+    }else{
+      ev.asr='fail';ev.asrErr=(err&&err.message)||'변환하지 못했습니다';
+      c.imports=[{name:ev.file,no:ev.no,msg:'음성 변환 실패: '+ev.asrErr,warn:true}].concat(c.imports||[]).slice(0,10);
+    }
+    if(c===cc()){if(ce()===ev)loadEv();else{renderEvTabs();renderImports();}recompute();}
+    pumpAsr();
+  });
+  A.run();
+}
+async function importFiles(files){
+  files=[...files];if(!files.length)return;const c=cc(),res=[];
+  const imgs=files.filter(isImage),auds=files.filter(isAudio),rest=files.filter(f=>!imgs.includes(f)&&!auds.includes(f));
+  let first=-1;const mark=()=>{const e=c.evs[c.active];if(first<0&&e&&e.text.trim())first=c.active;};
+  if(rest.length+imgs.length)toast('파일을 읽는 중입니다…');
+  for(const f of rest){try{res.push(await importOne(c,f));}catch(e){res.push({name:f.name,msg:'처리하지 못했습니다: '+(e&&e.message||e),warn:true});}mark();}
+  if(imgs.length){res.push(await importImages(c,imgs));mark();}
+  for(const f of auds)res.push(importAudio(c,f));
+  if(first>=0)c.active=first;
+  finishImport(c,res);
+}
+function finishImport(c,res){
+  const sp=autoSpeakers(c);
+  c.imports=res.concat(c.imports||[]).slice(0,10);c.updated=Date.now();
+  if(c===cc()){loadEv();recompute();}
+  const ok=res.filter(r=>!r.warn).length;
+  logA(`‘${shortName(c)}’에 자료 ${res.length}개를 넣었습니다 (자동 정리 ${ok}개${sp.length?`, 발화자 ${sp.length}명 가명 등록`:''})`,'upload');
+  toast(`${res.length}개 정리 완료${sp.length?` · 발화자 ${sp.length}명을 갑·을로 등록`:''}${ASRQ.length||asrJob?' · 음성은 받아쓰는 중':''}. [다음 단계]에서 가림 결과를 확인하세요`);
+  if(c===cc()&&c.evs.some(e=>e.text.trim()||e.img))$('nextBtn').classList.add('pulse');
+}
+function addWordC(c,from,to,note){from=from.trim();if(!from||c.words.some(w=>w.from===from))return false;c.words.push({from,to,note});return true;}
+function autoSpeakers(c){
+  const labels=['갑','을','병','정','무','기'],names=[];
+  c.evs.forEach(ev=>(KINDS[ev.kind]||KINDS.kakao).parse(ev.text,ev).forEach(r=>{const w=r.who.trim();if(w&&w!=='화자 미상'&&w.length<=20&&!names.includes(w)&&!c.words.some(x=>x.from===w))names.push(w);}));
+  const used=c.words.filter(w=>labels.includes(w.to)).length;
+  names.forEach((nm,k)=>addWordC(c,nm,labels[used+k]||('당사자'+(used+k+1)),'발화자·자동'));
+  return names;
+}
+
 function renderMirror(){
   const p=D.per[cc().active];$('mirror').innerHTML=mirrorHTML(p.ev.text,p.a.spans);$('mirror').scrollTop=$('src').scrollTop;
   const n=$('srcNote');
@@ -859,7 +1594,7 @@ function renderResult(){
 /* ---------- 연표 ---------- */
 function renderTable(){
   const rows=visRows(),c=cc(),hid=Object.keys(c.hidden).filter(k=>c.hidden[k]).length;
-  if(!rows.length)$('tblwrap').innerHTML='<div class="empty">연표에 넣을 줄이 없습니다.<br>날짜와 시간이 들어 있는 대화·녹취록을 증거 자료 탭이나 음성 변환 탭에서 추가하세요.</div>';
+  if(!rows.length)$('tblwrap').innerHTML='<div class="empty">연표에 넣을 줄이 없습니다.<br>날짜와 시간이 들어 있는 대화·녹취록을 1단계(자료 입력)에서 추가하세요.</div>';
   else $('tblwrap').innerHTML=`<table class="tl"><thead><tr><th>No.</th><th>일시</th><th>발화자</th><th>주요 내용</th><th>증거번호</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td class="no">${i+1}</td><td class="dt">${esc(r.disp)}</td><td class="who">${chipHTML(r.who)}</td><td>${chipHTML(r.text)}</td><td class="ev">${esc(r.ev)}</td><td class="rm"><button class="rmb" data-hide="${r.uid}" aria-label="이 줄 빼기" title="이 줄 빼기">✕</button></td></tr>`).join('')}</tbody></table>`;
   $('restore').innerHTML=hid?`빠진 줄 ${hid}개 <button data-restore="1">모두 되돌리기</button>`:'';
   $('sortBtn').textContent=S.desc?'시간순 ▼':'시간순 ▲';
@@ -882,7 +1617,7 @@ function buildPrompt(p){
   if(p.id==='rec'){const nos=new Set(c.evs.filter(e=>e.kind==='rec').map(e=>e.no));const r2=rows.filter(r=>nos.has(r.ev));if(r2.length)rows=r2;}
   const cell=s=>strip(s).replace(/\|/g,'/').replace(/\s+/g,' ').trim();
   const tbl=rows.length?['| No. | 일시 | 발화자 | 주요 내용 | 증거번호 |','|---|---|---|---|---|',...rows.map((r,i)=>`| ${i+1} | ${cell(r.disp)} | ${cell(r.who)} | ${cell(r.text)} | ${cell(r.ev)} |`)].join('\n'):'(연표가 비어 있습니다)';
-  const info=c.evs.map(e=>{const rs=D.rows.filter(r=>r.ev===e.no&&r.key[0]!=='9');return `- ${e.no||'(번호 없음)'}: ${e.kind==='rec'?'녹취록':e.kind==='sms'?'문자·메신저 대화':'카카오톡 대화'}${rs.length?` (${rs[0].key.slice(0,10)} ~ ${rs[rs.length-1].key.slice(0,10)}, ${rs.length}건)`:''}`;}).join('\n');
+  const info=c.evs.map(e=>{const rs=D.rows.filter(r=>r.ev===e.no&&r.key[0]!=='9');return `- ${e.no||'(번호 없음)'}: ${(KLAB[e.kind]||'카카오톡 대화')}${rs.length?` (${rs[0].key.slice(0,10)} ~ ${rs[rs.length-1].key.slice(0,10)}, ${rs.length}건)`:''}`;}).join('\n');
   return `${HEAD}\n${p.task}\n\n[증거 기초정보]\n${info}\n\n[사건연표]\n${tbl}\n`;
 }
 function renderPrompts(){
@@ -894,11 +1629,6 @@ function renderChecks(){
   const c=cc();$('checks').innerHTML=CHECKS.map((t,i)=>`<label class="chk"><input type="checkbox" data-chk="${i}"${c.checks[i]?' checked':''}><span>${t}</span></label>`).join('');
   $('chkCount').textContent=`${c.checks.filter(Boolean).length} / ${CHECKS.length} 확인`;
 }
-function recompute(){D=derive(cc());renderMirror();renderRules();renderWords();renderResult();renderTable();renderStats();renderPrompts();renderVoicePreview();}
-let tm;const later=()=>{clearTimeout(tm);tm=setTimeout(recompute,120);};
-function showCase(){$('caseName').value=cc().name;renderCases();loadEv();renderChecks();recompute();$('okbar').hidden=true;renderHome();}
-
-/* ---------- 음성 변환 탭 ---------- */
 const V={raw:'',fmt:'',segs:[],spk:{},order:[]};
 function nextNo(c){let n=1;while(c.evs.some(e=>e.no===`갑 제${n}호증`))n++;return `갑 제${n}호증`;}
 function vSet(text){
@@ -924,7 +1654,7 @@ function buildVoice(){
   return {text:(dt?`녹취일시: ${dt}\n`:'')+lines.join('\n'),segs,name,words};
 }
 function renderVoicePreview(){
-  const box=$('vPrev');if(!box)return;
+  const box=$('vPrev');if(!box)return;$('vRight').hidden=!V.segs.length;
   if(!V.segs.length){box.innerHTML='<div class="empty">화자별로 나뉜 텍스트가 여기에 가려진 상태로 나타납니다.</div>';$('vStat').innerHTML='';return;}
   const b=buildVoice(),c=cc(),tmp={rules:c.rules,custom:c.custom,words:[...c.words,...b.words.filter(w=>!c.words.some(x=>x.from===w.from))]};
   let nr=0,nw=0;
@@ -960,26 +1690,11 @@ const SAMPLE_VTT=`WEBVTT
 박서연: 제 번호는 공일공 일이삼사 오육칠팔이에요. 그리고 아까 말한 건 이삼일 안에 정리할게요.`;
 function vFile(f){
   if(!f)return;
-  if(/^(audio|video)\//.test(f.type)||AUD_EXT.test(f.name)){if(window.__LTasr&&window.__LTasr.ok){window.__LTasr.setFile(f);toast('음성 파일을 선택했습니다. ‘변환 시작’을 누르세요');}else{$('audNote').hidden=false;}return;}
+  if(/^(audio|video)\//.test(f.type)||AUD_EXT.test(f.name)){setVMode('audio');if(window.__LTasr&&window.__LTasr.ok){window.__LTasr.setFile(f);toast('음성 파일을 선택했습니다. ‘변환 시작’을 누르세요');}else{$('audNote').hidden=false;}return;}
   $('audNote').hidden=true;
   f.arrayBuffer().then(buf=>{let t;try{t=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){try{t=new TextDecoder('euc-kr').decode(buf);}catch(e2){toast('파일을 읽지 못했습니다');return;}}
     $('vText').value=t;vSet(t);toast(`${f.name} 불러옴`);});
 }
-
-/* ---------- 이벤트 ---------- */
-document.addEventListener('click',e=>{const n=e.target.closest('[data-nav]');if(n){go(n.dataset.nav);}});
-$('src').addEventListener('input',()=>{ce().text=$('src').value;touch();D=derive(cc());renderMirror();later();});
-$('src').addEventListener('scroll',()=>{$('mirror').scrollTop=$('src').scrollTop;});
-$('evNo').addEventListener('input',()=>{ce().no=$('evNo').value;renderEvTabs();later();});
-$('kindSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ce().kind=b.dataset.k;loadEv();recompute();});
-$('evtabs').addEventListener('click',e=>{
-  const c=cc(),t=e.target.closest('button');if(!t)return;
-  if(t.id==='addEv'){const n=c.evs.length+1;c.evs.push(mkEv('kakao',`갑 제${n}호증`,''));c.active=c.evs.length-1;loadEv();recompute();$('src').focus();}
-  else if(t.dataset.ev!=null){c.active=+t.dataset.ev;loadEv();recompute();}
-  else if(t.dataset.delev!=null){c.evs.splice(+t.dataset.delev,1);c.active=Math.min(c.active,c.evs.length-1);loadEv();recompute();}
-});
-$('maskBtn').addEventListener('click',()=>{recompute();const p=D.per[cc().active];if(!p.ev.text.trim()){toast('원문을 먼저 입력하세요');return;}logA(`${p.ev.no||'증거'}에 자동 가림 ${p.a.nRule}건, 단어 치환 ${p.a.nWord}건을 적용했습니다`,'lock');toast(`자동 가림 ${p.a.nRule}건, 단어 치환 ${p.a.nWord}건을 적용했습니다`);});
-$('fileBtn').addEventListener('click',()=>$('file').click());
 $('imgBtn').addEventListener('click',()=>{$('ocrBox').hidden=!$('ocrBox').hidden;});
 $('imgPick').addEventListener('click',()=>$('imgFile').click());
 $('imgFile').addEventListener('change',e=>{ocrImages(e.target.files);e.target.value='';});
@@ -1162,7 +1877,7 @@ async function ocrOne(f,w,opt,setSt,tag){
   }
   return {segs,W:img.width*scale};
 }
-async function ocrImages(files){
+async function ocrImages(files,target){
   if(ocrBusy)return;
   files=[...files].filter(isImage).sort((a,b)=>a.name.localeCompare(b.name,'ko',{numeric:true}));
   if(!files.length)return;
@@ -1187,7 +1902,7 @@ async function ocrImages(files){
     }
     bar.firstElementChild.style.width='100%';
     if(!total){setSt('말풍선을 찾지 못했습니다. 대화 화면 전체가 보이는 선명한 캡처인지 확인해 주세요.');return;}
-    const e=ce(),sep=e.text&&e.text.trim()?'\n\n':'';
+    const e=target||ce(),sep=e.text&&e.text.trim()?'\n\n':'';
     e.text=(e.text||'').replace(/\s+$/,'')+sep+lines.join('\n');e.kind='sms';
     touch();loadEv();recompute();logA(`이미지 ${files.length}장에서 글자를 읽어 왔습니다`,'file');
     let msg=`완료: 말풍선 ${total}개를 읽어 ‘문자·메신저’ 종류로 넣었습니다.`;
@@ -1317,7 +2032,7 @@ async function pdfText(buf,setSt){
   }
   return{text:out.filter(Boolean).join('\n\n'),scanned:true,cut:doc.numPages>MAXP?doc.numPages:0};
 }
-async function loadDoc(f,kind){
+async function loadDoc(f,kind,target){
   const st=$('docSt');st.hidden=false;const setSt=t=>{st.textContent=t;};
   if(kind==='unsupported'){setSt('이 형식은 아직 읽지 못합니다. 워드·엑셀 등은 PDF나 .docx(.txt)로 저장해 올려 주세요.');return;}
   setSt(f.name+' 읽는 중…');
@@ -1330,7 +2045,7 @@ async function loadDoc(f,kind){
     if(kind==='pdf')text=text.replace(/(\d[-‐‑–])[ \t]*\n+[ \t]*(\d)/g,'$1$2');   // 줄바꿈으로 갈린 전화·계좌번호 이어 붙임
     text=text.replace(/\r/g,'').replace(/[ \t]+$/gm,'').replace(/\n{3,}/g,'\n\n').trim();
     if(!text){setSt('읽을 수 있는 글자가 없습니다.');return;}
-    const e=ce();e.text=text;touch();loadEv();recompute();logA(`${f.name}에서 글자를 불러왔습니다`,'file');
+    const e=target||ce();e.text=text;touch();loadEv();recompute();logA(`${f.name}에서 글자를 불러왔습니다`,'file');
     setSt(`완료: ${text.length.toLocaleString()}자를 불러왔습니다.${note} 대화 형식이 아닌 문서는 연표가 만들어지지 않을 수 있고, 개인정보 가리기는 그대로 쓸 수 있습니다.`);
   }catch(err){setSt('실패: '+(err&&err.message||err));}
 }
@@ -1345,29 +2060,91 @@ function toVoice(f,buf){
   else{$('audNote').hidden=false;toast(isAud?'음성 파일은 음성 변환 탭에서 처리합니다':'텍스트 파일이 아닙니다. 음성이면 음성 변환 탭을 이용하세요');}
   return true;
 }
-async function readFile(f){
-  if(!f)return;if(isImage(f)){$('ocrBox').hidden=false;ocrImages([f]);return;}
-  const dk=docKind(f);if(dk){loadDoc(f,dk);return;}if(toVoice(f))return;const buf=await f.arrayBuffer();if(toVoice(f,buf))return;let txt;
-  try{txt=new TextDecoder('utf-8',{fatal:true}).decode(buf);}catch(e){try{txt=new TextDecoder('euc-kr').decode(buf);}catch(e2){toast('파일을 읽지 못했습니다');return;}}
-  txt=txt.replace(/^﻿/,'');const e=ce();e.text=txt;if(/녹취/.test(f.name))e.kind='rec';touch();loadEv();recompute();logA(`${f.name}을(를) 불러왔습니다`,'file');toast(`${f.name} 불러옴`);
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click',e=>{
+  const n=e.target.closest('[data-nav]');if(n){go(n.dataset.nav);return;}
+  const ht=e.target.closest('[data-ht]');if(ht){S.homeTab=ht.dataset.ht;if(S.view!=='home')go('home');else renderHome();return;}
+  const op=e.target.closest('[data-open]');if(op&&!e.target.closest('#caseTable')){openCase(+op.dataset.open);return;}
+  const cn=e.target.closest('[data-calnav]');if(cn){const v=+cn.dataset.calnav;if(!v){const d=new Date();S.cal.y=d.getFullYear();S.cal.m=d.getMonth();}else{const d=new Date(S.cal.y,S.cal.m+v,1);S.cal.y=d.getFullYear();S.cal.m=d.getMonth();}renderCalendars();return;}
+  const ce_=e.target.closest('[data-calev]');if(ce_){openEvView(ce_.dataset.calev);return;}
+  const ca=e.target.closest('[data-caladd]');if(ca){openEvForm(ca.dataset.caladd);return;}
+  const cl=e.target.closest('[data-close]');if(cl){cl.closest('.modal-bg').hidden=true;return;}
+  const de=e.target.closest('[data-delevt]');if(de){S.events=S.events.filter(x=>x.id!==+de.dataset.delevt);$('evView').hidden=true;logA('일정을 삭제했습니다','cal');rerenderCal();return;}
+  const oc=e.target.closest('[data-opencase]');if(oc){$('evView').hidden=true;const i=S.cases.findIndex(c=>c.id===+oc.dataset.opencase);if(i>=0)openCase(i);return;}
+  const ad=e.target.closest('[data-addst]');if(ad){newCase({status:ad.dataset.addst});return;}
+  const card=e.target.closest('[data-card]');if(card){openCase(+card.dataset.card);return;}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.calhide!=null){S.cal.hide[t.dataset.calhide]=!t.checked;rerenderCal();}
+  else if(t.dataset.calpers!=null){S.cal.pers=t.checked;rerenderCal();}
+  else if(t.dataset.caldue!=null){S.cal.due=t.checked;rerenderCal();}
+});
+function rerenderCal(){if(S.view==='home')renderHome();else renderCalendars();}
+document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)m.hidden=true;}));
+function saveEv(){
+  const title=$('efTitle').value.trim();if(!title){toast('제목을 입력하세요');$('efTitle').focus();return;}
+  const scope=document.querySelector('input[name=efScope]:checked').value;
+  const ev={id:EID++,date:$('efDate').value||today(),time:$('efTime').value,title,owner:scope==='personal'?S.me.email:$('efOwner').value,scope,caseId:+$('efCase').value||0,memo:$('efMemo').value.trim()};
+  S.events.push(ev);$('evModal').hidden=true;
+  const d=new Date(ev.date+'T00:00:00');S.cal.y=d.getFullYear();S.cal.m=d.getMonth();S.cal.hide[ev.owner]=false;
+  logA(`일정 ‘${title}’을(를) ${ev.date}에 등록했습니다${scope==='personal'?' (나만 보기)':''}`,'cal');toast('일정을 등록했습니다');rerenderCal();
 }
-$('file').addEventListener('change',e=>{readFile(e.target.files[0]);e.target.value='';});
-const ed=document.querySelector('.editor');
-ed.addEventListener('dragover',e=>e.preventDefault());
-ed.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)readFile(f);});
+$('efSave').addEventListener('click',saveEv);
+$('efTitle').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();saveEv();}});
+document.querySelectorAll('input[name=efScope]').forEach(r=>r.addEventListener('change',()=>{const p=document.querySelector('input[name=efScope]:checked').value==='personal';$('efOwner').disabled=p;if(p)$('efOwner').value=S.me.email;}));
+$('homeNew').addEventListener('click',()=>newCase());$('topNew').addEventListener('click',()=>newCase());
+$('mgrFilter').addEventListener('change',()=>{S.mgrFilter=$('mgrFilter').value;renderHome();});
+/* 칸반 끌어 놓기 */
+let dragI=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest&&e.target.closest('.kcard');if(!c)return;dragI=+c.dataset.card;c.classList.add('drag');try{e.dataTransfer.setData('text/plain',String(dragI));e.dataTransfer.effectAllowed='move';}catch(x){}});
+document.addEventListener('dragend',()=>{document.querySelectorAll('.kcard.drag').forEach(x=>x.classList.remove('drag'));document.querySelectorAll('.kcol.over').forEach(x=>x.classList.remove('over'));});
+document.addEventListener('dragover',e=>{const col=e.target.closest&&e.target.closest('.kcol');if(col&&dragI!=null){e.preventDefault();document.querySelectorAll('.kcol.over').forEach(x=>x!==col&&x.classList.remove('over'));col.classList.add('over');}});
+document.addEventListener('drop',e=>{const col=e.target.closest&&e.target.closest('.kcol');if(!col||dragI==null)return;e.preventDefault();const c=S.cases[dragI],st=col.dataset.col;dragI=null;if(c&&c.status!==st){c.status=st;c.updated=Date.now();logA(`‘${shortName(c)}’ 상태를 ${st}(으)로 바꿨습니다`,'scale');}renderHome();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('.kcard')){openCase(+e.target.dataset.card);}
+  if(e.key==='Enter'&&e.target.matches&&e.target.matches('.evi')){e.target.click();}
+  if(e.key==='/'&&S.me&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('q').focus();}
+  if(e.key==='Escape'){$('bellmenu').hidden=true;$('sres').hidden=true;document.querySelectorAll('.modal-bg').forEach(m=>m.hidden=true);closeNav();}
+});
+
+/* 단계 이동 */
+$('stepper').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)setStep(+b.dataset.step);});
+$('prevBtn').addEventListener('click',()=>setStep(cc().step-1));
+$('nextBtn').addEventListener('click',nextStep);
+/* 작업 화면 머리 */
+$('caseName').addEventListener('input',()=>{cc().name=$('caseName').value||'이름 없는 사건';touch();renderCrumb();});
+$('wsNo').addEventListener('input',()=>{cc().no=$('wsNo').value;});
+$('wsDue').addEventListener('change',()=>{cc().due=$('wsDue').value;touch();});
+$('wsMgr').addEventListener('change',()=>{cc().mgr=$('wsMgr').value;touch();});
+$('wsStatus').addEventListener('change',()=>{cc().status=$('wsStatus').value;touch();renderProgress();logA(`‘${shortName(cc())}’ 상태를 ${cc().status}(으)로 바꿨습니다`,'scale');});
+/* 1단계: 통합 드롭 */
+const bd=$('bigDrop');
+bd.addEventListener('click',e=>{if(!e.target.closest('button'))$('bigFile').click();});
+bd.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target===bd){e.preventDefault();$('bigFile').click();}});
+['dragenter','dragover'].forEach(n=>bd.addEventListener(n,e=>{e.preventDefault();bd.classList.add('over');}));
+['dragleave','drop'].forEach(n=>bd.addEventListener(n,e=>{e.preventDefault();bd.classList.remove('over');}));
+bd.addEventListener('drop',e=>{if(e.dataTransfer&&e.dataTransfer.files.length)importFiles(e.dataTransfer.files);});
+$('pickBtn').addEventListener('click',()=>$('bigFile').click());
+$('bigFile').addEventListener('change',e=>{importFiles(e.target.files);e.target.value='';});
+$('pasteBtn').addEventListener('click',()=>{const c=cc(),e0=c.evs[0];if(!(c.evs.length===1&&!e0.text.trim()&&!e0.img&&e0.kind!=='audio')){c.evs.push(mkEv('kakao',nextNo(c),'',{file:'직접 입력'}));c.active=c.evs.length-1;}loadEv();recompute();$('src').focus();$('src').scrollIntoView({behavior:'smooth',block:'center'});toast('아래 칸에 붙여넣은 뒤 ‘형식 다시 감지’를 누르세요');});
+$('demoBtn').addEventListener('click',()=>{const c=cc(),r=classify(SAMPLE_VTT.replace('WEBVTT','WEBVTT\n\nNOTE 녹취일시: 2024-06-02 10:00'),'sample.vtt');r.text='녹취일시: 2024-06-02 10:00\n'+r.text.replace(/^녹취일시:.*\n/,'');const ev=addEvidence(c,'rec',r.text,{file:'가상 녹취 샘플.vtt'});finishImport(c,[{name:'가상 녹취 샘플.vtt',no:ev.no,msg:'줌·웹 자막 (VTT) → 녹취록으로 분류 · 화자 구분 완료'}]);});
+$('reclass').addEventListener('click',()=>{const e=ce();if(!e.text.trim()){toast('내용이 없습니다');return;}const r=classify(e.text,e.file);e.kind=e.kind==='img'?'img':r.kind;if(e.kind!=='img')e.text=r.text;const sp=autoSpeakers(cc());touch();loadEv();recompute();toast(`${r.label}(으)로 감지했습니다${sp.length?` · 발화자 ${sp.length}명 등록`:''}`);});
+$('evlist').addEventListener('click',e=>{const c=cc(),d=e.target.closest('[data-delev]');if(d){e.stopPropagation();c.evs.splice(+d.dataset.delev,1);c.active=Math.min(c.active,c.evs.length-1);touch();loadEv();recompute();return;}const b=e.target.closest('[data-ev]');if(b){c.active=+b.dataset.ev;loadEv();recompute();}});
+$('asrStop').addEventListener('click',()=>$('aCancel').click());
+$('audRetry').addEventListener('click',()=>{const e=ce();if(!e._f){toast('원본 음성 파일을 다시 끌어다 놓으세요');return;}e.asr='wait';ASRQ.push({c:cc(),ev:e});loadEv();pumpAsr();});
+$('aSpk2').addEventListener('change',()=>{$('aSpk').value=$('aSpk2').value;});
+$('evchips').addEventListener('click',e=>{const b=e.target.closest('[data-ev]');if(b){cc().active=+b.dataset.ev;loadEv();recompute();}});
+$('kindSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ce().kind=b.dataset.k;loadEv();recompute();});
+$('src').addEventListener('input',()=>{ce().text=$('src').value;touch();D=derive(cc());renderMirror();later();});
+$('src').addEventListener('scroll',()=>{$('mirror').scrollTop=$('src').scrollTop;});
+$('evNo').addEventListener('input',()=>{ce().no=$('evNo').value;renderEvTabs();later();});
 $('rules').addEventListener('change',e=>{const r=e.target.dataset.rule;if(r){cc().rules[r]=e.target.checked?1:0;touch();recompute();}});
 function addWord(from,to,note){from=from.trim();if(!from)return false;const c=cc();if(c.words.some(w=>w.from===from))return false;c.words.push({from,to:(to||'').trim(),note:(note||'').trim()});touch();return true;}
 $('wAdd').addEventListener('click',()=>{if(addWord($('wFrom').value,$('wTo').value,$('wNote').value)){$('wFrom').value=$('wTo').value=$('wNote').value='';recompute();$('wFrom').focus();}else toast('원래 단어를 입력하세요(중복 제외)');});
 ['wFrom','wTo','wNote'].forEach(id=>$(id).addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('wAdd').click();}}));
 $('words').addEventListener('click',e=>{const b=e.target.closest('[data-delw]');if(b){cc().words.splice(+b.dataset.delw,1);recompute();}});
-$('autoSpk').addEventListener('click',()=>{
-  const c=cc(),labels=['갑','을','병','정','무','기'],names=[];
-  c.evs.forEach(ev=>(KINDS[ev.kind]||KINDS.kakao).parse(ev.text,ev).forEach(r=>{const w=r.who.trim();if(w&&!names.includes(w)&&!c.words.some(x=>x.from===w))names.push(w);}));
-  if(!names.length){toast('새로 등록할 발화자가 없습니다');return;}
-  let used=c.words.filter(w=>labels.includes(w.to)).length,k=0;
-  names.forEach(nm=>{addWord(nm,labels[used+k]||('당사자'+(used+k+1)),'발화자');k++;});
-  recompute();toast(`${names.length}명을 등록했습니다. 역할(고소인·피고 등)에 맞게 가명을 바꿔 보세요`);
-});
 $('copyMask').addEventListener('click',async()=>{const p=D.per[cc().active];const ok=await copyRich(strip(p.masked),null);toast(ok?'가린 텍스트를 복사했습니다':'복사하지 못했습니다. 결과를 직접 선택해 복사하세요');});
 $('sortBtn').addEventListener('click',()=>{S.desc=!S.desc;renderTable();});
 $('tblwrap').addEventListener('click',e=>{const b=e.target.closest('[data-hide]');if(b){cc().hidden[b.dataset.hide]=1;touch();renderTable();renderStats();renderPrompts();}});
@@ -1384,35 +2161,6 @@ $('copyTbl').addEventListener('click',async()=>{
 $('cards').addEventListener('click',e=>{const b=e.target.closest('[data-prompt]');if(b){S.prompt=b.dataset.prompt;renderPrompts();}});
 $('copyPrompt').addEventListener('click',async()=>{const ok=await copyRich(buildPrompt(PROMPTS.find(p=>p.id===S.prompt)),null);if(ok){logA(`‘${PROMPTS.find(p=>p.id===S.prompt).t}’ 프롬프트를 복사했습니다`,'spark');}toast(ok?'프롬프트를 복사했습니다. Claude 채팅에 붙여넣으세요':'복사하지 못했습니다. 미리보기를 직접 선택해 복사하세요');});
 $('checks').addEventListener('change',e=>{const i=e.target.dataset.chk;if(i!=null){cc().checks[+i]=e.target.checked?1:0;$('chkCount').textContent=`${cc().checks.filter(Boolean).length} / ${CHECKS.length} 확인`;}});
-
-/* 사건 선택·관리 */
-$('caseSel').addEventListener('change',()=>{S.cur=+$('caseSel').value;showCase();});
-$('caseName').addEventListener('input',()=>{cc().name=$('caseName').value||'이름 없는 사건';touch();const o=$('caseSel').options[S.cur];if(o)o.textContent=cc().name;});
-function newCase(){S.cases.push(mkCase(`새 사건 ${S.newN++}`,[mkEv('kakao','갑 제1호증','')],[]));S.cur=S.cases.length-1;logA(`‘${cc().name}’ 사건을 만들었습니다`,'scale');showCase();go('evidence');$('src').focus();}
-$('newCase').addEventListener('click',newCase);$('newCase2').addEventListener('click',newCase);$('qaNew').addEventListener('click',newCase);
-$('addSamples').addEventListener('click',()=>{const n=S.cases.length;S.cases.push(...SAMPLES());S.cur=n;logA('샘플 사건 3건을 다시 불러왔습니다','folder');showCase();});
-$('caseTable').addEventListener('input',e=>{const t=e.target;if(t.dataset.cno!=null){S.cases[+t.dataset.cno].no=t.value;}else if(t.dataset.cmgr!=null){S.cases[+t.dataset.cmgr].mgr=t.value;}});
-$('caseTable').addEventListener('change',e=>{const t=e.target;if(t.dataset.cst!=null){const c=S.cases[+t.dataset.cst];c.status=t.value;c.updated=Date.now();renderCases();renderHome();}});
-$('caseTable').addEventListener('click',e=>{
-  const o=e.target.closest('[data-open]'),d=e.target.closest('[data-delc]');
-  if(o){S.cur=+o.dataset.open;showCase();go('evidence');}
-  else if(d&&!d.disabled){const i=+d.dataset.delc;S.cases.splice(i,1);S.cur=Math.min(S.cur>i?S.cur-1:S.cur,S.cases.length-1);showCase();}
-});
-/* 검색 */
-$('q').addEventListener('input',()=>{
-  const q=$('q').value.trim().toLowerCase(),box=$('sres');if(!q){box.hidden=true;return;}
-  const hits=[];S.cases.forEach((c,i)=>{if((c.name+' '+c.no+' '+c.mgr).toLowerCase().includes(q))hits.push({i,t:c.name,s:'사건'+(c.no?' · '+c.no:'')});
-    c.evs.forEach((e,j)=>{if((e.no||'').toLowerCase().includes(q))hits.push({i,j,t:`${c.name}`,s:`증거 · ${e.no}`});else if(e.text.toLowerCase().includes(q))hits.push({i,j,t:c.name,s:`증거 원문에 포함 · ${e.no}`});});});
-  box.innerHTML=hits.length?hits.slice(0,12).map((h,k)=>`<button data-sr="${k}">${esc(h.t)}<small>${esc(h.s)}</small></button>`).join(''):'<div class="hint" style="padding:10px;margin:0">검색 결과가 없습니다.</div>';
-  box._h=hits;box.hidden=false;
-});
-$('sres').addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;const h=$('sres')._h[+b.dataset.sr];S.cur=h.i;if(h.j!=null)cc().active=h.j;$('sres').hidden=true;$('q').value='';showCase();go('evidence');});
-$('bell').addEventListener('click',e=>{e.stopPropagation();const m=$('bellmenu');m.hidden=!m.hidden;if(!m.hidden){S.unseen=false;$('bdot').hidden=true;}});
-$('bellmenu').addEventListener('click',e=>e.stopPropagation());
-document.addEventListener('click',e=>{$('bellmenu').hidden=true;if(!e.target.closest('.search'))$('sres').hidden=true;});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){$('bellmenu').hidden=true;$('sres').hidden=true;}});
-
-/* 음성 변환 */
 $('vFileBtn').addEventListener('click',()=>$('vFile').click());
 $('vFile').addEventListener('change',e=>{vFile(e.target.files[0]);e.target.value='';});
 const dz=$('drop');
@@ -1426,28 +2174,10 @@ let vt;$('vText').addEventListener('input',()=>{clearTimeout(vt);vt=setTimeout((
 $('spkBody').addEventListener('input',e=>{const t=e.target;const k=t.dataset.vn!=null?V.order[+t.dataset.vn]:V.order[+t.dataset.va];if(!k)return;if(t.dataset.vn!=null)V.spk[k].name=t.value;else V.spk[k].alias=t.value;renderVoicePreview();});
 ['vMerge','vDt'].forEach(id=>$(id).addEventListener('input',renderVoicePreview));
 $('vCopy').addEventListener('click',async()=>{if(!V.segs.length){toast('먼저 파일을 불러오세요');return;}const b=buildVoice(),c=cc(),tmp={rules:c.rules,custom:c.custom,words:[...c.words,...b.words]};const a=analyze(b.text,tmp);const ok=await copyRich(strip(applyMask(b.text,a.spans)),null);toast(ok?'가린 텍스트를 복사했습니다':'복사하지 못했습니다');});
-$('vAdd').addEventListener('click',()=>{
-  if(!V.segs.length){toast('먼저 파일을 불러오세요');return;}
-  const b=buildVoice(),c=cc();
-  b.words.forEach(w=>{if(!c.words.some(x=>x.from===w.from))c.words.push(w);});
-  const empty=c.evs.length===1&&!c.evs[0].text.trim();
-  let no=$('vNo').value.trim()||nextNo(c);
-  if(c.evs.some((e,i)=>e.no===no&&!(empty&&i===0))){no=nextNo(c);toast(`증거번호가 겹쳐 ${no}로 지정했습니다`);}
-  const ev=mkEv('rec',no,b.text);if(empty){c.evs[0]=ev;c.active=0;}else{c.evs.push(ev);c.active=c.evs.length-1;}
-  touch();loadEv();recompute();
-  const p=D.per[c.active];logA(`음성 변환 결과를 ${no}로 추가했습니다 (화자 ${V.order.length}명, 발언 ${b.segs.length}개)`,'wave');
-  toast(`${no}로 추가했습니다. 자동 가림 ${p.a.nRule}건, 단어 치환 ${p.a.nWord}건`);
-  if(!/녹취일시/.test(b.text))toast('녹취일시가 없어 연표에 날짜가 들어가지 않았습니다');
-  go('timeline');
-});
-/* 설정 */
 function renderPrefs(){renderDefCustom();$('defRules').innerHTML=RULES.map(r=>`<label class="ck"><input type="checkbox" data-dr="${r.id}"${S.defRules[r.id]?' checked':''}>${r.label}</label>`).join('');}
 $('defRules').addEventListener('change',e=>{const r=e.target.dataset.dr;if(r)S.defRules[r]=e.target.checked?1:0;});
 $('defMgr').addEventListener('input',()=>{S.mgr=$('defMgr').value;});
 $('themeSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#themeSeg button').forEach(x=>x.classList.toggle('on',x===b));const t=b.dataset.th;if(t==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',t);});
-let rst;$('resetAll').addEventListener('click',()=>{const b=$('resetAll');if(!b._arm){b._arm=1;b.textContent='정말 지울까요? 한 번 더 누르세요';clearTimeout(rst);rst=setTimeout(()=>{b._arm=0;b.textContent='초기화';},3500);return;}b._arm=0;b.textContent='초기화';S.cases=SAMPLES();S.cur=0;S.log=[];logA('모든 사건을 초기화했습니다','gear');showCase();toast('초기화했습니다');});
-
-/* 최근 활동 선택 삭제 */
 $('actlog').addEventListener('change',e=>{const id=e.target.dataset.lg;if(id==null)return;const n=+id;if(e.target.checked)S.logSel.add(n);else S.logSel.delete(n);renderLog();});
 $('logSelAll').addEventListener('click',()=>{const shown=S.log.slice(0,8);const all=shown.length&&shown.every(l=>S.logSel.has(l.id));S.logSel=new Set(all?[]:shown.map(l=>l.id));renderLog();});
 $('logDel').addEventListener('click',()=>{const n=S.logSel.size;if(!n)return;S.log=S.log.filter(l=>!S.logSel.has(l.id));S.logSel=new Set();renderLog();toast(`활동 ${n}개를 삭제했습니다`);});
@@ -1472,10 +2202,114 @@ $('customList').addEventListener('change',e=>{const r=e.target.dataset.rule;if(r
 $('customList').addEventListener('click',e=>{const b=e.target.closest('[data-delx]');if(b){const c=cc(),id=+b.dataset.delx;c.custom=(c.custom||[]).filter(x=>x.id!==id);delete c.rules['x'+id];touch();recompute();}});
 function renderDefCustom(){$('dList').innerHTML=S.defCustom.length?S.defCustom.map(x=>`<div class="rule"><span>${esc(x.label)}</span><span class="n" style="font-weight:400">${x.mode==='word'?'단어':'형식'} · ${esc(x.pat)}</span><button type="button" class="x" data-deld="${x.id}" aria-label="삭제">✕</button></div>`).join(''):'<span class="hint" style="margin:0;grid-column:1/-1">추가한 항목이 없습니다.</span>';}
 $('dList').addEventListener('click',e=>{const b=e.target.closest('[data-deld]');if(b){S.defCustom=S.defCustom.filter(x=>x.id!==+b.dataset.deld);renderDefCustom();}});
+$('autoSpk').addEventListener('click',()=>{const n=autoSpeakers(cc());recompute();toast(n.length?`${n.length}명을 등록했습니다. 역할(고소인·피고 등)에 맞게 가명을 바꿔 보세요`:'새로 등록할 발화자가 없습니다');});
+$('checks').addEventListener('change',()=>renderProgress());
 
-paintIcons();renderPrefs();renderLog();showCase();
-{const h=(location.hash||'').slice(1);go(VIEWS.includes(h)?h:'home',true);}
-window.__LT={RULES,analyze,applyMask,parseKakao,parseRec,parseTranscript,derive,S,strip,buildPrompt,PROMPTS,vSet,V,buildVoice,go};
+/* 사건 생성·관리 */
+function newCase(o){
+  const c=mkCase(`새 사건 ${S.newN++}`,[mkEv('kakao','갑 제1호증','')],[],{mgr:S.mgr||S.me.email,due:addD(30),...(o||{})});
+  S.cases.push(c);logA(`‘${c.name}’ 사건을 만들었습니다`,'scale');openCase(S.cases.length-1,0);toast('새 사건을 만들었습니다. 자료를 끌어다 놓으세요');
+}
+$('newCase').addEventListener('click',()=>newCase());
+$('addSamples').addEventListener('click',()=>{const n=S.cases.length,a=seedCases();S.cases.push(...a);logA('샘플 사건 5건을 다시 불러왔습니다','folder');renderCases();toast('샘플 사건을 추가했습니다');});
+$('caseTable').addEventListener('input',e=>{const t=e.target;if(t.dataset.cno!=null)S.cases[+t.dataset.cno].no=t.value;});
+$('caseTable').addEventListener('change',e=>{const t=e.target;let c;
+  if(t.dataset.cst!=null){c=S.cases[+t.dataset.cst];c.status=t.value;}
+  else if(t.dataset.cmgr!=null){c=S.cases[+t.dataset.cmgr];c.mgr=t.value;}
+  else if(t.dataset.cdue!=null){c=S.cases[+t.dataset.cdue];c.due=t.value;}
+  if(c){c.updated=Date.now();renderCases();}});
+$('caseTable').addEventListener('click',e=>{
+  const o=e.target.closest('[data-open]'),d=e.target.closest('[data-delc]');
+  if(o)openCase(+o.dataset.open);
+  else if(d&&!d.disabled){const i=+d.dataset.delc,nm=S.cases[i].name;S.cases.splice(i,1);S.cur=Math.min(S.cur>i?S.cur-1:S.cur,S.cases.length-1);showCase();renderCases();logA(`‘${nm}’ 사건을 삭제했습니다`,'folder');}
+});
+
+/* 검색 */
+$('q').addEventListener('input',()=>{
+  const q=$('q').value.trim().toLowerCase(),box=$('sres');if(!q){box.hidden=true;return;}
+  const hits=[];S.cases.forEach((c,i)=>{if((c.name+' '+c.no+' '+mem(c.mgr).name).toLowerCase().includes(q))hits.push({i,t:c.name,s:'사건'+(c.no?' · '+c.no:'')});
+    c.evs.forEach((e,j)=>{if((e.no||'').toLowerCase().includes(q))hits.push({i,j,t:c.name,s:`증거 · ${e.no}`});else if(e.text.toLowerCase().includes(q))hits.push({i,j,t:c.name,s:`증거 원문에 포함 · ${e.no}`});});});
+  S.events.filter(e=>(e.scope==='team'||e.owner===S.me.email)&&e.title.toLowerCase().includes(q)).forEach(e=>hits.push({ev:e.id,t:e.title,s:`일정 · ${e.date}`}));
+  box.innerHTML=hits.length?hits.slice(0,12).map((h,k)=>`<button data-sr="${k}">${esc(h.t)}<small>${esc(h.s)}</small></button>`).join(''):'<div class="hint" style="padding:10px;margin:0">검색 결과가 없습니다.</div>';
+  box._h=hits;box.hidden=false;
+});
+$('sres').addEventListener('click',e=>{const b=e.target.closest('[data-sr]');if(!b)return;e.stopPropagation();const h=$('sres')._h[+b.dataset.sr];$('sres').hidden=true;$('q').value='';
+  if(h.ev){go('calendar');openEvView(h.ev);return;}
+  S.cur=h.i;if(h.j!=null)cc().active=h.j;openCase(h.i,h.j!=null?0:undefined);});
+$('bell').addEventListener('click',e=>{e.stopPropagation();const m=$('bellmenu');m.hidden=!m.hidden;if(!m.hidden){S.unseenN=0;renderLog();}});
+$('bellmenu').addEventListener('click',e=>e.stopPropagation());
+document.addEventListener('click',e=>{if(!e.target.closest('.bellwrap'))$('bellmenu').hidden=true;if(!e.target.closest('.sside-search'))$('sres').hidden=true;});
+$('menuBtn').addEventListener('click',()=>{$('app').classList.add('navopen');$('scrim').hidden=false;});
+$('scrim').addEventListener('click',closeNav);
+['helpBtn','helpBtn2'].forEach(id=>$(id).addEventListener('click',()=>{$('helpModal').hidden=false;}));
+
+/* 음성 변환 (도구) */
+function setVMode(m){S.vmode=m||'';$('vPick').hidden=!!m;$('vModeBar').hidden=!m;$('vWork').hidden=!m;
+  document.querySelectorAll('#vWork [data-vmode]').forEach(x=>x.hidden=x.dataset.vmode!==m);
+  if(m){$('vModeIc').innerHTML=svgIc(m==='audio'?'mic':'file');$('vModeLbl').textContent=m==='audio'?'음성 파일 올리기 · 받아쓰고 화자를 나눕니다':'텍스트 파일 올리기 · 녹취록·자막에서 화자를 나눕니다';}}
+document.querySelectorAll('[data-vm]').forEach(b=>b.addEventListener('click',()=>setVMode(b.dataset.vm)));
+$('vModeChg').addEventListener('click',()=>setVMode(''));
+function renderVCase(){$('vCase').innerHTML=S.cases.map((c,i)=>`<option value="${i}"${i===S.cur?' selected':''}>${esc(c.name)}</option>`).join('');}
+$('vCase').addEventListener('change',()=>{S.cur=+$('vCase').value;showCase();$('vNo').value=nextNo(cc());renderVoicePreview();});
+$('vAdd').addEventListener('click',()=>{
+  if(!V.segs.length){toast('먼저 파일을 불러오세요');return;}
+  const b=buildVoice(),c=cc();
+  b.words.forEach(w=>{if(!c.words.some(x=>x.from===w.from))c.words.push(w);});
+  const want=$('vNo').value.trim(),ev=addEvidence(c,'rec',b.text,{file:'음성 변환 결과'});
+  if(want&&!c.evs.some(e=>e!==ev&&e.no===want))ev.no=want;
+  c.done[0]=1;touch();showCase();
+  const p=D.per[c.active];logA(`음성 변환 결과를 ${ev.no}로 추가했습니다 (화자 ${V.order.length}명, 발언 ${b.segs.length}개)`,'wave');
+  toast(/녹취일시/.test(b.text)?`${ev.no}로 추가했습니다. 자동 가림 ${p.a.nRule}건, 단어 치환 ${p.a.nWord}건`:'녹취일시가 없어 연표에 날짜가 들어가지 않았습니다');
+  openCase(S.cur,2);
+});
+
+/* 설정 */
+function fillDefMgr(){$('defMgr').innerHTML='<option value="">만든 사람</option>'+S.members.map(m=>`<option value="${esc(m.email)}"${m.email===S.mgr?' selected':''}>${esc(m.name)}</option>`).join('');}
+let rst;$('resetAll').addEventListener('click',()=>{const b=$('resetAll');if(!b._arm){b._arm=1;b.textContent='정말 지울까요? 한 번 더 누르세요';clearTimeout(rst);rst=setTimeout(()=>{b._arm=0;b.textContent='초기화';},3500);return;}b._arm=0;b.textContent='초기화';S.cases=seedCases();S.events=seedEvents(S.cases);S.cur=0;S.log=[];logA('모든 사건과 일정을 초기화했습니다','gear');showCase();toast('초기화했습니다');});
+
+/* ---------- 접근 제어 (허용 이메일) ---------- */
+const MAILRE=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+function renderGateDemo(){$('gDemo').innerHTML=S.members.map(m=>`<button type="button" data-gm="${esc(m.email)}">${esc(m.email)}</button>`).join('')+`<button type="button" data-gm="guest@other.example" title="허용되지 않은 예시">guest@other.example ✕</button>`;}
+$('gDemo').addEventListener('click',e=>{const b=e.target.closest('[data-gm]');if(b){$('gEmail').value=b.dataset.gm;tryGate();}});
+function tryGate(){
+  const em=$('gEmail').value.trim().toLowerCase();
+  if(!MAILRE.test(em)){$('gErr').hidden=false;$('gErr').textContent='이메일 형식을 확인해 주세요.';return;}
+  const m=S.members.find(x=>x.email.toLowerCase()===em);
+  if(!m){S.denied.unshift({email:em,t:Date.now()});S.denied=S.denied.slice(0,20);$('gErr').hidden=false;$('gErr').textContent='허용 목록에 없는 이메일입니다. 관리자에게 등록을 요청하세요.';return;}
+  $('gErr').hidden=true;login(m);
+}
+$('gGo').addEventListener('click',tryGate);
+$('gEmail').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();tryGate();}});
+function login(m){
+  S.me=m;m.last=Date.now();$('gate').hidden=true;$('app').hidden=false;
+  $('meAv').style.background=m.color;$('meAv').textContent=m.name.slice(0,1);$('meName').textContent=`${m.name} · ${m.title||m.role}`;$('meMail').textContent=m.email;$('wsMail').textContent=m.email;
+  renderAvs();logA(`${m.name}님이 로그인했습니다`,'user');S.unseenN=0;renderLog();
+  showCase();const h=(location.hash||'').slice(1);go(VIEWS.includes(h)?h:'home',true);
+}
+$('logout').addEventListener('click',()=>{logA(`${S.me.name}님이 로그아웃했습니다`,'logout');S.me=null;$('app').hidden=true;$('gate').hidden=false;$('gEmail').value='';$('gErr').hidden=true;renderGateDemo();$('gEmail').focus();});
+function renderAvs(){const ms=S.members,sh=ms.slice(0,4);$('avs').innerHTML=sh.map(m=>avatar(m.email)).join('')+(ms.length>4?`<span class="av more">+${ms.length-4}</span>`:'');}
+function renderAccess(){
+  const adm=isAdmin();$('accNote').hidden=adm;$('memForm').hidden=!adm;$('memCount').textContent=`${S.members.length}명`;
+  const admins=S.members.filter(m=>m.role==='관리자').length;
+  $('memTable').innerHTML=S.members.map((m,i)=>{const self=m.email===S.me.email,lock=!adm||(self&&m.role==='관리자'&&admins<2);
+    return `<tr><td><div class="mrow">${avatar(m.email)}<div><b>${esc(m.name)}</b>${self?' <small style="display:inline">(나)</small>':''}<small>${esc(m.title||'')}</small></div></div></td><td>${esc(m.email)}</td><td>${adm&&!lock?`<select data-role="${i}"><option${m.role==='멤버'?' selected':''}>멤버</option><option${m.role==='관리자'?' selected':''}>관리자</option></select>`:`<span class="roleb${m.role==='관리자'?' adm':''}">${m.role}</span>`}</td><td style="white-space:nowrap">${m.last?fmtShort(m.last):'-'}</td><td>${adm&&!self?`<button class="btn sm" data-delm="${i}">허용 취소</button>`:''}</td></tr>`;}).join('');
+  $('denyList').innerHTML=S.denied.length?`<div class="act">${S.denied.map(d=>`<div class="it"><span class="ico" style="color:var(--warn)">${svgIc('warn')}</span><div><small>${fmtShort(d.t)}</small>${esc(d.email)}</div></div>`).join('')}</div>`:'<div class="hint">차단된 시도가 없습니다. 게이트에서 목록에 없는 이메일을 입력하면 여기에 기록됩니다.</div>';
+}
+$('memTable').addEventListener('change',e=>{const t=e.target;if(t.dataset.role!=null&&isAdmin()){const m=S.members[+t.dataset.role];m.role=t.value;logA(`${m.name}님의 권한을 ${m.role}(으)로 바꿨습니다`,'shield');renderAccess();}});
+$('memTable').addEventListener('click',e=>{const b=e.target.closest('[data-delm]');if(!b||!isAdmin())return;const m=S.members[+b.dataset.delm];if(m.email===S.me.email)return;
+  if(m.role==='관리자'&&S.members.filter(x=>x.role==='관리자').length<2){toast('관리자가 최소 1명은 있어야 합니다');return;}
+  S.members.splice(+b.dataset.delm,1);logA(`${m.email}의 접근 허용을 취소했습니다`,'shield');renderAccess();renderAvs();});
+$('mAdd').addEventListener('click',()=>{
+  if(!isAdmin())return;const name=$('mName').value.trim(),em=$('mMail').value.trim().toLowerCase();
+  if(!MAILRE.test(em)){toast('이메일 형식을 확인해 주세요');return;}
+  if(S.members.some(m=>m.email.toLowerCase()===em)){toast('이미 허용된 이메일입니다');return;}
+  const cols=['#27449c','#d9602b','#18866b','#8a4fc2','#b8860b','#c2386b'];
+  S.members.push({email:em,name:name||em.split('@')[0],role:$('mRole').value,title:'',color:cols[S.members.length%cols.length],last:0});
+  $('mName').value=$('mMail').value='';logA(`${em}을(를) 허용 목록에 추가했습니다`,'shield');renderAccess();renderAvs();toast('허용 목록에 추가했습니다. 이제 이 이메일로 들어올 수 있습니다');
+});
+
+paintIcons();renderPrefs();renderGateDemo();
+window.__LT={importFiles,ASRQ,RULES,analyze,applyMask,parseKakao,parseRec,parseTranscript,derive,S,strip,buildPrompt,PROMPTS,vSet,V,buildVoice,go,classify,progress,login};
 })();
 </script>
 <script>
@@ -1587,10 +2421,10 @@ self.onmessage=async e=>{
   }catch(err){post({t:'err',m:String(err&&err.message||err)});}
 };`;
 
-let file=null,worker=null,busy=false,cancelled=false;
+let file=null,worker=null,busy=false,cancelled=false,doneCb=null;
 const supported=typeof Worker!=='undefined'&&(window.AudioContext||window.webkitAudioContext)&&typeof Blob!=='undefined';
 
-function status(t,p){$('aStat').textContent=t||'';if(p!=null){$('aBar').hidden=false;$('aBar').firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%';}}
+function status(t,p){document.querySelectorAll('[data-asrst]').forEach(x=>x.textContent=t||'');if(p!=null)document.querySelectorAll('[data-asrbar]').forEach(x=>x.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%');$('aStat').textContent=t||'';if(p!=null){$('aBar').hidden=false;$('aBar').firstElementChild.style.width=Math.round(Math.max(0,Math.min(1,p))*100)+'%';}}
 function setBusy(b){busy=b;$('aRun').disabled=b||!file;$('aPre').disabled=b;$('aPreSel').disabled=b;$('aCancel').hidden=!b;$('aPick').disabled=b;}
 function recommend(f){
   const url=URL.createObjectURL(f),a=new Audio();a.preload='metadata';
@@ -1601,8 +2435,8 @@ function recommend(f){
     if(!$('aRun').disabled&&!busy)status(t);};
   a.onloadedmetadata=()=>done(a.duration);a.onerror=()=>done(null);a.src=url;
 }
-function setFile(f){file=f;$('aName').textContent=f?f.name+' ('+(f.size/1048576).toFixed(1)+'MB)':'선택된 파일 없음';$('aRun').disabled=busy||!f;status('');$('aBar').hidden=true;if(f)recommend(f);
-  const card=$('aRun').closest('.card');if(card&&card.scrollIntoView)card.scrollIntoView({block:'nearest',behavior:'smooth'});}
+function setFile(f,cb){file=f;doneCb=cb||null;$('aName').textContent=f?f.name+' ('+(f.size/1048576).toFixed(1)+'MB)':'선택된 파일 없음';$('aRun').disabled=busy||!f;status('');$('aBar').hidden=true;if(f)recommend(f);
+  const card=cb?null:$('aRun').closest('.card');if(card&&card.scrollIntoView)card.scrollIntoView({block:'nearest',behavior:'smooth'});}
 
 async function decode(f){
   const buf=await f.arrayBuffer();
@@ -1650,10 +2484,11 @@ async function run(){
     URL.revokeObjectURL(url);
     if(!result.length)throw new Error('인식된 말이 없습니다. 소리가 작거나 한국어가 아닐 수 있습니다.');
     const text=buildTranscript(result,fmtDate(file.lastModified||Date.now()));
-    $('vText').value=text;LT.vSet(text);
+    if(doneCb){const cb=doneCb;doneCb=null;cb(text,result);}else{$('vText').value=text;LT.vSet(text);}
     refreshInfo();status('완료: '+result.length+'개 문장. 아래 ‘화자 구분’에서 이름·가명을 지정하세요.',1);
   }catch(e){
     if(!cancelled)status('실패: '+(e&&e.message||e));
+    if(doneCb){const cb=doneCb;doneCb=null;cb(null,null,e);}
   }finally{
     if(worker){worker.terminate();worker=null;}
     setBusy(false);
@@ -1726,10 +2561,9 @@ $('aFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[
 $('aRun').addEventListener('click',run);
 $('aPre').addEventListener('click',()=>preload($('aPreSel').value));
 $('aModel').addEventListener('change',refreshInfo);$('aDiar').addEventListener('change',refreshInfo);refreshInfo();
-$('aCancel').addEventListener('click',()=>{cancelled=true;if(worker){worker.terminate();worker=null;}status('중단했습니다.');setBusy(false);});
-window.__LTasr={ok:!!supported,setFile,run,pure:{fmtTs,fmtDate,kmeansCos,buildTranscript}};
+$('aCancel').addEventListener('click',()=>{cancelled=true;if(doneCb){const cb=doneCb;doneCb=null;cb(null,null,new Error('사용자가 중단했습니다'));}if(worker){worker.terminate();worker=null;}status('중단했습니다.');setBusy(false);});
+window.__LTasr={ok:!!supported,isBusy:()=>busy,setFile,run,pure:{fmtTs,fmtDate,kmeansCos,buildTranscript}};
 })();
 
 </script>
-</body>
-</html>
+</body></html>
