@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>송무 문서 프롬프트 템플릿 5종 · 리걸타임라인</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--main:#2A5CAA;--sub:#5090BF;--line:#92ABD3;--bg:#D1E0F8;--box:#E6EBF3;--body:#3f3f3f;--point:#418DE3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--body);line-height:1.6;word-break:keep-all}
+header{background:var(--main);color:#fff;padding:28px 20px 22px}
+.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+header .wrap{padding:0}
+header h1{margin:0 0 6px;font-size:26px;font-weight:800}
+header p{margin:0;opacity:.9;font-size:15px}
+.rule{background:#fff;border-left:6px solid var(--point);border-radius:10px;padding:14px 18px;margin:20px 0 14px;font-size:16px}
+.rule b{color:var(--main)}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+nav a{background:#fff;color:var(--main);text-decoration:none;padding:7px 14px;border-radius:999px;font-size:14px;font-weight:600;border:1px solid var(--line)}
+nav a:hover{background:var(--box)}
+.card{background:#fff;border-radius:14px;padding:22px;margin-bottom:22px;box-shadow:0 2px 10px rgba(42,92,170,.08);scroll-margin-top:16px}
+.card:target{outline:3px solid var(--point)}
+.head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.code{background:var(--main);color:#fff;font-weight:800;border-radius:8px;padding:3px 10px;font-size:15px}
+.head h2{margin:0;font-size:21px;color:var(--main);flex:1}
+.copy{font:inherit;font-weight:700;font-size:15px;background:var(--sub);color:#fff;border:0;border-radius:999px;padding:9px 20px;cursor:pointer;white-space:nowrap}
+.copy:hover{background:var(--main)}
+.copy.done{background:#2f8f5b}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.meta>div,.check{background:var(--box);border-radius:10px;padding:12px 16px}
+h3{margin:0 0 4px;font-size:14px;color:var(--main)}
+ul,ol{margin:0;padding-left:20px;font-size:15px}
+.prompt{margin:0 0 14px;white-space:pre-wrap;font-family:inherit;font-size:16px;background:#F7F9FC;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.tag{color:var(--main)} .ph{color:var(--point);font-weight:600}
+.src{position:absolute;left:-9999px;width:1px;height:1px}
+footer{text-align:center;font-size:13px;padding:10px 0 30px;opacity:.8}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:640px){.meta{grid-template-columns:1fr}.head{flex-wrap:wrap}}
+</style></head><body>
+<header><div class="wrap"><h1>송무 문서 프롬프트 템플릿 5종</h1><p>복사하기를 누른 뒤 AI에 붙여넣고, 【대괄호】 부분만 바꿔 쓰세요.</p></div></header>
+<main class="wrap">
+<div class="rule"><b>사용 원칙</b> 원문은 AI에 넣지 않는다. 리걸타임라인으로 비식별화를 마친 텍스트만 AI에 입력한다.</div>
+<nav><a href="#t1">T1 사건 경위 요약</a><a href="#t2">T2 증거설명서 초안</a><a href="#t3">T3 증거목록 작성</a><a href="#t4">T4 의뢰인 상담내용 요약</a><a href="#t5">T5 녹취록 사건연표 정리</a></nav>
+<section class="card" id="t1">
+  <div class="head"><span class="code">T1</span><h2>사건 경위 요약</h2>
+    <button class="copy" data-for="t1-src" type="button">복사하기</button></div>
+  <div class="meta"><div><h3>언제 쓰나</h3><ul><li>상담 직후나 서면을 쓰기 전, 사건 흐름을 한 장으로 정리할 때</li><li>변호사에게 보고할 요약이 필요할 때</li></ul></div>
+  <div><h3>입력 준비물</h3><ul><li>리걸타임라인으로 만든 사건연표 표 (비식별화 완료)</li><li>사건 유형과 의뢰인 입장 (갑 / 을)</li></ul></div></div>
+  <pre class="prompt"><b class="tag">[역할]</b> 너는 송무 경험이 많은 법률사무소 실무자다.
+<b class="tag">[맥락]</b> 사건 유형은 <span class="ph">【사건 유형】</span>이고, 의뢰인은 <span class="ph">【갑 또는 을】</span>이다.
+<b class="tag">[입력]</b> 아래는 비식별화를 마친 사건연표다.
+<span class="ph">【비식별화된 연표 붙여넣기】</span>
+<b class="tag">[작업]</b> 시간 순서대로 사건 경위를 요약하라. 문장마다 근거 증거번호를 괄호로 붙여라.
+<b class="tag">[출력]</b> ① 한 줄 요약 ② 경위 요약 5~10문장 ③ 쟁점별 사실 표 [쟁점 | 사실 | 증거번호]
+<b class="tag">[금지]</b> 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 가려진 정보를 추측해 되살리지 말 것.</pre>
+  <textarea id="t1-src" class="src" readonly aria-hidden="true" tabindex="-1">[역할] 너는 송무 경험이 많은 법률사무소 실무자다.
+[맥락] 사건 유형은 【사건 유형】이고, 의뢰인은 【갑 또는 을】이다.
+[입력] 아래는 비식별화를 마친 사건연표다.
+【비식별화된 연표 붙여넣기】
+[작업] 시간 순서대로 사건 경위를 요약하라. 문장마다 근거 증거번호를 괄호로 붙여라.
+[출력] ① 한 줄 요약 ② 경위 요약 5~10문장 ③ 쟁점별 사실 표 [쟁점 | 사실 | 증거번호]
+[금지] 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 가려진 정보를 추측해 되살리지 말 것.</textarea>
+  <div class="check"><h3>제출 전 검토 포인트</h3><ol><li>증거번호가 실제 제출할 증거와 맞는지 원본과 대조</li><li>날짜·금액이 사건연표와 똑같은지 확인</li><li>[확인 필요] 항목을 의뢰인에게 물어 채우기</li></ol></div>
+</section><section class="card" id="t2">
+  <div class="head"><span class="code">T2</span><h2>증거설명서 초안</h2>
+    <button class="copy" data-for="t2-src" type="button">복사하기</button></div>
+  <div class="meta"><div><h3>언제 쓰나</h3><ul><li>서증을 내면서 증거설명서를 함께 제출할 때</li><li>증거가 많아 입증취지 정리가 필요할 때</li></ul></div>
+  <div><h3>입력 준비물</h3><ul><li>비식별화된 사건연표</li><li>증거 목록 (증거번호·파일 이름·종류)</li><li>입증하려는 주장의 요지</li></ul></div></div>
+  <pre class="prompt"><b class="tag">[역할]</b> 너는 민사·가사 송무를 맡은 법률사무원이다.
+<b class="tag">[맥락]</b> <span class="ph">【사건 유형】</span> 사건에서 <span class="ph">【원고 또는 피고】</span> 측 증거설명서를 쓴다.
+<b class="tag">[입력]</b> 비식별화된 사건연표와 증거 목록이다.
+<span class="ph">【비식별화된 연표 붙여넣기】</span>
+<span class="ph">【증거 목록 붙여넣기】</span>
+<b class="tag">[작업]</b> 증거마다 증거설명서 항목을 채워라. 입증취지는 연표에 있는 사실만으로 1~2문장으로 써라.
+<b class="tag">[출력]</b> 표 [증거번호 | 표목 | 작성일자 | 작성자 | 입증취지]
+<b class="tag">[금지]</b> 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 작성자는 가명 그대로 둘 것.</pre>
+  <textarea id="t2-src" class="src" readonly aria-hidden="true" tabindex="-1">[역할] 너는 민사·가사 송무를 맡은 법률사무원이다.
+[맥락] 【사건 유형】 사건에서 【원고 또는 피고】 측 증거설명서를 쓴다.
+[입력] 비식별화된 사건연표와 증거 목록이다.
+【비식별화된 연표 붙여넣기】
+【증거 목록 붙여넣기】
+[작업] 증거마다 증거설명서 항목을 채워라. 입증취지는 연표에 있는 사실만으로 1~2문장으로 써라.
+[출력] 표 [증거번호 | 표목 | 작성일자 | 작성자 | 입증취지]
+[금지] 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 작성자는 가명 그대로 둘 것.</textarea>
+  <div class="check"><h3>제출 전 검토 포인트</h3><ol><li>증거번호·표목이 실제 제출 순서와 같은지</li><li>입증취지가 증거 내용을 넘어서지 않는지</li><li>민사소송규칙 제106조 기재 요건 충족 여부 [자문 확인 필요]</li></ol></div>
+</section><section class="card" id="t3">
+  <div class="head"><span class="code">T3</span><h2>증거목록 작성</h2>
+    <button class="copy" data-for="t3-src" type="button">복사하기</button></div>
+  <div class="meta"><div><h3>언제 쓰나</h3><ul><li>제출할 증거를 번호순으로 정리해 증거목록을 만들 때</li><li>새 증거를 기존 목록에 이어 붙일 때</li></ul></div>
+  <div><h3>입력 준비물</h3><ul><li>증거 파일 이름과 종류 (비식별화된 이름)</li><li>사건연표 (증거번호 열 포함)</li><li>이미 낸 증거의 마지막 번호</li></ul></div></div>
+  <pre class="prompt"><b class="tag">[역할]</b> 너는 소송 서류를 정리하는 법률사무원이다.
+<b class="tag">[맥락]</b> <span class="ph">【사건 유형】</span> 사건, <span class="ph">【원고 또는 피고】</span> 측 증거다. 이미 낸 증거는 <span class="ph">【마지막 증거번호】</span>까지다.
+<b class="tag">[입력]</b> <span class="ph">【증거 파일 목록 붙여넣기】</span>
+<span class="ph">【비식별화된 연표 붙여넣기】</span>
+<b class="tag">[작업]</b> 증거를 날짜순으로 정렬하고 다음 번호부터 증거번호를 붙여라. 연표의 증거번호와 맞지 않으면 비고에 표시하라.
+<b class="tag">[출력]</b> 표 [증거번호 | 증거명 | 작성일자 | 비고]
+<b class="tag">[금지]</b> 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 목록에 없는 증거를 더하지 말 것.</pre>
+  <textarea id="t3-src" class="src" readonly aria-hidden="true" tabindex="-1">[역할] 너는 소송 서류를 정리하는 법률사무원이다.
+[맥락] 【사건 유형】 사건, 【원고 또는 피고】 측 증거다. 이미 낸 증거는 【마지막 증거번호】까지다.
+[입력] 【증거 파일 목록 붙여넣기】
+【비식별화된 연표 붙여넣기】
+[작업] 증거를 날짜순으로 정렬하고 다음 번호부터 증거번호를 붙여라. 연표의 증거번호와 맞지 않으면 비고에 표시하라.
+[출력] 표 [증거번호 | 증거명 | 작성일자 | 비고]
+[금지] 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 목록에 없는 증거를 더하지 말 것.</textarea>
+  <div class="check"><h3>제출 전 검토 포인트</h3><ol><li>증거번호의 누락·중복이 없는지</li><li>작성일자가 원본 파일과 같은지</li><li>연표의 증거번호와 목록 번호가 일치하는지</li></ol></div>
+</section><section class="card" id="t4">
+  <div class="head"><span class="code">T4</span><h2>의뢰인 상담내용 요약</h2>
+    <button class="copy" data-for="t4-src" type="button">복사하기</button></div>
+  <div class="meta"><div><h3>언제 쓰나</h3><ul><li>첫 상담 뒤 상담 메모를 변호사 보고용으로 정리할 때</li><li>다음 상담에서 물어볼 질문 목록이 필요할 때</li></ul></div>
+  <div><h3>입력 준비물</h3><ul><li>비식별화된 상담 메모 또는 상담 녹취록</li><li>사건 유형 (예 : 이혼·재산분할)</li></ul></div></div>
+  <pre class="prompt"><b class="tag">[역할]</b> 너는 의뢰인 상담을 정리하는 법률사무소 실무자다.
+<b class="tag">[맥락]</b> <span class="ph">【사건 유형】</span> 사건의 상담 내용이다. 의뢰인은 갑으로 표시되어 있다.
+<b class="tag">[입력]</b> <span class="ph">【비식별화된 상담 메모 붙여넣기】</span>
+<b class="tag">[작업]</b> 의뢰인이 말한 사실, 의뢰인의 요구, 아직 모르는 점을 나눠 정리하라.
+<b class="tag">[출력]</b> ① 상담 요지 3줄 ② 표 [구분 | 내용] (사실 · 요구 · 증거 · 일정) ③ 추가 확인 질문 5개
+<b class="tag">[금지]</b> 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 법률 판단이나 결과를 단정하지 말 것.</pre>
+  <textarea id="t4-src" class="src" readonly aria-hidden="true" tabindex="-1">[역할] 너는 의뢰인 상담을 정리하는 법률사무소 실무자다.
+[맥락] 【사건 유형】 사건의 상담 내용이다. 의뢰인은 갑으로 표시되어 있다.
+[입력] 【비식별화된 상담 메모 붙여넣기】
+[작업] 의뢰인이 말한 사실, 의뢰인의 요구, 아직 모르는 점을 나눠 정리하라.
+[출력] ① 상담 요지 3줄 ② 표 [구분 | 내용] (사실 · 요구 · 증거 · 일정) ③ 추가 확인 질문 5개
+[금지] 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 법률 판단이나 결과를 단정하지 말 것.</textarea>
+  <div class="check"><h3>제출 전 검토 포인트</h3><ol><li>요약이 의뢰인이 실제로 한 말과 다르지 않은지</li><li>사실과 의견·추측이 섞이지 않았는지</li><li>추가 질문을 다음 상담 일정에 넣었는지</li></ol></div>
+</section><section class="card" id="t5">
+  <div class="head"><span class="code">T5</span><h2>녹취록 사건연표 정리</h2>
+    <button class="copy" data-for="t5-src" type="button">복사하기</button></div>
+  <div class="meta"><div><h3>언제 쓰나</h3><ul><li>화자·시간 표기가 제각각인 녹취록을 연표로 바꿀 때</li><li>웹앱 자동 추출이 놓친 줄을 보완할 때</li></ul></div>
+  <div><h3>입력 준비물</h3><ul><li>비식별화된 녹취록 텍스트 (화자는 갑·을로 바뀐 것)</li><li>녹취 일시와 증거번호</li></ul></div></div>
+  <pre class="prompt"><b class="tag">[역할]</b> 너는 녹취록을 분석해 사건연표를 만드는 송무 실무자다.
+<b class="tag">[맥락]</b> <span class="ph">【사건 유형】</span> 사건의 녹취록이다. 녹취 일시는 <span class="ph">【녹취 일시】</span>, 증거번호는 <span class="ph">【증거번호】</span>다.
+<b class="tag">[입력]</b> <span class="ph">【비식별화된 녹취록 붙여넣기】</span>
+<b class="tag">[작업]</b> 발언마다 일시·행위자·주요내용을 뽑아 시간순으로 정렬하라. 시간이 없으면 녹취 일시를 쓰고 [확인 필요]를 붙여라.
+<b class="tag">[출력]</b> 표 [일시 | 행위자 | 주요내용 | 증거번호]
+<b class="tag">[금지]</b> 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 발언을 바꿔 쓰지 말고 요지만 적을 것.</pre>
+  <textarea id="t5-src" class="src" readonly aria-hidden="true" tabindex="-1">[역할] 너는 녹취록을 분석해 사건연표를 만드는 송무 실무자다.
+[맥락] 【사건 유형】 사건의 녹취록이다. 녹취 일시는 【녹취 일시】, 증거번호는 【증거번호】다.
+[입력] 【비식별화된 녹취록 붙여넣기】
+[작업] 발언마다 일시·행위자·주요내용을 뽑아 시간순으로 정렬하라. 시간이 없으면 녹취 일시를 쓰고 [확인 필요]를 붙여라.
+[출력] 표 [일시 | 행위자 | 주요내용 | 증거번호]
+[금지] 자료에 없는 사실을 지어내지 말 것. 불확실하면 [확인 필요]로 표시할 것. 발언을 바꿔 쓰지 말고 요지만 적을 것.</textarea>
+  <div class="check"><h3>제출 전 검토 포인트</h3><ol><li>행위자(갑·을)가 뒤바뀌지 않았는지</li><li>일시가 시간 순서대로 정렬됐는지</li><li>요지가 원문 발언과 같은 뜻인지</li></ol></div>
+</section>
+</main>
+<footer>영산대학교 법학과 6조 · 리걸타임라인 · 예시는 모두 가상 사건입니다</footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const toast=document.getElementById('toast');let tt;
+function show(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),1600)}
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const src=document.getElementById(b.dataset.for);let ok=false;
+  try{await navigator.clipboard.writeText(src.value);ok=true}catch(e){
+    try{src.select();ok=document.execCommand('copy')}catch(e2){}}
+  if(ok){b.textContent='복사됨 ✓';b.classList.add('done');show('프롬프트를 복사했어요. AI 입력창에 붙여넣으세요.');
+    setTimeout(()=>{b.textContent='복사하기';b.classList.remove('done')},1800)}
+  else show('복사가 막혔어요. 프롬프트를 드래그해 Ctrl+C 하세요.');
+}));
+</script></body></html>
