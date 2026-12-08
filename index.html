@@ -253,6 +253,12 @@ pre.pv{margin:0;white-space:pre-wrap;overflow-wrap:break-word;max-height:300px;o
 .setrow .l{flex:1;min-width:200px}.setrow .l small{display:block;color:var(--muted)}
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:var(--btn-bg);color:var(--btn-fg);padding:10px 16px;border-radius:12px;font-weight:500;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100vw - 32px)}
+.pctx{display:flex;flex-direction:column;gap:6px;margin:2px 0 14px;font-size:13px;font-weight:600;color:var(--ink)}
+.pctx small{font-weight:400;color:var(--muted)}
+.pctx input{font:inherit;font-weight:400;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--bld-line);border-radius:10px;padding:10px 12px;min-width:0}
+.pctx input:focus{outline:2px solid var(--c2);outline-offset:1px;border-color:var(--c2)}
+.pcard b{word-break:keep-all}
+.pcard .pcode{font-style:normal;font-size:11px;font-weight:700;color:var(--btn-fg);background:var(--c1);border-radius:5px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 .asr .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:12px}
 .asr select{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--soft)}
 .asr .bar{height:8px;border-radius:99px;background:var(--accent-soft);overflow:hidden;margin-top:12px}
@@ -937,7 +943,8 @@ input[type=date],input[type=time],input[type=email]{border:1px solid var(--line)
         <div class="two" style="grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)">
           <div class="card" id="p4">
             <div class="ch"><h2><i data-ic="spark"></i>4. AI로 문서 초안 만들기</h2><span class="bys" data-ps="3"></span></div>
-            <p class="hint">가려진 연표만 프롬프트에 담아 복사합니다. 복사한 프롬프트를 Claude 채팅에 붙여넣어 사용하세요.</p>
+            <p class="hint">가려진 연표만 프롬프트에 담아 복사합니다. 복사한 프롬프트를 Claude 채팅에 붙여넣어 사용하세요. 가이드북 템플릿 T1~T5와 같은 프롬프트입니다.</p>
+            <label class="pctx" for="pCtx"><span>사건 유형·의뢰인 입장 <small>(선택 · 이름은 적지 마세요)</small></span><input id="pCtx" type="text" maxlength="80" autocomplete="off" placeholder="예: 이혼·재산분할, 의뢰인은 갑 (비워 두면 【대괄호】로 남습니다)"></label>
             <div class="cards" id="cards"></div>
             <div class="sub">복사될 프롬프트 미리보기</div>
             <pre class="pv" id="pvText"></pre>
@@ -1827,26 +1834,25 @@ function renderStats(){
   $('stats').innerHTML=`<span>감지된 개인정보<b class="${det?'red':''}">${det}</b></span><span>가림 완료<b>${mk}</b></span><span>이름·주소 치환<b>${wd}</b></span><span>연표 항목<b>${visRows().length}</b></span>`;
 }
 /* ---------- 프롬프트 ---------- */
-const HEAD='[안전 원칙]\n- 아래 자료는 이미 비식별화(가림·가명 처리)된 텍스트입니다. 갑·을, [주소], ****처럼 가려진 표기는 그대로 유지하고, 원래 정보를 추측해 복원하지 마세요.\n- 사건연표에 없는 사실은 새로 만들지 말고, 확인이 필요한 부분은 [확인 필요]로 표시하세요.\n- 결과는 변호사의 검토를 거쳐 사용할 초안입니다.\n';
-const PROMPTS=[
- {id:'story',t:'사건 경위 요약',s:'연표를 사실관계 단락으로 정리',task:'[요청]\n아래 사건연표를 시간 순서대로 정리해 사건 경위 요약문을 작성해 주세요.\n- 5~8개 문단, 각 문단은 날짜(또는 기간)로 시작\n- 누가(갑·을 등), 언제, 무엇을 했는지가 드러나게 쓰기\n- 각 문단 끝에 근거 증거번호를 (근거: 갑 제3호증) 형식으로 표시'},
- {id:'expl',t:'증거설명서 초안',s:'표목·작성일자·작성자·입증취지 (민사소송규칙 제106조)',task:'[요청]\n아래 자료를 바탕으로 증거설명서 초안을 표로 작성해 주세요. (민사소송규칙 제106조의 증거설명서)\n- 열: 증거번호 | 표목(증거의 이름) | 작성일자 | 작성자 | 입증취지\n- 증거번호마다 1행, 작성일자는 대화·녹취 기간으로 적기\n- 입증취지는 연표에 나타난 사실만으로 1~2문장으로 쓰고, 단정하기 어려우면 [확인 필요] 표시'},
- {id:'list',t:'증거목록',s:'증거번호별 목록 표',task:'[요청]\n아래 자료를 바탕으로 증거목록 초안을 표로 작성해 주세요.\n- 열: 증거번호 | 증거방법(카카오톡 대화, 녹취록 등) | 대화·녹취 기간 | 주요 내용 | 비고\n- 원본 제출 여부, 사본 여부처럼 연표에서 알 수 없는 항목은 [확인 필요]로 표시'},
- {id:'rec',t:'녹취록 요지 정리',s:'통화·대면 녹취 핵심 발언 요약',task:'[요청]\n아래 녹취 내용에서 사건과 관련된 핵심 발언을 요지로 정리해 주세요.\n- 발언 일시 순서대로, 발언자(갑·을 등)별로 한 줄씩\n- 금액, 날짜, 약속, 인정·부인 발언은 빠짐없이 포함\n- 마지막에 ‘쟁점이 될 수 있는 발언’ 3가지 이내를 따로 표시'},
- {id:'cons',t:'의뢰인 상담 요약',s:'상담 내용과 확인할 점 정리',task:'[요청]\n의뢰인 상담용 요약을 작성해 주세요. 법률 용어는 쉬운 말로 풀어 쓰세요.\n1) 사건 한 줄 요약  2) 지금까지 확인된 사실  3) 더 확인하거나 준비해야 할 자료  4) 다음 상담에서 의뢰인에게 물어볼 질문\n- 유리하거나 불리한지는 단정하지 말고 [변호사 확인 필요]로 표시'}
-];
+const BAN0="자료에 없는 사실을 지어내지 말고, 불확실하면 [확인 필요]로 표시할 것. 가려진 표기(갑·을, [주소], ****)는 그대로 두고 추측해 되살리지 말 것.",CTX0="【사건 유형】, 의뢰인은 【갑 또는 을】",IN_WEB="맨 아래 [증거 기초정보]와 [사건연표]는 리걸타임라인으로 비식별화를 마친 자료다.";
+// 프롬프트 5종 (가이드북 T1~T5와 같은 원본, 6요소 구조)
+const PROMPTS=[{"id": "story", "code": "T1", "t": "사건 경위 요약", "s": "연표를 사실관계 문단으로 정리", "role": "너는 송무 경험이 많은 법률사무소 실무자다.", "task": "시간 순서대로 사건 경위를 요약하라. 누가(갑·을 등), 언제, 무엇을 했는지 드러나게 쓰고 문단마다 근거 증거번호를 붙여라.", "out": "① 한 줄 요약 ② 경위 요약 5~8문단 (날짜로 시작, 끝에 (근거: 갑 제○호증)) ③ 쟁점별 사실 표 [쟁점 | 사실 | 증거번호]", "ban": ""}, {"id": "expl", "code": "T2", "t": "증거설명서 초안", "s": "표목·작성일자·작성자·입증취지 (민사소송규칙 제106조)", "role": "너는 민사·가사 송무를 맡은 법률사무원이다.", "task": "민사소송규칙 제106조의 증거설명서 초안을 만들어라. 증거번호마다 1행으로 쓰고, 입증취지는 연표에 나타난 사실만으로 1~2문장으로 써라.", "out": "표 [증거번호 | 표목 | 작성일자 | 작성자 | 입증취지] (작성일자는 대화·녹취 기간)", "ban": "작성자는 가명 그대로 둘 것."}, {"id": "list", "code": "T3", "t": "증거목록 작성", "s": "증거번호별 목록 표", "role": "너는 소송 서류를 정리하는 법률사무원이다.", "task": "증거번호 순서대로 증거목록을 만들고, 연표 내용으로 증거마다 주요 내용을 한 줄로 적어라.", "out": "표 [증거번호 | 증거방법 | 작성일자(기간) | 주요 내용 | 비고]", "ban": "목록에 없는 증거를 더하지 말 것. 원본·사본 여부처럼 자료로 알 수 없는 항목은 [확인 필요]로 둘 것."}, {"id": "cons", "code": "T4", "t": "의뢰인 상담내용 요약", "s": "상담 내용과 확인할 점 정리", "role": "너는 의뢰인 상담을 준비하는 법률사무소 실무자다.", "task": "의뢰인에게 설명할 상담용 요약을 만들어라. 법률 용어는 쉬운 말로 풀어 써라.", "out": "① 사건 한 줄 요약 ② 지금까지 확인된 사실 ③ 더 확인하거나 준비할 자료 ④ 다음 상담에서 물어볼 질문 5개", "ban": "유리·불리나 결과를 단정하지 말고 [변호사 확인 필요]로 표시할 것."}, {"id": "rec", "code": "T5", "t": "녹취록 요지 정리", "s": "통화·대면 녹취 핵심 발언 요약", "role": "너는 녹취록을 검토하는 송무 실무자다.", "task": "사건과 관련된 핵심 발언을 일시 순서대로, 발언자별로 한 줄씩 정리하라. 금액·날짜·약속·인정·부인 발언은 빠짐없이 넣어라.", "out": "① 표 [일시 | 발언자 | 발언 요지 | 증거번호] ② 쟁점이 될 수 있는 발언 3개 이내", "ban": "발언을 바꿔 쓰지 말고 요지만 적을 것."}];
+function promptHead(p,ctx){return `[역할] ${p.role}\n[맥락] 사건 : ${(ctx||'').trim()||CTX0}. 결과는 변호사가 검토할 초안이다.\n[입력] ${IN_WEB}\n[작업] ${p.task}\n[출력] ${p.out}\n[금지] ${BAN0}${p.ban?' '+p.ban:''}`;}
 function buildPrompt(p){
   const c=cc();let rows=visRows();
   if(p.id==='rec'){const nos=new Set(c.evs.filter(e=>e.kind==='rec').map(e=>e.no));const r2=rows.filter(r=>nos.has(r.ev));if(r2.length)rows=r2;}
   const cell=s=>strip(s).replace(/\|/g,'/').replace(/\s+/g,' ').trim();
   const tbl=rows.length?['| No. | 일시 | 발화자 | 주요 내용 | 증거번호 |','|---|---|---|---|---|',...rows.map((r,i)=>`| ${i+1} | ${cell(r.disp)} | ${cell(r.who)} | ${cell(r.text)} | ${cell(r.ev)} |`)].join('\n'):'(연표가 비어 있습니다)';
   const info=c.evs.map(e=>{const rs=D.rows.filter(r=>r.ev===e.no&&r.key[0]!=='9');return `- ${e.no||'(번호 없음)'}: ${(KLAB[e.kind]||'카카오톡 대화')}${rs.length?` (${rs[0].key.slice(0,10)} ~ ${rs[rs.length-1].key.slice(0,10)}, ${rs.length}건)`:''}`;}).join('\n');
-  return `${HEAD}\n${p.task}\n\n[증거 기초정보]\n${info}\n\n[사건연표]\n${tbl}\n`;
+  return `${promptHead(p,c.ctx)}\n\n[증거 기초정보]\n${info}\n\n[사건연표]\n${tbl}\n`;
 }
 function renderPrompts(){
-  $('cards').innerHTML=PROMPTS.map(p=>`<button class="pcard${p.id===S.prompt?' on':''}" data-prompt="${p.id}"><b>${p.t}</b><span>${p.s}</span></button>`).join('');
+  $('cards').innerHTML=PROMPTS.map(p=>`<button class="pcard${p.id===S.prompt?' on':''}" data-prompt="${p.id}"><b><em class="pcode">${p.code}</em>${p.t}</b><span>${p.s}</span></button>`).join('');
+  if(!PROMPTS.some(p=>p.id===S.prompt))S.prompt=PROMPTS[0].id;
+  const ci=$('pCtx');if(ci&&document.activeElement!==ci)ci.value=cc().ctx||'';
   $('pvText').textContent=buildPrompt(PROMPTS.find(p=>p.id===S.prompt));
 }
+$('pCtx').addEventListener('input',e=>{const c=cc();if(!c)return;c.ctx=e.target.value.slice(0,80);touch();$('pvText').textContent=buildPrompt(PROMPTS.find(p=>p.id===S.prompt));});
 const CHECKS=['주민등록번호·계좌번호가 모두 가려졌는지 확인했습니다','당사자 이름이 갑·을로 모두 바뀌었는지 확인했습니다','연표의 일시 순서를 원문과 대조했습니다','형식이 다른 번호·별명이 남아 있지 않은지 읽어 보았습니다','증거번호가 증거목록과 일치하는지 확인했습니다'];
 function renderChecks(){
   const c=cc();$('checks').innerHTML=CHECKS.map((t,i)=>`<label class="chk"><input type="checkbox" data-chk="${i}"${c.checks[i]?' checked':''}><span>${t}</span></label>`).join('');
