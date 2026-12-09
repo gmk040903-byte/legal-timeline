@@ -2518,7 +2518,7 @@ function login(m){
   bindHomeOnboarding(m);S.presence[m.email]={online:true,view:'home',t:Date.now()};logA(`${m.name}님이 로그인했습니다`,'user',{type:'login'});simStart();
   showCase();const h=(location.hash||'').slice(1);go(VIEWS.includes(h)?h:'home',true);
 }
-$('logout').addEventListener('click',()=>{logA(`${S.me.name}님이 로그아웃했습니다`,'logout',{type:'login',quiet:true});closeHomeOnboarding(false);bindHomeOnboarding(null);simStop();if(S.presence[S.me.email])S.presence[S.me.email].online=false;S.me.last=Date.now();S.me=null;$('presMenu').hidden=true;$('app').hidden=true;$('gate').hidden=false;$('gEmail').value='';$('gErr').hidden=true;renderGateDemo();$('gEmail').focus();});
+$('logout').addEventListener('click',()=>{logA(`${S.me.name}님이 로그아웃했습니다`,'logout',{type:'login',quiet:true});closeHomeOnboarding(false);bindHomeOnboarding(null);obUrlShownFor=null;simStop();if(S.presence[S.me.email])S.presence[S.me.email].online=false;S.me.last=Date.now();S.me=null;$('presMenu').hidden=true;$('app').hidden=true;$('gate').hidden=false;$('gEmail').value='';$('gErr').hidden=true;renderGateDemo();$('gEmail').focus();});
 function renderAccess(){
   const adm=isAdmin();$('accNote').hidden=adm;$('memForm').hidden=!adm;$('memCount').textContent=`${S.members.length}명`;
   const admins=S.members.filter(m=>m.role==='관리자').length;
@@ -2862,7 +2862,13 @@ function renderHomeOnboardingStep() {
   $('obNext').textContent = i === flow.length - 1 ? '완료' : '다음';
   layoutOnboardingTooltip(state, s.arrowDirection);
 }
+// 시연용: 주소에 ?tour=1 이 있으면, 이미 본 브라우저여도 로그인할 때마다 홈에서 온보딩을 처음부터 띄운다
+const OB_URL_FORCE = (() => { try { return new URLSearchParams(location.search).get('tour') === '1'; } catch (e) { return false; } })();
+let obUrlShownFor = null;
 function maybeShowHomeOnboarding(force) {   // force: 도움말에서 다시 보기 (이미 본 계정도)
+  if (OB_URL_FORCE && force !== true && S.me && obUrlShownFor !== S.me.email) {
+    if (S.view === 'home' && !HomeOnboardingVM.open && $('gate').hidden) { obUrlShownFor = S.me.email; force = true; }
+  }
   if (!S.me || S.view !== 'home' || HomeOnboardingVM.open || (!HomeOnboardingVM.visible && force !== true) || !$('gate').hidden) return;
   const flow = (HOME_ONBOARDING_FLOW[HomeOnboardingVM.type] || []).filter((k) => onboardingTargetAvailable(HOME_ONBOARDING_STEPS[k].target));
   if (!flow.length) return;                                              // 잴 수 있는 대상이 하나도 없으면 띄우지 않고 저장도 안 함
