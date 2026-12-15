@@ -1494,7 +1494,7 @@ const VIEWS=['home','cases','calendar','case','voice','notice','access','prefs']
 const CR={home:['대시보드','개요'],cases:['대시보드','사건 목록'],calendar:['대시보드','캘린더'],voice:['도구','음성 변환'],notice:['도구','알림'],access:['도구','접근 권한'],prefs:['설정']};
 function renderCrumb(){
   const sep='<i>/</i>';
-  if(S.view==='case'){const c=cc();$('crumb').innerHTML=`<button data-nav="cases">사건 목록</button>${sep}<span style="overflow:hidden;text-overflow:ellipsis">${esc(shortName(c))}</span>${sep}<b>${c.step+1}단계 · ${STEPS[c.step].t}</b>`;return;}
+  if(S.view==='case'){const c=cc();$('crumb').innerHTML=`<button data-nav="cases">사건 목록</button>${sep}<span style="overflow:hidden;text-overflow:ellipsis">${esc(shortName(c))}</span>${sep}<b>${c.step+1}단계<span class="crx"> · ${STEPS[c.step].t}</span></b>`;return;}
   const p=CR[S.view];$('crumb').innerHTML=p.map((x,i)=>i===p.length-1?`<b>${x}</b>`:`<span>${x}</span>`).join(sep);
 }
 function go(v,noHash){
@@ -2293,7 +2293,7 @@ function toVoice(f,buf){
 /* ---------- 이벤트 ---------- */
 document.addEventListener('click',e=>{
   const n=e.target.closest('[data-nav]');if(n){go(n.dataset.nav);return;}
-  const ht=e.target.closest('[data-ht]');if(ht){S.homeTab=ht.dataset.ht;if(S.view!=='home')go('home');else renderHome();return;}
+  const ht=e.target.closest('[data-ht]');if(ht){S.homeTab=ht.dataset.ht;if(S.view!=='home')go('home');else renderHome();if(ht.closest('.kpi')){const tb=$('homeTabs'),r=tb.getBoundingClientRect();if(r.top<60||r.top>innerHeight*0.5)tb.scrollIntoView({behavior:'smooth',block:'start'});}return;}
   const op=e.target.closest('[data-open]');if(op&&!e.target.closest('#caseTable')){openCase(+op.dataset.open);return;}
   const cn=e.target.closest('[data-calnav]');if(cn){const v=+cn.dataset.calnav;if(!v){const d=new Date();S.cal.y=d.getFullYear();S.cal.m=d.getMonth();}else{const d=new Date(S.cal.y,S.cal.m+v,1);S.cal.y=d.getFullYear();S.cal.m=d.getMonth();}renderCalendars();return;}
   const ce_=e.target.closest('[data-calev]');if(ce_){openEvView(ce_.dataset.calev);return;}
@@ -2794,7 +2794,7 @@ function onboardingTargetAvailable(selector) {
   const el = document.querySelector(selector);
   if (!el) return false;
   const r = el.getBoundingClientRect();
-  return r.width > 0 && r.height > 0 && r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight;
+  return r.width > 0 && r.height > 0 && r.left >= -1 && r.top >= -1 && r.right <= obVW() + 1 && r.bottom <= obVH() + 1;
 }
 
 // ---- 상태 (ViewModel 역할) ------------------------------------------
@@ -2807,11 +2807,14 @@ function bindHomeOnboarding(member) {
 
 // ---- 위치 측정 (OnboardingComponentState) ---------------------------
 // 화면(뷰포트) 기준 좌표. 덮개(#ob)도 position:fixed 라 기준이 같아서 따로 보정할 필요가 없다.
+// 화면 크기: 휴대폰 브라우저(인앱 브라우저·주소창 접힘·확대 상태)마다 innerWidth/innerHeight 가 달라질 수 있어 넉넉한 쪽을 쓴다
+const obVW = () => Math.max(innerWidth, document.documentElement.clientWidth || 0);
+const obVH = () => Math.max(innerHeight, document.documentElement.clientHeight || 0, (window.visualViewport && visualViewport.height) || 0);
 function measureOnboardingComponent(selector) {
   const el = document.querySelector(selector);
   if (!el) return null;
   const r = el.getBoundingClientRect();
-  const visible = r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight;
+  const visible = r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < obVW() && r.top < obVH();
   if (!visible) return null;
   // 자식이 상자 밖으로 넘친 경우(겹친 프로필 등)까지 포함해 강조 영역을 잡는다
   let L = r.left, T = r.top, R = r.right, B = r.bottom;
@@ -2854,7 +2857,11 @@ let obLastFocus = null;
 function renderHomeOnboardingStep() {
   const flow = HomeOnboardingVM.flow, i = HomeOnboardingVM.step, s = HOME_ONBOARDING_STEPS[flow[i]];
   const state = measureOnboardingComponent(s.target);
-  if (!state) { closeHomeOnboarding(false); return; }                    // 측정 실패: 띄우지 않고 '봤음'으로도 저장하지 않음
+  if (!state) {   // 이 단계 대상이 지금 안 보이면 닫지 않고, 넘기던 방향의 다음 단계로 건너뛴다
+    const d = HomeOnboardingVM.dir || 1, ok = (j) => measureOnboardingComponent(HOME_ONBOARDING_STEPS[flow[j]].target);
+    for (const dd of [d, -d]) for (let j = i + dd; j >= 0 && j < flow.length; j += dd) if (ok(j)) { HomeOnboardingVM.step = j; renderHomeOnboardingStep(); return; }
+    closeHomeOnboarding(false); return;
+  }                    // 측정 실패: 띄우지 않고 '봤음'으로도 저장하지 않음
   drawOnboardingTarget(state);
   $('obTitle').textContent = s.title; $('obText').textContent = s.text;
   $('obCount').textContent = flow.length > 1 ? `${i + 1} / ${flow.length}` : '';
@@ -2876,11 +2883,11 @@ function maybeShowHomeOnboarding(force) {   // force: 도움말에서 다시 보
 }
 // 코치마크 열기 (첫 방문 온보딩 'home' / 화면별 자세한 안내 'page' 공용)
 function openOnboardingTour(flow, mode) {
-  HomeOnboardingVM.open = true; HomeOnboardingVM.step = 0; HomeOnboardingVM.flow = flow; HomeOnboardingVM.mode = mode; HomeOnboardingVM.scrollY = scrollY;
+  HomeOnboardingVM.open = true; HomeOnboardingVM.step = 0; HomeOnboardingVM.dir = 1; HomeOnboardingVM.flow = flow; HomeOnboardingVM.mode = mode; HomeOnboardingVM.scrollY = scrollY;
   obLastFocus = document.activeElement;
   $('ob').hidden = false;
   renderHomeOnboardingStep();
-  $('obNext').focus();
+  $('obNext').focus({ preventScroll: true });
 }
 function closeHomeOnboarding(markDisplayed) {
   if (!HomeOnboardingVM.open) return;
@@ -2892,12 +2899,12 @@ function closeHomeOnboarding(markDisplayed) {
 $('obNext').addEventListener('click', () => {
   const flow = HomeOnboardingVM.flow;
   if (HomeOnboardingVM.step >= flow.length - 1) closeHomeOnboarding(true);
-  else { HomeOnboardingVM.step++; renderHomeOnboardingStep(); $('obNext').focus(); }
+  else { HomeOnboardingVM.dir = 1; HomeOnboardingVM.step++; renderHomeOnboardingStep(); $('obNext').focus({ preventScroll: true }); }
 });
 // 뒤 화면 고정: overflow:hidden 을 쓰면 고정(sticky) 사이드바·상단바 위치가 바뀌므로, 스크롤 입력만 막는다
 ['wheel', 'touchmove'].forEach((ev) => $('ob').addEventListener(ev, (e) => e.preventDefault(), { passive: false }));
 $('obSkip').addEventListener('click', () => closeHomeOnboarding(true));   // 건너뛰기 = 닫고 '봤음' 저장
-$('obPrev').addEventListener('click', () => { if (HomeOnboardingVM.step > 0) { HomeOnboardingVM.step--; renderHomeOnboardingStep(); $('obNext').focus(); } });
+$('obPrev').addEventListener('click', () => { if (HomeOnboardingVM.step > 0) { HomeOnboardingVM.dir = -1; HomeOnboardingVM.step--; renderHomeOnboardingStep(); $('obNext').focus({ preventScroll: true }); } });
 // 뒤로가기 대응: Esc 로 닫고 '봤음' 저장. 덮개가 떠 있는 동안 키보드 초점은 말풍선 버튼 안에서만 돈다
 document.addEventListener('keydown', (e) => {
   if (!HomeOnboardingVM.open) return;
@@ -3182,7 +3189,22 @@ $('bkImport').addEventListener('click', async (e) => {
 Store.init();
 
 paintIcons();renderPrefs();renderGateDemo();
-window.__LT={startPageTour,PAGE_TOURS,closeHomeOnboarding,Store,simStop,switchMode,HomeOnboardingDataSource,HOME_ONBOARDING_STEPS,HomeOnboardingVM,maybeShowHomeOnboarding,simAct,goNav,importFiles,ASRQ,RULES,analyze,applyMask,parseKakao,parseRec,parseTranscript,derive,S,strip,buildPrompt,PROMPTS,vSet,V,buildVoice,go,classify,progress,login};
+// 팀원 활동(알림)으로 화면이 다시 그려질 때, 보던 자리(페이지 스크롤·칸반 가로 스크롤·표 스크롤)를 그대로 지킨다
+const keepScroll = (fn, rootId) => function () {
+  const root = document.getElementById(rootId), x = scrollX, y = scrollY, key = (el) => (el.id ? '#' + el.id : el.tagName + '.' + String(el.className).trim().split(/\s+/).join('.'));
+  const saved = []; if (root) root.querySelectorAll('*').forEach((el) => { if (el.scrollLeft || el.scrollTop) saved.push([key(el), el.scrollLeft, el.scrollTop]); });
+  const r = fn.apply(this, arguments);
+  if (root && saved.length) { const used = {}; root.querySelectorAll('*').forEach((el) => { const k = key(el), n = used[k] || 0, hit = saved.filter((s) => s[0] === k)[n]; if (hit) { el.scrollLeft = hit[1]; el.scrollTop = hit[2]; used[k] = n + 1; } }); }
+  if (scrollX !== x || scrollY !== y) scrollTo(x, y);
+  return r;
+};
+renderHome = keepScroll(renderHome, 'v-home'); renderTable = keepScroll(renderTable, 'v-case'); renderEvTabs = keepScroll(renderEvTabs, 'v-case');
+renderCalendars = keepScroll(renderCalendars, 'v-calendar'); renderCases = keepScroll(renderCases, 'v-cases');
+// 휴대폰: 프롬프트 입력칸 안내가 잘리지 않게 짧게 (긴 안내는 칸 아래에 따로)
+{ const mq = matchMedia('(max-width:640px)'), el = $('pCtx'), full = el && el.placeholder;
+  const fit = () => { if (el) el.placeholder = mq.matches ? '예: 이혼·재산분할, 의뢰인은 갑' : full; };
+  fit(); mq.addEventListener ? mq.addEventListener('change', fit) : mq.addListener(fit); }
+window.__LT={renderHome:()=>renderHome(),openCase:(...a)=>openCase(...a),startPageTour,PAGE_TOURS,closeHomeOnboarding,Store,simStop,switchMode,HomeOnboardingDataSource,HOME_ONBOARDING_STEPS,HomeOnboardingVM,maybeShowHomeOnboarding,simAct,goNav,importFiles,ASRQ,RULES,analyze,applyMask,parseKakao,parseRec,parseTranscript,derive,S,strip,buildPrompt,PROMPTS,vSet,V,buildVoice,go,classify,progress,login};
 })();
 </script>
 <script>
@@ -3440,6 +3462,7 @@ window.__LTasr={ok:!!supported,isBusy:()=>busy,setFile,run,pure:{fmtTs,fmtDate,k
 
 </script>
 <style>
+#homeTabs{scroll-margin-top:84px}
 /* ===== 휴대폰 전용 가독성 보정 (640px 이하에서만 적용, 데스크톱 화면은 그대로) ===== */
 @media (max-width:640px){
   /* 두 칸 카드(알림·접근 권한·설정 등)를 한 칸으로: 좁은 칸에 글자가 세로로 쌓이던 문제 */
@@ -3476,6 +3499,43 @@ window.__LTasr={ok:!!supported,isBusy:()=>busy,setFile,run,pure:{fmtTs,fmtDate,k
   .vcase-in>.vic{display:none}
   #vCase{width:100%}
   #vNewCase{justify-content:center;min-height:44px}
+  /* 단계 표시: 현재 단계 이름이 다음 단계 번호와 겹치던 문제 → 휴대폰에선 번호만 (단계 이름은 아래 카드 제목에 있음) */
+  .stepper .stp .tx,.stepper .stp.cur .tx{display:none!important}
+  .stepper .stp{padding:4px}
+  /* 사건연표 표: 줄마다 '번호·일시·발화자' 한 줄 + 내용은 화면 너비로 */
+  table.tl{min-width:0!important;display:block}
+  table.tl thead{display:none}
+  table.tl tbody{display:block}
+  table.tl tr{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 10px;align-items:center;padding:12px 6px;border-bottom:1px solid var(--line)}
+  table.tl td{display:block;padding:0!important;border:0!important;width:auto!important}
+  table.tl td.no{grid-column:1;grid-row:1}
+  table.tl td.dt{grid-column:2;grid-row:1;font-size:13px;color:var(--muted)}
+  table.tl td.who{grid-column:3;grid-row:1}
+  table.tl td.rm{grid-column:4;grid-row:1}
+  table.tl td:nth-child(4){grid-column:1/-1;grid-row:2;font-size:14.5px;line-height:1.65;overflow-wrap:anywhere}
+  table.tl td.ev{grid-column:1/-1;grid-row:3;font-size:12px;color:var(--muted)}table.tl td.ev:not(:empty)::before{content:"증거 "}table.tl td.ev:empty{display:none}
+  /* 개요 > 리스트 보기: 표 → 사건마다 카드 */
+  #homeBody .scroll:has(.tbl){overflow:visible}
+  #homeBody .tbl{display:block}#homeBody .tbl thead{display:none}#homeBody .tbl tbody{display:grid;gap:10px}
+  #homeBody .tbl tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+  #homeBody .tbl td{display:block;padding:0!important;border:0!important;min-width:0!important}
+  #homeBody .tbl td.pcell{grid-column:1/-1;order:-2}#homeBody .tbl td.pcell:empty{display:none}
+  #homeBody .tbl td:nth-child(3){grid-column:1/-1;order:-1}#homeBody .tbl td:nth-child(3) .nm{align-items:flex-start}#homeBody .tbl td:nth-child(3) b{font-size:15.5px;line-height:1.4}
+  #homeBody .tbl td:nth-child(2){grid-column:1;font-size:13px;color:var(--muted)}
+  #homeBody .tbl td:nth-child(8){grid-column:2;grid-row:auto;justify-self:end}
+  #homeBody .tbl td:nth-child(4){grid-column:1}
+  #homeBody .tbl td:nth-child(5){grid-column:2;font-size:13px;text-align:right}
+  #homeBody .tbl td:nth-child(6){grid-column:1/-1}
+  #homeBody .tbl td:nth-child(7){grid-column:1/-1;font-size:12.5px;color:var(--muted)}#homeBody .tbl td:nth-child(7)::before{content:"기한 "}
+  /* 사건 작업 화면 위쪽: 잘리던 글자 */
+  #crumb > :not(b){display:none}   /* 위치 표시는 마지막 이름만 ("대시보드 / 개"처럼 잘리던 문제) */
+  .wsr0 .cswitch .ic{display:none}
+  #crumb .crx{display:none}
+  .wsr0{flex-wrap:wrap}.wsr0 .cswitch{flex:1 1 100%;flex-direction:column;align-items:stretch;gap:6px;padding:8px}
+  .cswitch select{max-width:none!important;width:100%;font-size:14px}
+  .wsr1 .sq{display:none}.wsr1 .nm{flex:1 1 100%;min-width:0;font-size:15px}
+  /* 프롬프트: 긴 안내 문구는 입력칸 아래 한 줄로 */
+  .pctx::after{content:"비워 두면 【대괄호】로 남습니다";display:block;margin-top:6px;font-size:12px;color:var(--muted);font-weight:400}
 }
 </style>
 </body></html>
