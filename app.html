@@ -3439,4 +3439,43 @@ window.__LTasr={ok:!!supported,isBusy:()=>busy,setFile,run,pure:{fmtTs,fmtDate,k
 })();
 
 </script>
+<style>
+/* ===== 휴대폰 전용 가독성 보정 (640px 이하에서만 적용, 데스크톱 화면은 그대로) ===== */
+@media (max-width:640px){
+  /* 두 칸 카드(알림·접근 권한·설정 등)를 한 칸으로: 좁은 칸에 글자가 세로로 쌓이던 문제 */
+  .content .two{grid-template-columns:minmax(0,1fr)!important}
+  .scroll:has(#memTable){overflow:visible;max-height:none}
+  .addm{grid-template-columns:minmax(0,1fr)!important}.addm button{min-height:44px}
+  /* 사건 목록: 표 → 사건마다 카드 한 장 */
+  .tblwrap:has(#caseTable),.tblwrap:has(#memTable){max-height:none;overflow:visible;border:0;border-radius:0}
+  .tbl:has(#caseTable) thead,.tbl:has(#memTable) thead{display:none}
+  .tbl:has(#caseTable),.tbl:has(#memTable){display:block}
+  #caseTable,#memTable{display:grid;gap:12px}
+  #caseTable tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+  #caseTable td{display:block;padding:0;border:0;min-width:0!important;white-space:normal!important}
+  #caseTable td::before{display:block;font-size:11.5px;color:var(--muted);margin-bottom:3px}
+  #caseTable td.pcell{grid-column:1/-1;order:-2}#caseTable td.pcell:empty{display:none}
+  #caseTable td:nth-child(3){grid-column:1/-1;order:-1}
+  #caseTable td:nth-child(3) .nm{align-items:flex-start}#caseTable td:nth-child(3) .nm b{font-size:16px;line-height:1.4}
+  #caseTable td:nth-child(2)::before{content:"사건번호"}#caseTable td:nth-child(4)::before{content:"담당자"}
+  #caseTable td:nth-child(5){grid-column:1/-1}#caseTable td:nth-child(5)::before{content:"진행도"}
+  #caseTable td:nth-child(6)::before{content:"기한"}#caseTable td:nth-child(7)::before{content:"상태"}
+  #caseTable td:nth-child(8){grid-column:1/-1;display:flex;gap:8px}#caseTable td:nth-child(8) .btn{flex:1;justify-content:center;min-height:40px}
+  #caseTable input,#caseTable select{width:100%;font-size:15px;min-height:40px}
+  /* 접근 권한: 멤버마다 한 줄 → 이름·권한 / 이메일 / 최근 접속·허용 취소 */
+  #memTable tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+  #memTable td{display:block;padding:0;border:0}
+  #memTable td:nth-child(1){grid-column:1;grid-row:1}
+  #memTable td:nth-child(3){grid-column:2;grid-row:1;align-self:center}
+  #memTable td:nth-child(2){grid-column:1/-1;grid-row:2;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere;padding-left:46px}
+  #memTable td:nth-child(4){grid-column:1;grid-row:3;font-size:12.5px;color:var(--muted);padding-left:46px;align-self:center}#memTable td:nth-child(4)::before{content:"최근 접속 "}
+  #memTable td:nth-child(5){grid-column:2;grid-row:3}#memTable td:nth-child(5):empty{display:none}
+  #memTable .mrow b{font-size:15px}
+  /* 음성 변환: 사건 선택 칸을 화면 너비로, 버튼은 아래로 */
+  .vcase-in{flex-direction:column;align-items:stretch;gap:12px}
+  .vcase-in>.vic{display:none}
+  #vCase{width:100%}
+  #vNewCase{justify-content:center;min-height:44px}
+}
+</style>
 </body></html>

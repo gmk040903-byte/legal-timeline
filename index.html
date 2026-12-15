@@ -65,4 +65,27 @@ addEventListener('hashchange',show);
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.hash===location.hash){e.preventDefault();show()}});
 show();
 }
-</script></body></html>
+</script><style>
+/* ===== 휴대폰 전용: 한 화면에 슬라이드 한 장 (데스크톱·태블릿은 그대로) ===== */
+@media (max-width:760px),(orientation:landscape) and (max-height:520px){
+  html{scroll-snap-type:y mandatory;scroll-padding-top:var(--barh)}
+  :root{--barh:60px;--room:84px}
+  #pages{max-width:none;padding:0;gap:0;counter-reset:pg;
+    --fw:min(calc(100vw - 16px), calc((100svh - var(--barh) - var(--room)) * 16 / 9))}
+  #pages figure{width:var(--fw);margin:calc((100svh - var(--barh) - var(--fw) * 9 / 16) / 2) auto;
+    scroll-snap-align:center;scroll-snap-stop:always;counter-increment:pg;border-radius:6px}
+  #pages figure img{border-radius:6px}
+  #pages figure::after{content:counter(pg) " 쪽";position:absolute;left:50%;top:calc(100% + 12px);transform:translateX(-50%);
+    font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap;pointer-events:none}
+  #bar{min-height:var(--barh)}
+}
+@media (orientation:landscape) and (max-height:520px){:root{--barh:52px;--room:44px}#bar{padding-block:4px}#bar a{min-height:40px}#pages figure::after{display:none}}
+/* 세로 화면에서만: 가로로 돌리면 크게 볼 수 있다는 안내를 잠깐 */
+@media (max-width:760px) and (orientation:portrait){
+  #view::after{content:"휴대폰을 가로로 돌리면 더 크게 볼 수 있어요";position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);
+    background:var(--btn);color:#fff;font-size:14px;font-weight:700;padding:10px 16px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px #173a5e40;
+    pointer-events:none;animation:lt-hint 5s ease forwards}
+  @keyframes lt-hint{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
+}
+</style>
+</body></html>
