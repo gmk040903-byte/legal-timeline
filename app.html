@@ -2790,13 +2790,41 @@ const HOME_ONBOARDING_FLOW = {
   [ONBOARDING_TYPES.STAFF]: HOME_ONBOARDING_ORDER,
 };
 // 띄울 수 있는 대상인지: 있고, 크기가 있고, 지금 화면 안에 전부 보임. 뒤 화면은 절대 스크롤하지 않으므로 화면 밖 대상은 건너뛴다
+// 접히는 사이드바(휴대폰) 안의 대상이면 그 사이드바를 돌려준다. 데스크톱에서는 늘 null
+const obPhone = () => { const sd = $('side'); return !!sd && getComputedStyle(sd).position === 'fixed'; };   // 메뉴가 접히는 좁은 화면
+function obDrawerOf(el) { const side = el && el.closest('.side'); return side && getComputedStyle(side).position === 'fixed' ? side : null; }
+// 안내 중 메뉴 펼치기/접기: 애니메이션 없이 바로 바꿔야 그 자리에서 잴 수 있다
+function obSetNav(open) {
+  const side = $('side');
+  if (!side || getComputedStyle(side).position !== 'fixed') return;
+  const app = $('app');
+  if (app.classList.contains('navopen') === open) return;
+  side.style.setProperty('transition', 'none', 'important');
+  app.classList.toggle('navopen', open);
+  void side.offsetWidth;
+  requestAnimationFrame(() => requestAnimationFrame(() => side.style.removeProperty('transition')));
+}
+// 단계 대상을 띄울 준비: 메뉴 안이면 메뉴를 펼치고(메뉴 안에서만 스크롤해 대상이 보이게), 아니면 메뉴를 접은 뒤 잰다
+function obPrepTarget(sel) {
+  const el = document.querySelector(sel), dr = obDrawerOf(el);
+  obSetNav(!!dr);
+  if (dr) {
+    const r = el.getBoundingClientRect(), sr = dr.getBoundingClientRect(), lim = Math.min(sr.bottom, obVH());
+    if (r.bottom > lim - 8) dr.scrollTop += r.bottom - lim + 8;
+    else if (r.top < sr.top + 8) dr.scrollTop -= sr.top + 8 - r.top;
+  } else if (el && obPhone()) {
+    const tb = document.querySelector('.topbar'), top = tb && getComputedStyle(tb).position === 'sticky' ? tb.getBoundingClientRect().bottom : 0;
+    const r = el.getBoundingClientRect();
+    if (r.top < top + 8 || r.bottom > obVH() - 8) { scrollTo({ top: Math.max(0, scrollY + r.top - top - 16), behavior: 'instant' }); HomeOnboardingVM.moved = true; }
+  }
+  return measureOnboardingComponent(sel);
+}
 function onboardingTargetAvailable(selector) {
   const el = document.querySelector(selector);
   if (!el) return false;
-  // 휴대폰에서 접히는 사이드바 안의 대상은, 메뉴가 닫혀 있거나 닫히는 중이면 건너뛴다
-  // (도움말을 사이드바에서 누르면 메뉴가 닫히는 애니메이션 도중에 안내가 시작돼, 잠깐 보이던 메뉴 항목들이 단계에 들어갔다가 바로 사라졌음)
-  const side = el.closest('.side');
-  if (side && getComputedStyle(side).position === 'fixed' && !document.querySelector('.app.navopen')) return false;
+  // 휴대폰처럼 사이드바가 접히는 화면: 메뉴 안의 대상도 단계에 넣는다. 그 단계가 되면 메뉴를 펼쳐서 짚어 준다(obPrepTarget)
+  // 휴대폰(접히는 메뉴 화면)에서는 화면 아래쪽 대상도 단계에 넣는다. 그 단계가 되면 그 자리로 옮겨 보여 주고, 안내를 닫으면 원래 위치로 돌아온다
+  if (obDrawerOf(el) || obPhone()) { const q = el.getBoundingClientRect(); return q.width > 0 && q.height > 0; }
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.height > 0 && r.left >= -1 && r.top >= -1 && r.right <= obVW() + 1 && r.bottom <= obVH() + 1;
 }
@@ -2860,9 +2888,9 @@ function layoutOnboardingTooltip(state, arrowDirection) {
 let obLastFocus = null;
 function renderHomeOnboardingStep() {
   const flow = HomeOnboardingVM.flow, i = HomeOnboardingVM.step, s = HOME_ONBOARDING_STEPS[flow[i]];
-  const state = measureOnboardingComponent(s.target);
+  const state = obPrepTarget(s.target);
   if (!state) {   // 이 단계 대상이 지금 안 보이면 닫지 않고, 넘기던 방향의 다음 단계로 건너뛴다
-    const d = HomeOnboardingVM.dir || 1, ok = (j) => measureOnboardingComponent(HOME_ONBOARDING_STEPS[flow[j]].target);
+    const d = HomeOnboardingVM.dir || 1, ok = (j) => obPrepTarget(HOME_ONBOARDING_STEPS[flow[j]].target);
     for (const dd of [d, -d]) for (let j = i + dd; j >= 0 && j < flow.length; j += dd) if (ok(j)) { HomeOnboardingVM.step = j; renderHomeOnboardingStep(); return; }
     closeHomeOnboarding(false); return;
   }                    // 측정 실패: 띄우지 않고 '봤음'으로도 저장하지 않음
@@ -2887,7 +2915,7 @@ function maybeShowHomeOnboarding(force) {   // force: 도움말에서 다시 보
 }
 // 코치마크 열기 (첫 방문 온보딩 'home' / 화면별 자세한 안내 'page' 공용)
 function openOnboardingTour(flow, mode) {
-  HomeOnboardingVM.open = true; HomeOnboardingVM.step = 0; HomeOnboardingVM.dir = 1; HomeOnboardingVM.flow = flow; HomeOnboardingVM.mode = mode; HomeOnboardingVM.scrollY = scrollY;
+  HomeOnboardingVM.open = true; HomeOnboardingVM.moved = false; HomeOnboardingVM.step = 0; HomeOnboardingVM.dir = 1; HomeOnboardingVM.flow = flow; HomeOnboardingVM.mode = mode; HomeOnboardingVM.scrollY = scrollY;
   obLastFocus = document.activeElement;
   $('ob').hidden = false;
   renderHomeOnboardingStep();
@@ -2897,6 +2925,8 @@ function closeHomeOnboarding(markDisplayed) {
   if (!HomeOnboardingVM.open) return;
   HomeOnboardingVM.open = false;
   $('ob').hidden = true;
+  if ($('app').classList.contains('navopen') && getComputedStyle($('side')).position === 'fixed') closeNav();   // 안내 때문에 펼친 메뉴는 닫는다
+  if (HomeOnboardingVM.moved) { HomeOnboardingVM.moved = false; scrollTo({ top: HomeOnboardingVM.scrollY, behavior: 'instant' }); }   // 휴대폰에서 아래 대상을 보여 주느라 옮긴 화면을 제자리로
   if (markDisplayed !== false && HomeOnboardingVM.mode === 'home') HomeOnboardingDataSource.postDisplayedHomeOnboarding(HomeOnboardingVM.type);   // 화면별 안내는 '봤음' 저장 안 함   // 닫는 순간 '이미 봤음'
   if (obLastFocus && obLastFocus.focus) obLastFocus.focus();
 }
