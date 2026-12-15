@@ -1448,6 +1448,7 @@ function notifClick(e){
   return false;
 }
 function showPop(n){
+  try{if(HomeOnboardingVM.open&&matchMedia('(max-width:900px)').matches)return;}catch(e){}   // 휴대폰: 온보딩 보는 중에는 팀원 알림 팝업을 띄우지 않음(종 아이콘 목록에는 그대로 쌓임)
   const box=$('pops');if(!box||!S.me)return;const m=mem(n.who);
   const el=document.createElement('div');el.className='pop'+(n.nav?' nav':'');el.setAttribute('role','status');
   el.innerHTML=`${avatar(n.who)}<div style="min-width:0"><b>${esc(m.name)}</b><p>${esc(n.text)}</p><small>${S.sim?'데모 팀원 · ':''}${n.nav?'눌러서 바로 이동':'방금 전'}</small></div><button type="button" class="x" aria-label="알림 닫기">✕</button><div class="tm"><i></i></div>`;
@@ -2918,6 +2919,7 @@ function openOnboardingTour(flow, mode) {
   HomeOnboardingVM.open = true; HomeOnboardingVM.moved = false; HomeOnboardingVM.step = 0; HomeOnboardingVM.dir = 1; HomeOnboardingVM.flow = flow; HomeOnboardingVM.mode = mode; HomeOnboardingVM.scrollY = scrollY;
   obLastFocus = document.activeElement;
   $('ob').hidden = false;
+  if (matchMedia('(max-width:900px)').matches && $('pops')) $('pops').innerHTML = '';   // 휴대폰: 떠 있던 알림 팝업도 치운다
   renderHomeOnboardingStep();
   $('obNext').focus({ preventScroll: true });
 }
@@ -3570,6 +3572,19 @@ window.__LTasr={ok:!!supported,isBusy:()=>busy,setFile,run,pure:{fmtTs,fmtDate,k
   .wsr1 .sq{display:none}.wsr1 .nm{flex:1 1 100%;min-width:0;font-size:15px}
   /* 프롬프트: 긴 안내 문구는 입력칸 아래 한 줄로 */
   .pctx::after{content:"비워 두면 【대괄호】로 남습니다";display:block;margin-top:6px;font-size:12px;color:var(--muted);font-weight:400}
+}
+</style>
+<style>
+/* 휴대폰: 보안 안내 배너(제목 한 줄 + 설명 + 자세히 링크) · 내가 만든 가림 항목 입력칸 한 줄에 하나 */
+@media (max-width:640px){
+  #v-home .banner{display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:12px;row-gap:4px;align-items:start;padding:13px 14px}
+  #v-home .banner .bi{grid-row:1/3}
+  #v-home .banner span{line-height:1.55}
+  #v-home .banner span b{display:block;font-weight:700;margin-bottom:3px}
+  #v-home .banner #helpBtn2{grid-column:2;justify-self:start;gap:0;background:none;border:0;box-shadow:none;padding:2px 0;min-height:0;height:auto;color:var(--accent);font-weight:600;font-size:13px}
+  #v-home .banner #helpBtn2::after{content:"\00a0보기 ›"}
+  .addc{grid-template-columns:minmax(0,1fr)!important}
+  .addc input,.addc select{width:100%}
 }
 </style>
 </body></html>
