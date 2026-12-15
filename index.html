@@ -88,4 +88,54 @@ show();
   @keyframes lt-hint{0%,70%{opacity:1}100%{opacity:0;visibility:hidden}}
 }
 </style>
+<style>
+/* ===== 휴대폰 전용: 눌러서 크게 보기 + 템플릿집 글로 보기 안내 ===== */
+#zoom{position:fixed;inset:0;z-index:50;background:#0d1b2acc;display:flex;flex-direction:column}
+#zoom[hidden]{display:none!important}
+#zoomBar{display:flex;align-items:center;gap:10px;padding:10px 12px calc(10px) 16px;background:var(--card);color:var(--ink);font-size:15px;font-weight:700}
+#zoomBar span{margin-right:auto}
+#zoomBar button{min-height:44px;padding:0 16px;border:0;border-radius:8px;background:var(--btn);color:#fff;font:inherit}
+#zoomBox{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:flex;align-items:center;overscroll-behavior:contain}
+#zoomBox figure{flex:none;width:250vw;margin:0 16px;box-shadow:none}
+#zoomTip{position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--card);color:var(--ink);font-size:14px;font-weight:700;padding:9px 16px;border-radius:999px;white-space:nowrap;pointer-events:none;animation:lt-hint 4s ease forwards}
+#txtBanner{display:none}
+@media (max-width:760px),(orientation:landscape) and (max-height:520px){
+  #pages figure img{cursor:zoom-in}
+  #pages figure::after{content:counter(pg) "쪽 · 눌러서 크게 보기"}
+  #txtBanner{display:flex;align-items:center;gap:12px;margin:14px 8px 0;padding:14px 16px;background:var(--card);border-radius:12px;box-shadow:0 3px 14px #173a5e2e;text-decoration:none;color:var(--ink);font-size:15px;line-height:1.45;scroll-snap-align:start}
+  #txtBanner b{display:block;font-size:16px}
+  #txtBanner span.go2{margin-left:auto;flex:none;background:var(--btn);color:#fff;font-weight:700;padding:10px 14px;border-radius:8px;font-size:14px}
+}
+@media (orientation:landscape) and (max-height:520px){#pages figure::after{display:none}}
+</style>
+<div id="zoom" hidden role="dialog" aria-modal="true" aria-label="슬라이드 크게 보기"><div id="zoomBar"><span id="zoomPg"></span><button type="button" id="zoomClose">✕ 닫기</button></div><div id="zoomBox"></div><div id="zoomTip">손가락으로 끌어서 옮겨 보세요</div></div>
+<script>
+{
+// 휴대폰에서만: 슬라이드를 누르면 전체 화면에서 2.5배로 열고, 누른 자리부터 보여 준다. 기존 뷰어 코드는 건드리지 않는다
+const mq=matchMedia('(max-width:760px),(orientation:landscape) and (max-height:520px)');
+const $=id=>document.getElementById(id);
+const close=()=>{$('zoom').hidden=true;$('zoomBox').innerHTML='';document.documentElement.style.overflow=''};
+document.addEventListener('click',e=>{
+  if(!mq.matches)return;
+  const img=e.target.closest('#pages figure img');if(!img)return;
+  const f=img.parentElement,all=[...document.querySelectorAll('#pages figure')],n=all.indexOf(f)+1;
+  const r=img.getBoundingClientRect(),fx=(e.clientX-r.left)/r.width,fy=(e.clientY-r.top)/r.height;
+  const c=f.cloneNode(true);c.removeAttribute('id');
+  $('zoomBox').innerHTML='';$('zoomBox').append(c);$('zoomPg').textContent=n+'쪽 / '+all.length+'쪽';
+  const tip=$('zoomTip');tip.style.animation='none';tip.offsetWidth;tip.style.animation='';
+  $('zoom').hidden=false;document.documentElement.style.overflow='hidden';
+  const box=$('zoomBox');box.scrollLeft=16+fx*c.offsetWidth-box.clientWidth/2;box.scrollTop=fy*c.offsetHeight-box.clientHeight/2;
+});
+$('zoomClose').addEventListener('click',close);
+// 확대 화면 안의 목차·복사 링크를 누르면 닫고 그대로 이동
+$('zoomBox').addEventListener('click',e=>{if(e.target.closest('a'))close()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('zoom').hidden)close()});
+addEventListener('hashchange',close);
+// 템플릿집을 열면 맨 위에 '글로 보기' 안내 (휴대폰에서만 보임)
+const banner=()=>{const p=$('pages');if(!p)return;const on=location.hash.slice(1).split('-')[0]==='prompts';let b=$('txtBanner');
+  if(on&&!b){b=document.createElement('a');b.id='txtBanner';b.href='prompts.html';b.innerHTML='<span><b>휴대폰에서는 글로 보는 게 편해요</b>프롬프트 5종을 큰 글씨로 보고 바로 복사할 수 있어요</span><span class="go2">글로 보기</span>';p.before(b)}
+  if(b)b.hidden=!on};
+addEventListener('hashchange',banner);banner();
+}
+</script>
 </body></html>
