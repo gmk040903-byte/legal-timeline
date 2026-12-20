@@ -1301,9 +1301,23 @@ const PAL=['#27449c','#d9602b','#18866b','#8a4fc2','#b8860b','#c2386b'];
 
 /* ---------- 확장: 증거 종류 ---------- */
 KINDS.img={label:'이미지',parse:parseGeneric};
+/* PDF·한글·워드 같은 일반 문서: 날짜가 적힌 줄(문단)을 연표 한 줄로 만든다. 발화자는 비워 둔다 */
+function parseDoc(t,ev){
+  const rows=[];let n=0;
+  for(const raw of t.split(/\r?\n/)){
+    const line=raw.trim();if(!line)continue;const m=line.match(RE_RDT);if(!m)continue;
+    const y=+m[1],mo=+m[2],d=+m[3];if(mo<1||mo>12||d<1||d>31)continue;
+    const rest=line.replace(m[0],' ').replace(/\s+/g,' ').replace(/^[\s.,:·\-]+|[\s.,:·\-]+$/g,'');if(rest.length<8)continue;
+    const hasT=m[5]!=null,h=hasT?to24(m[4],m[5]):0,mi=hasT?+(m[6]||0):0;
+    const key=`${pad(y,4)}-${pad(mo)}-${pad(d)} ${pad(h)}:${pad(mi)}:00`,disp=`${pad(y,4)}-${pad(mo)}-${pad(d)}${hasT?' '+pad(h)+':'+pad(mi):''}`;
+    rows.push({key,disp,who:'',text:line,ev:ev.no,uid:ev.uid+':'+(n++),o:ev.uid*1e5+n});
+  }
+  return rows;
+}
+KINDS.doc={label:'문서',parse:parseDoc};
 KINDS.audio={label:'음성(변환 필요)',parse:parseRec};
-const KLAB={kakao:'카카오톡 대화',rec:'녹취록',sms:'문자·메신저 대화',img:'이미지 자료',audio:'음성 파일(변환 전)'};
-const KIC={kakao:'chat',rec:'mic',sms:'chat',img:'image',audio:'wave'};
+const KLAB={doc:'문서',kakao:'카카오톡 대화',rec:'녹취록',sms:'문자·메신저 대화',img:'이미지 자료',audio:'음성 파일(변환 전)'};
+const KIC={doc:'file',kakao:'chat',rec:'mic',sms:'chat',img:'image',audio:'wave'};
 const STAT=['대기 중','진행 중','검토 중','종료'];
 const STEPS=[{t:'자료 입력',s:'파일 끌어다 놓기'},{t:'개인정보 비식별화',s:'가림·가명 검토'},{t:'타임라인 확인',s:'연표 정리·복사'},{t:'문서·최종 확인',s:'초안·체크리스트'}];
 
@@ -1720,7 +1734,10 @@ async function importOne(c,f){
     const ev=addEvidence(c,'sms','',{file:f.name});
     await loadDoc(f,dk,ev);
     if(!ev.text.trim()){const m=($('docSt').textContent||'글자를 꺼내지 못했습니다').replace(/^실패:\s*/,'');dropEvidence(c,ev);return {name:f.name,msg:'읽지 못했습니다 · '+m,warn:true};}
-    const r=classify(ev.text,f.name);ev.kind=r.kind;ev.text=r.text;
+    const r=classify(ev.text,f.name);ev.text=r.text;
+    // 녹취록·대화 내보내기 형식이 아닌 문서는 '문서'로 둔다
+    const realRec=r.kind==='rec'&&r.label!=='화자: 내용 텍스트';
+    if(r.kind==='kakao'||realRec){ev.kind=r.kind;}else{ev.kind='doc';r.label='문서';r.nodate=!parseDoc(ev.text,ev).length;}
     const sc=/스캔/.test($('docSt').textContent)?' (스캔본이라 글자 인식 사용 · 오탈자 확인 필요)':'';
     return summarize(c,ev,`${DOCLAB[dk]}에서 글자를 꺼내 ${r.label}${sc}`,r.nodate,true);
   }
@@ -1800,9 +1817,10 @@ function finishImport(c,res){
   if(c===cc()&&c.evs.some(e=>e.text.trim()||e.img))$('nextBtn').classList.add('pulse');
 }
 function addWordC(c,from,to,note){from=from.trim();if(!from||c.words.some(w=>w.from===from))return false;c.words.push({from,to,note,by:S.me&&S.me.email,t:Date.now()});return true;}
+const NOT_NAME=/^(나|저|본인|상대|상대방|발신인|수신인|주소|연락처|전화|이메일|일시|일자|날짜|제목|내용|비고|메모|금액|계좌|예금주|받는 ?분|보내는 ?분)$/;
 function autoSpeakers(c){
   const labels=['갑','을','병','정','무','기'],names=[];
-  c.evs.forEach(ev=>(KINDS[ev.kind]||KINDS.kakao).parse(ev.text,ev).forEach(r=>{const w=r.who.trim();if(w&&w!=='화자 미상'&&w.length<=20&&!names.includes(w)&&!c.words.some(x=>x.from===w))names.push(w);}));
+  c.evs.forEach(ev=>(KINDS[ev.kind]||KINDS.kakao).parse(ev.text,ev).forEach(r=>{const w=r.who.trim();if(w&&w!=='화자 미상'&&w.length>=2&&w.length<=20&&!/\d/.test(w)&&!NOT_NAME.test(w)&&!names.includes(w)&&!c.words.some(x=>x.from===w))names.push(w);}));
   const used=c.words.filter(w=>labels.includes(w.to)).length;
   names.forEach((nm,k)=>addWordC(c,nm,labels[used+k]||('당사자'+(used+k+1)),'발화자·자동'));
   return names;
